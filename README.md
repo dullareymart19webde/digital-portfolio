@@ -1,9 +1,9 @@
-# VERTEX | Digital Portfolio 🚀
+# Rey Mart Dulla | Personal Digital Portfolio 🚀
 
-Welcome to the repository for my official digital portfolio, **VERTEX**. This project serves as a centralized hub to showcase my skills, educational background, live web platforms, and premium software products.
+Welcome to the repository for my official personal digital portfolio, **Rey Mart Dulla**. This project serves as a centralized hub to showcase my skills, educational background, live web platforms, and premium software products.
 
 ## 🌟 Overview
-Built as a modern, premium Single Page Application (SPA), this portfolio utilizes custom vanilla CSS and JavaScript to provide a lightning-fast, seamless browsing experience without page reloads. It features a corporate aesthetic, dynamic glassmorphism effects, typing animations, and a fully functional Dark/Light mode toggle.
+Built as a modern, premium Single Page Application (SPA), this portfolio utilizes custom vanilla CSS and JavaScript to provide a lightning-fast, seamless browsing experience without page reloads. It features a clean, modern aesthetic, dynamic glassmorphism effects, typing animations, and a fully functional Dark/Light mode toggle.
 
 ## 🛠️ Built With
 * **HTML5:** Semantic structuring and SPA layout.
