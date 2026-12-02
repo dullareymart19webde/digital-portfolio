@@ -16,6 +16,9 @@
 
     <link rel="icon" type="image/png" href="img/rebranded-logo.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -29,8 +32,9 @@
     <header class="header">
         <div class="header-left">
             <div class="logo-box">
-                <img src="img/rebranded-logo.png" alt="Personal monogram" class="header-logo-img">
-                <span class="logo">REY DULLA<span>.</span></span>
+                <a href="#" class="logo-mark" aria-label="Rey Mart Dulla — home">
+                    <span class="logo-mark-text"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
+                </a>
             </div>
         </div>
 
@@ -62,12 +66,12 @@
         
         <div id="mobile-page-title" class="mobile-page-title">Home</div>
 
-        <div class="header-right" style="display: flex; align-items: center; gap: 15px;">
-            <button id="theme-toggle" class="theme-btn" style="margin: 0;"><i class='bx bx-moon'></i></button>
+        <div class="header-right">
+            <button id="theme-toggle" class="theme-btn"><i class='bx bx-moon'></i></button>
             <div class="desktop-only desktop-flex">
-                <a href="my-cv.pdf" download class="btn-outline download-btn" style="padding: 0.6rem 1.5rem; border-radius: 50px;">Download CV</a>
-                <a href="javascript:void(0);" onclick="switchTab('contact', 'Contact')" class="btn-outline download-btn" style="padding: 0.6rem 1.5rem; border-radius: 50px;">Hire Me</a>
-                <a href="Client_Intake_Form.doc" download class="btn-primary" style="padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 700;">Start a Project</a>
+                <a href="my-cv.pdf" download class="btn-outline header-btn">Download CV</a>
+                <a href="javascript:void(0);" onclick="switchTab('contact', 'Contact')" class="btn-outline header-btn">Hire Me</a>
+                <a href="Client_Intake_Form.doc" download class="btn-primary header-btn header-btn-solid">Start a Project</a>
             </div>
             <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
         </div>
@@ -98,19 +102,25 @@
                     </div>
                 </div>
                 <div class="home-hero-comp">
-                    <div class="tech-stack-card spotlight-card">
-                        <h4 class="card-heading">Tech Stack Glance</h4>
-                        <div class="tech-icons">
-                            <i class="fab fa-python"></i>
-                            <i class="fab fa-js"></i>
-                            <i class="fab fa-java"></i>
-                            <i class="fab fa-html5"></i>
-                            <i class="fab fa-css3-alt"></i>
-                            <i class="fab fa-php"></i>
-                            <i class="fab fa-android"></i>
-                            <i class='bx bxl-flutter'></i>
+                    <div class="tech-stack-card spotlight-card" id="heroTiltCard">
+                        <div class="tilt-layer tilt-layer-1">
+                            <h4 class="card-heading">Tech Stack Glance</h4>
                         </div>
-                        <p>Actively developing web solutions, backend desktop applications, and cross-platform mobile apps using Flutter and Android Studio.</p>
+                        <div class="tilt-layer tilt-layer-2">
+                            <div class="tech-icons">
+                                <i class="fab fa-python"></i>
+                                <i class="fab fa-js"></i>
+                                <i class="fab fa-java"></i>
+                                <i class="fab fa-html5"></i>
+                                <i class="fab fa-css3-alt"></i>
+                                <i class="fab fa-php"></i>
+                                <i class="fab fa-android"></i>
+                                <i class='bx bxl-flutter'></i>
+                            </div>
+                        </div>
+                        <div class="tilt-layer tilt-layer-3">
+                            <p>Actively developing web solutions, backend desktop applications, and cross-platform mobile apps using Flutter and Android Studio.</p>
+                        </div>
                         <div class="card-accent"></div>
                     </div>
                 </div>
@@ -149,8 +159,8 @@
                 </div>
             </div>
             <!-- SERVICES SECTION -->
-            <div style="margin-top: 8rem;">
-                <h2 class="heading" style="text-align: center; margin-bottom: 3rem; font-size: 4rem;">My <span>Services</span></h2>
+            <div class="section-block">
+                <h2 class="heading section-heading">My <span>Services</span></h2>
                 <div class="services-grid">
                     <div class="service-card spotlight-card">
                         <i class='bx bx-id-card'></i>
@@ -171,11 +181,11 @@
             </div>
 
             <!-- SECURITY & ENGINEERING STANDARDS SECTION -->
-            <div class="security-section" style="margin-top: 8rem;">
-                <div style="text-align: center; margin-bottom: 3.5rem;">
+            <div class="security-section section-block">
+                <div class="security-header">
                     <div class="security-badge"><i class='bx bx-shield-quarter'></i> Trust & Standards</div>
-                    <h2 class="heading" style="font-size: 4rem; margin-top: 1rem;">Security & <span>Engineering Rigor</span></h2>
-                    <p style="font-size: 1.6rem; color: var(--p-color); max-width: 650px; margin: 1rem auto 0; line-height: 1.6;">
+                    <h2 class="heading section-heading">Security & <span>Engineering Rigor</span></h2>
+                    <p class="security-intro">
                         Every web platform, software system, and mobile application is engineered with modern privacy, cryptographic standards, and strict intellectual property protection.
                     </p>
                 </div>
@@ -216,8 +226,8 @@
             </div>
 
             <!-- FAQ SECTION -->
-            <div style="margin-top: 8rem; margin-bottom: 4rem;">
-                <h2 class="heading" style="text-align: center; margin-bottom: 3rem; font-size: 4rem;">Frequently Asked <span>Questions</span></h2>
+            <div class="section-block section-block-faq">
+                <h2 class="heading section-heading">Frequently Asked <span>Questions</span></h2>
                 <div class="faq-container">
                     <details class="faq-item">
                         <summary>How do you ensure the security and privacy of my project and data?</summary>
@@ -278,7 +288,7 @@
                     
 
                     
-                    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 2rem;"><button class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline" style="padding: 1.2rem 2.5rem; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; border-radius: 50px;"><i class='bx bx-download'></i> Download CV</a></div>
+                    <div class="about-actions"><button class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class='bx bx-download'></i> Download CV</a></div>
 
                     <div class="skills-grid" id="portfolio-skills">
                         <div class="skill-card animate-on-scroll"><i class="fab fa-html5"></i><h4>HTML/CSS</h4></div>
@@ -295,12 +305,12 @@
 
                     <!-- CERTIFICATIONS SECTION (Aligned neatly under the bio/skills) -->
                     <div class="certifications-section" id="portfolio-certs">
-                        <h3 class="cert-heading" onclick="toggleCertificates()" style="cursor: pointer; display: flex; align-items: center; gap: 10px;">
+                        <h3 class="cert-heading" onclick="toggleCertificates()">
                             <span>Certificates</span>
-                            <i class='bx bx-chevron-down' id="cert-toggle-icon" style="font-size: 2rem; transition: transform 0.3s;"></i>
+                            <i class='bx bx-chevron-down cert-toggle-icon' id="cert-toggle-icon"></i>
                         </h3>
-                        <div class="cert-grid" id="cert-grid-container" style="display: none;">
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-devcon-modal')" style="cursor: pointer;">
+                        <div class="cert-grid" id="cert-grid-container" hidden>
+                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-devcon-modal')">
                                 <div class="cert-img-wrapper">
                                     <img src="img/devcon.jpg" alt="DEVCON Bits of Light" loading="lazy">
                                 </div>
@@ -309,7 +319,7 @@
                                     <p>Frontend Forge Workshop</p>
                                 </div>
                             </div>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-ict-modal')" style="cursor: pointer;">
+                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-ict-modal')">
                                 <div class="cert-img-wrapper">
                                     <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" loading="lazy">
                                 </div>
@@ -318,7 +328,7 @@
                                     <p>Information & Communications Technology</p>
                                 </div>
                             </div>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-seminar-modal')" style="cursor: pointer;">
+                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-seminar-modal')">
                                 <div class="cert-img-wrapper">
                                     <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" loading="lazy">
                                 </div>
@@ -327,7 +337,7 @@
                                     <p>Technical Skills Development</p>
                                 </div>
                             </div>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-packet-tracer-modal')" style="cursor: pointer;">
+                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-packet-tracer-modal')">
                                 <div class="cert-img-wrapper">
                                     <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" loading="lazy">
                                 </div>
@@ -342,13 +352,13 @@
                 </div>
             </div>
             <!-- GITHUB STATS SECTION -->
-            <div class="github-stats-section" style="margin-top: 4rem;">
-                <h3 class="heading" style="font-size: 2.5rem; margin-bottom: 2rem;">GitHub <span>Activity</span></h3>
-                <div class="github-card" style="background: var(--card-bg); padding: 2rem; border-radius: 15px; border: 1px solid var(--border-color); text-align: center;">
-                    <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's Github chart" style="width: 100%; max-width: 800px; border-radius: 8px;" />
-                    <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                        <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="GitHub Stats" style="height: 150px; background: var(--bg-color); border-radius: 10px; padding: 10px; border: 1px solid var(--border-color);" />
-                        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="Top Languages" style="height: 150px; background: var(--bg-color); border-radius: 10px; padding: 10px; border: 1px solid var(--border-color);" />
+            <div class="github-stats-section">
+                <h3 class="heading github-heading">GitHub <span>Activity</span></h3>
+                <div class="github-card">
+                    <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's Github chart" />
+                    <div class="github-stats-row">
+                        <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="GitHub Stats" class="github-stat-img" />
+                        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="Top Languages" class="github-stat-img" />
                     </div>
                 </div>
             </div>
@@ -383,18 +393,18 @@
                 <div class="category-heading-container" id="projects-web">
                     <h3 class="category-heading">Web Platforms</h3>
                 </div>
-                <div class="projects-container" style="margin-bottom: 5rem;">
+                <div class="projects-container projects-container-web">
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="badge-ongoing" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">AI PLATFORM</div>
-                        <div class="img-wrapper" style="background: var(--card-bg); padding: 0;"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" style="object-fit: cover;"></div>
+                        <div class="badge-ongoing badge-ai">AI PLATFORM</div>
+                        <div class="img-wrapper img-wrapper-flush"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="img-cover"></div>
                         <div class="project-info">
                             <h4>Dexter AI – Intelligent Workspace Assistant</h4>
                             <p>Next-Gen Multimodal AI companion powered by Gemini 2.5 Flash & Firebase. Features multi-turn chat memory, vision analysis, live web search, code sandbox runner, voice input & TTS, KaTeX math, and Mermaid diagrams.</p>
-                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem;">
-                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="view-link" style="margin-top: 0;">
+                            <div class="project-actions">
+                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="view-link view-link-flush">
                                     Live Web App <i class='bx bx-link-external'></i>
                                 </a>
-                                <a href="javascript:void(0);" onclick="openModal('project-dexter-modal')" class="view-link" style="margin-top: 0;">
+                                <a href="javascript:void(0);" onclick="openModal('project-dexter-modal')" class="view-link view-link-flush">
                                     View Details <i class='bx bx-window-open'></i>
                                 </a>
                             </div>
@@ -432,12 +442,12 @@
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="badge-ongoing" style="background: linear-gradient(135deg, var(--accent-color), var(--main-light));">NEW</div>
-                        <div class="img-wrapper" style="background: var(--card-bg); padding: 0;"><img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" loading="lazy" style="object-fit: cover;"></div>
+                        <div class="badge-ongoing badge-new">NEW</div>
+                        <div class="img-wrapper img-wrapper-flush"><img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" loading="lazy" class="img-cover"></div>
                         <div class="project-info">
                             <h4>Cafe & Restaurant Pre-Ordering System</h4>
                             <p>An advanced Pre-Ordering System built with Next.js, featuring a beautiful UI for browsing menus, managing cart states, and processing advance orders seamlessly.</p>
-                            <a href="javascript:void(0);" onclick="openModal('project-cafe-modal')" class="view-link">
+                            <a href="javascript:void(0);" onclick="openModal('project-cafe-modal')" class="view-link view-link-flush">
                                 View Details <i class='bx bx-window-open'></i>
                             </a>
                         </div>
@@ -450,11 +460,11 @@
                 <div class="category-heading-container" id="projects-software">
                     <h3 class="category-heading">Premium Software</h3>
                 </div>
-                <div class="shop-grid" style="margin-bottom: 5rem;">
+                <div class="shop-grid shop-grid-software">
                     <!-- Product 1 -->
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro">PRO & MOBILE</div>
-                        <div class="shop-content" style="padding-top: 4.5rem;">
+                        <div class="shop-content shop-content-badged">
                             <h3 class="shop-title">PadMaster</h3>
                             <p class="shop-desc">A robust, cloud-powered productivity application. Access your workspace from anywhere via the Web Edition or take it on the go with the cross-platform Mobile Edition featuring seamless synchronization.</p>
 
@@ -470,7 +480,7 @@
                     <!-- Product 2 -->
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro">AI ENGINE</div>
-                        <div class="shop-content" style="padding-top: 4.5rem;">
+                        <div class="shop-content shop-content-badged">
                             <h3 class="shop-title">Offline AI Engine (VAI)</h3>
                             <p class="shop-desc">A powerful, privacy-first Artificial Intelligence agent that runs entirely on your local machine. Lightning-fast responses and advanced data processing without needing an internet connection.</p>
 
@@ -490,21 +500,21 @@
                 <div class="category-heading-container" id="projects-apps">
                     <h3 class="category-heading">Downloadable Apps</h3>
                 </div>
-                <div class="shop-grid" style="margin-bottom: 3rem;">
+                <div class="shop-grid shop-grid-apps">
                     <!-- Product 1: dexTer -->
                     <div class="shop-item spotlight-card animate-on-scroll">
-                        <div class="badge-pro" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">AI WEB & APK</div>
-                        <div class="shop-img-box" style="padding: 1.5rem; background: var(--bg-color);">
-                            <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" style="object-fit: cover; width: 100%; height: 100%; border-radius: 22.5%; box-shadow: var(--shadow);">
+                        <div class="badge-pro badge-ai">AI WEB & APK</div>
+                        <div class="shop-img-box shop-img-box-tight">
+                            <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="shop-app-icon">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Dexter (AI Assistant)</h3>
                             <p class="shop-desc">Next-Gen Intelligent Workspace Companion with Gemini 2.5 Flash, Multimodal Vision, and Voice. Try the live web platform or download the Android APK.</p>
-                            <div style="display: flex; gap: 8px; flex-direction: column; margin-top: 1.2rem;">
-                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary" style="display: block; text-align: center; border-radius: 8px;">
+                            <div class="shop-actions">
+                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary shop-action-btn">
                                     <i class='bx bx-globe'></i> Launch Web App
                                 </a>
-                                <a href="https://www.mediafire.com/file/7enzkcjvcoiu1d9/Dexter_by_Rey_Mart_Dulla.apk/file" target="_blank" class="btn-outline" style="display: block; text-align: center; border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem;">
+                                <a href="https://www.mediafire.com/file/7enzkcjvcoiu1d9/Dexter_by_Rey_Mart_Dulla.apk/file" target="_blank" class="btn-outline shop-action-btn shop-action-btn-sm">
                                     <i class='bx bx-download'></i> Download APK
                                 </a>
                             </div>
@@ -514,13 +524,13 @@
                     <!-- Product 2: Chatbuddy -->
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro">OFFLINE AI</div>
-                        <div class="shop-img-box" style="padding: 2rem; background: var(--bg-color);">
-                            <img src="img/Chatbuddy_logo_nobg.png" alt="Chatbuddy (Offline AI)" loading="lazy" style="object-fit: contain; width: 100%; height: 100%; border-radius: 22.5%; box-shadow: var(--shadow);">
+                        <div class="shop-img-box shop-img-box-loose">
+                            <img src="img/Chatbuddy_logo_nobg.png" alt="Chatbuddy (Offline AI)" loading="lazy" class="shop-app-icon">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Chatbuddy (Offline AI)</h3>
                             <p class="shop-desc">Your reliable offline AI assistant. Fast and always available without an internet connection.</p>
-                            <a href="https://www.mediafire.com/file/sfsu7b8q8u95v06/Chatbuddy_Offline_AI.apk/file" target="_blank" class="btn-primary" style="margin-top: 1.5rem; display: block; text-align: center; border-radius: 8px;">
+                            <a href="https://www.mediafire.com/file/sfsu7b8q8u95v06/Chatbuddy_Offline_AI.apk/file" target="_blank" class="btn-primary shop-action-btn shop-action-btn-spaced">
                                 <i class='bx bx-download'></i> Download APK
                             </a>
                         </div>
@@ -529,13 +539,13 @@
                     <!-- Product 3: Atmos AI -->
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro">AI ENGINE</div>
-                        <div class="shop-img-box" style="padding: 2rem; background: var(--bg-color);">
-                            <img src="img/atmos_logo_nobg.png" alt="Atmos AI" loading="lazy" style="object-fit: contain; width: 100%; height: 100%; border-radius: 22.5%; box-shadow: var(--shadow);">
+                        <div class="shop-img-box shop-img-box-loose">
+                            <img src="img/atmos_logo_nobg.png" alt="Atmos AI" loading="lazy" class="shop-app-icon">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Atmos AI</h3>
                             <p class="shop-desc">An advanced AI application designed for optimal performance and intelligent processing.</p>
-                            <a href="https://www.mediafire.com/file/0p3dyner7td3kiw/Atmos_AI.apk/file" target="_blank" class="btn-primary" style="margin-top: 1.5rem; display: block; text-align: center; border-radius: 8px;">
+                            <a href="https://www.mediafire.com/file/0p3dyner7td3kiw/Atmos_AI.apk/file" target="_blank" class="btn-primary shop-action-btn shop-action-btn-spaced">
                                 <i class='bx bx-download'></i> Download APK
                             </a>
                         </div>
@@ -552,42 +562,42 @@
                 <p>Thoughts, tutorials, and my journey in software development.</p>
             </div>
             
-            <div style="position: relative; margin-top: 3rem;">
-                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); border-radius: 15px;">
-                    <div style="background: var(--card-bg); padding: 1.5rem 3rem; border-radius: 50px; border: 2px solid var(--main-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-                        <h3 style="color: var(--text-color); font-size: 2rem; margin: 0; display: flex; align-items: center; gap: 10px;">
+            <div class="insights-shell">
+                <div class="insights-overlay">
+                    <div class="insights-overlay-pill">
+                        <h3 class="insights-overlay-title">
                             <i class='bx bx-loader-alt bx-spin' style="color: var(--main-color);"></i> Updating...
                         </h3>
                     </div>
                 </div>
-                <div class="blog-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-                <div class="blog-card" style="background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.3s; cursor: pointer;">
-                    <div style="height: 200px; background: url('img/profile.jpg') center/cover;"></div>
-                    <div style="padding: 2rem;">
-                        <span style="color: var(--main-color); font-size: 0.9rem; font-weight: 600;">WEB DEVELOPMENT</span>
-                        <h3 style="margin: 1rem 0;">Why Next.js is the Future of React Applications</h3>
-                        <p style="color: var(--text-color); opacity: 0.8; margin-bottom: 1.5rem;">Exploring the benefits of Server-Side Rendering and static site generation in modern web apps.</p>
-                        <a href="javascript:void(0);" style="color: var(--main-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-thumb blog-thumb-photo"></div>
+                    <div class="blog-body">
+                        <span class="blog-tag">WEB DEVELOPMENT</span>
+                        <h3 class="blog-title">Why Next.js is the Future of React Applications</h3>
+                        <p class="blog-excerpt">Exploring the benefits of Server-Side Rendering and static site generation in modern web apps.</p>
+                        <a href="javascript:void(0);" class="blog-more">Read More <i class='bx bx-right-arrow-alt'></i></a>
                     </div>
                 </div>
                 
-                <div class="blog-card" style="background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.3s; cursor: pointer;">
-                    <div style="height: 200px; background: linear-gradient(45deg, #1f4037, #99f2c8);"></div>
-                    <div style="padding: 2rem;">
-                        <span style="color: var(--main-color); font-size: 0.9rem; font-weight: 600;">AI & MACHINE LEARNING</span>
-                        <h3 style="margin: 1rem 0;">Building an Offline AI Engine (VAI)</h3>
-                        <p style="color: var(--text-color); opacity: 0.8; margin-bottom: 1.5rem;">The challenges and breakthroughs of creating a privacy-first AI agent running locally.</p>
-                        <a href="javascript:void(0);" style="color: var(--main-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                <div class="blog-card">
+                    <div class="blog-thumb blog-thumb-ai"></div>
+                    <div class="blog-body">
+                        <span class="blog-tag">AI & MACHINE LEARNING</span>
+                        <h3 class="blog-title">Building an Offline AI Engine (VAI)</h3>
+                        <p class="blog-excerpt">The challenges and breakthroughs of creating a privacy-first AI agent running locally.</p>
+                        <a href="javascript:void(0);" class="blog-more">Read More <i class='bx bx-right-arrow-alt'></i></a>
                     </div>
                 </div>
 
-                <div class="blog-card" style="background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.3s; cursor: pointer;">
-                    <div style="height: 200px; background: linear-gradient(45deg, #2193b0, #6dd5ed);"></div>
-                    <div style="padding: 2rem;">
-                        <span style="color: var(--main-color); font-size: 0.9rem; font-weight: 600;">MOBILE DEV</span>
-                        <h3 style="margin: 1rem 0;">Cross-Platform Mobile Apps with Flutter</h3>
-                        <p style="color: var(--text-color); opacity: 0.8; margin-bottom: 1.5rem;">How I use Flutter to deliver seamless mobile experiences on both iOS and Android simultaneously.</p>
-                        <a href="javascript:void(0);" style="color: var(--main-color); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                <div class="blog-card">
+                    <div class="blog-thumb blog-thumb-mobile"></div>
+                    <div class="blog-body">
+                        <span class="blog-tag">MOBILE DEV</span>
+                        <h3 class="blog-title">Cross-Platform Mobile Apps with Flutter</h3>
+                        <p class="blog-excerpt">How I use Flutter to deliver seamless mobile experiences on both iOS and Android simultaneously.</p>
+                        <a href="javascript:void(0);" class="blog-more">Read More <i class='bx bx-right-arrow-alt'></i></a>
                     </div>
                 </div>
             </div>
@@ -613,16 +623,16 @@
                         </div>
                     </div>
                     <div class="input-box">
-                        <div class="input-group" style="width: 100%;">
+                        <div class="input-group input-group-full">
                             <label for="subject">Email Subject</label>
                             <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
                         </div>
                     </div>
-                    <div class="input-group" style="width: 100%;">
+                    <div class="input-group input-group-full">
                         <label for="message">Your Message</label>
                         <textarea id="message" name="message" cols="30" rows="10" placeholder="Hello Rey, I would like to discuss..." required></textarea>
                     </div>
-                    <button type="submit" id="submitBtn" class="btn-primary" style="margin-top: 1.5rem;">Send Message</button>
+                    <button type="submit" id="submitBtn" class="btn-primary submit-btn">Send Message</button>
                     <div id="formMessage"></div>
                 </form>
             </div>
@@ -630,10 +640,10 @@
     </main>
 
         <!-- HIRE ME CTA BANNER -->
-    <section class="cta-banner" style="background: linear-gradient(135deg, var(--accent-color), var(--main-color)); padding: 4rem 2rem; text-align: center; border-radius: 2rem; margin: 4rem 6%; color: var(--bg-color); box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; overflow: hidden;">
-        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: var(--bg-color);">Ready to elevate your digital presence?</h2>
-        <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 2rem; opacity: 0.9; color: var(--bg-color);">Let's build a stunning, high-performance portfolio exactly like this one.</p>
-        <a href="Client_Intake_Form.doc" download class="btn-outline" style="background: var(--bg-color); color: var(--text-color); border: none; padding: 1rem 2.5rem; font-size: 1.2rem; font-weight: 700; display: inline-flex; align-items: center; gap: 10px;">
+    <section class="cta-banner">
+        <h2>Ready to elevate your digital presence?</h2>
+        <p>Let's build a stunning, high-performance portfolio exactly like this one.</p>
+        <a href="Client_Intake_Form.doc" download class="btn-outline cta-btn">
             <i class='bx bxs-file-doc'></i> Download Intake Form
         </a>
     </section>
@@ -642,12 +652,12 @@
         <div class="footer-container">
             <div class="footer-col brand-col">
                 <div class="footer-logo">
-                    <span class="logo">REY DULLA<span>.</span></span>
+                    <span class="logo-mark-text footer-mark"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
                 </div>
                 <p>Building quality digital solutions and fostering innovation to empower the next generation of web and software platforms.</p>
-                <p style="margin-top: 1.5rem; font-size: 1.4rem; display: flex; align-items: flex-start; gap: 8px;">
-                    <i class='bx bx-check-shield' style="font-size: 1.8rem; color: #ffffff; margin-top: 2px;"></i>
-                    <span style="color: #ffffff !important;">In partnership with <a href="https://daosecurity.onrender.com" target="_blank" style="color: #ffffff !important; font-weight: 600; text-decoration: none;">DAO Security</a> for pen testing and security assurance.</span>
+                <p class="footer-partnership">
+                    <i class='bx bx-check-shield footer-partnership-icon'></i>
+                    <span class="footer-partnership-text">In partnership with <a href="https://daosecurity.onrender.com" target="_blank">DAO Security</a> for pen testing and security assurance.</span>
                 </p>
                 <div class="footer-socials">
                     <a href="https://www.facebook.com/profile.php?id=61594969979712" target="_blank"><i class='bx bxl-facebook'></i></a>
@@ -704,28 +714,28 @@
         <!-- Project Modals -->
         <!-- CASE STUDY MODALS -->
     <div id="cs-evote-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 800px; text-align: left;">
+        <div class="modal-content modal-case-study">
             <button class="close-btn" onclick="closeModal('cs-evote-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/evote.png" alt="E-Vote Case Study" style="width: 100%; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                <span style="color: var(--main-color); font-weight: 700; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase;">Web Platform</span>
-                <h2 style="font-size: 3rem; margin-top: 5px;">Online Voting System (E-Vote)</h2>
+                <img src="img/evote.png" alt="E-Vote Case Study" class="modal-hero-img">
+                <span class="case-eyebrow">Web Platform</span>
+                <h2 class="case-title">Online Voting System (E-Vote)</h2>
                 
-                <div style="margin-top: 2rem; display: grid; gap: 2rem;">
+                <div class="case-body">
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
-                        <p style="opacity: 0.8; font-size: 1.5rem; line-height: 1.6;">Traditional voting methods are often prone to human error, lengthy manual counting, and low participation rates due to physical constraints. Organizations needed a secure, remote way to conduct elections transparently.</p>
+                        <h4 class="case-block-title"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
+                        <p class="case-block-text">Traditional voting methods are often prone to human error, lengthy manual counting, and low participation rates due to physical constraints. Organizations needed a secure, remote way to conduct elections transparently.</p>
                     </div>
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
-                        <p style="opacity: 0.8; font-size: 1.5rem; line-height: 1.6;">I architected a full-stack digital voting platform with secure user authentication, real-time dashboard analytics, and encrypted vote casting mechanisms. The system ensures each user can only vote once, maintaining absolute integrity.</p>
+                        <h4 class="case-block-title"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
+                        <p class="case-block-text">I architected a full-stack digital voting platform with secure user authentication, real-time dashboard analytics, and encrypted vote casting mechanisms. The system ensures each user can only vote once, maintaining absolute integrity.</p>
                     </div>
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='fab fa-php'></i> PHP / MySQL</span>
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='fab fa-js'></i> JavaScript</span>
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='fab fa-css3-alt'></i> Tailwind CSS</span>
+                        <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
+                        <div class="case-tags">
+                            <span class="case-tag"><i class='fab fa-php'></i> PHP / MySQL</span>
+                            <span class="case-tag"><i class='fab fa-js'></i> JavaScript</span>
+                            <span class="case-tag"><i class='fab fa-css3-alt'></i> Tailwind CSS</span>
                         </div>
                     </div>
                 </div>
@@ -734,30 +744,30 @@
     </div>
 
     <div id="cs-padmaster-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 800px; text-align: left;">
+        <div class="modal-content modal-case-study">
             <button class="close-btn" onclick="closeModal('cs-padmaster-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <div style="background: linear-gradient(45deg, #1e293b, #0f172a); padding: 4rem 2rem; border-radius: 12px; text-align: center; margin-bottom: 25px;">
-                    <h1 style="color: #fff; font-size: 4rem;">PadMaster <i class='bx bx-cloud' style="color: #60a5fa;"></i></h1>
+                <div class="case-hero case-hero-slate">
+                    <h1 class="case-hero-title">PadMaster <i class='bx bx-cloud' style="color: #60a5fa;"></i></h1>
                 </div>
-                <span style="color: var(--main-color); font-weight: 700; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase;">Premium Software</span>
-                <h2 style="font-size: 3rem; margin-top: 5px;">PadMaster Cloud Productivity</h2>
+                <span class="case-eyebrow">Premium Software</span>
+                <h2 class="case-title">PadMaster Cloud Productivity</h2>
                 
-                <div style="margin-top: 2rem; display: grid; gap: 2rem;">
+                <div class="case-body">
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
-                        <p style="opacity: 0.8; font-size: 1.5rem; line-height: 1.6;">Professionals and students struggle with fragmented notes across different devices. Most free tools lack cross-platform synchronization or feel bloated with unnecessary features.</p>
+                        <h4 class="case-block-title"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
+                        <p class="case-block-text">Professionals and students struggle with fragmented notes across different devices. Most free tools lack cross-platform synchronization or feel bloated with unnecessary features.</p>
                     </div>
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
-                        <p style="opacity: 0.8; font-size: 1.5rem; line-height: 1.6;">PadMaster is a meticulously crafted productivity application designed for speed. It features an ultra-responsive UI, seamless cloud synchronization via Firebase, and both a Desktop and Mobile version. Write once, access anywhere.</p>
+                        <h4 class="case-block-title"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
+                        <p class="case-block-text">PadMaster is a meticulously crafted productivity application designed for speed. It features an ultra-responsive UI, seamless cloud synchronization via Firebase, and both a Desktop and Mobile version. Write once, access anywhere.</p>
                     </div>
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='bx bxl-flutter'></i> Flutter / Dart</span>
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='fas fa-database'></i> Firebase</span>
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='bx bxl-react'></i> React.js</span>
+                        <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
+                        <div class="case-tags">
+                            <span class="case-tag"><i class='bx bxl-flutter'></i> Flutter / Dart</span>
+                            <span class="case-tag"><i class='fas fa-database'></i> Firebase</span>
+                            <span class="case-tag"><i class='bx bxl-react'></i> React.js</span>
                         </div>
                     </div>
                 </div>
@@ -766,30 +776,30 @@
     </div>
 
     <div id="cs-vai-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 800px; text-align: left;">
+        <div class="modal-content modal-case-study">
             <button class="close-btn" onclick="closeModal('cs-vai-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <div style="background: linear-gradient(45deg, #020617, #1e1b4b); padding: 4rem 2rem; border-radius: 12px; text-align: center; margin-bottom: 25px;">
-                    <h1 style="color: #c7d2fe; font-size: 4rem;">V.A.I <i class='bx bx-brain' style="color: #a78bfa;"></i></h1>
+                <div class="case-hero case-hero-indigo">
+                    <h1 class="case-hero-title case-hero-title-indigo">V.A.I <i class='bx bx-brain' style="color: #a78bfa;"></i></h1>
                 </div>
-                <span style="color: var(--main-color); font-weight: 700; font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase;">AI Engine</span>
-                <h2 style="font-size: 3rem; margin-top: 5px;">Offline AI Engine (VAI)</h2>
+                <span class="case-eyebrow">AI Engine</span>
+                <h2 class="case-title">Offline AI Engine (VAI)</h2>
                 
-                <div style="margin-top: 2rem; display: grid; gap: 2rem;">
+                <div class="case-body">
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
-                        <p style="opacity: 0.8; font-size: 1.5rem; line-height: 1.6;">Modern AI tools require a constant, high-speed internet connection and often compromise user privacy by sending sensitive prompt data to third-party cloud servers.</p>
+                        <h4 class="case-block-title"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
+                        <p class="case-block-text">Modern AI tools require a constant, high-speed internet connection and often compromise user privacy by sending sensitive prompt data to third-party cloud servers.</p>
                     </div>
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
-                        <p style="opacity: 0.8; font-size: 1.5rem; line-height: 1.6;">I engineered a highly optimized, local AI model wrapper that runs inference directly on the user's hardware. It guarantees 100% privacy, zero latency delays from network hops, and works completely offline while delivering intelligent contextual responses.</p>
+                        <h4 class="case-block-title"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
+                        <p class="case-block-text">I engineered a highly optimized, local AI model wrapper that runs inference directly on the user's hardware. It guarantees 100% privacy, zero latency delays from network hops, and works completely offline while delivering intelligent contextual responses.</p>
                     </div>
                     <div>
-                        <h4 style="font-size: 1.8rem; color: var(--text-color); margin-bottom: 10px;"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='fab fa-python'></i> Python</span>
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='bx bx-chip'></i> Local LLM Architecture</span>
-                            <span style="background: var(--bg-color); border: 1px solid var(--border-color); padding: 5px 15px; border-radius: 50px; font-size: 1.2rem; font-weight: 600;"><i class='fab fa-node-js'></i> Electron (UI)</span>
+                        <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
+                        <div class="case-tags">
+                            <span class="case-tag"><i class='fab fa-python'></i> Python</span>
+                            <span class="case-tag"><i class='bx bx-chip'></i> Local LLM Architecture</span>
+                            <span class="case-tag"><i class='fab fa-node-js'></i> Electron (UI)</span>
                         </div>
                     </div>
                 </div>
@@ -801,7 +811,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('project-cafe-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+                <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img">
                 <h2>Cafe & Restaurant Pre-Ordering System</h2>
                 <p>This is a modern, high-performance web application built with Next.js and Tailwind CSS. It is designed to streamline the ordering process for cafes and restaurants.</p>
                 <p>Features include a dynamic menu, responsive cart state management, and an intuitive user interface for seamless advance order processing.</p>
@@ -811,22 +821,22 @@
 
     <!-- Dexter AI Assistant Modal -->
     <div id="project-dexter-modal" class="modal-overlay">
-        <div class="modal-content" style="max-width: 650px;">
+        <div class="modal-content modal-narrow">
             <button class="close-btn" onclick="closeModal('project-dexter-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+                <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" class="modal-hero-img modal-hero-img-cover">
                 <h2>Dexter AI – Intelligent Workspace Companion</h2>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px;">
-                    <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(79, 70, 229, 0.15); color: #818cf8; border: 1px solid rgba(79, 70, 229, 0.3);">Gemini 2.5 Flash</span>
-                    <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3);">FLUX.1 Art Studio</span>
-                    <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3);">Cyber-Organic Deck</span>
-                    <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">Firebase Firestore</span>
-                    <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">Tailwind CSS</span>
-                    <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">Vite PWA</span>
+                <div class="dexter-tags">
+                    <span class="dexter-tag dexter-tag-indigo">Gemini 2.5 Flash</span>
+                    <span class="dexter-tag dexter-tag-pink">FLUX.1 Art Studio</span>
+                    <span class="dexter-tag dexter-tag-cyan">Cyber-Organic Deck</span>
+                    <span class="dexter-tag dexter-tag-emerald">Firebase Firestore</span>
+                    <span class="dexter-tag dexter-tag-purple">Tailwind CSS</span>
+                    <span class="dexter-tag dexter-tag-amber">Vite PWA</span>
                 </div>
                 <p>Dexter AI is a next-generation workspace companion designed for developers, researchers, and creators. Engineered with the Cyber-Organic Neural Deck aesthetic, it delivers real-time multimodal intelligence, FLUX.1 generative image synthesis, and persona-adaptive workflows.</p>
-                <p style="margin-top: 10px;"><strong>Key Capabilities:</strong></p>
-                <ul style="padding-left: 20px; margin-bottom: 15px; line-height: 1.8; color: var(--p-color);">
+                <p class="dexter-capabilities-lead"><strong>Key Capabilities:</strong></p>
+                <ul class="dexter-capabilities">
                     <li><strong>Cyber-Organic Neural Deck:</strong> 3D orbiting quantum core, HUD bento grid command center, and persona-adaptive glowing theme auras.</li>
                     <li><strong>FLUX.1 AI Image Synthesis:</strong> Free instant 1024px generative artwork via <code>/image</code> command with high-res download and seed variations.</li>
                     <li><strong>IDE Terminal Code Cards:</strong> macOS-grade code windows with traffic light dots, syntax highlighting, and live HTML/SVG sandbox execution.</li>
@@ -835,11 +845,11 @@
                     <li><strong>Math & Diagrams:</strong> KaTeX mathematical notation and Mermaid.js flowcharts.</li>
                     <li><strong>Voice Input & Custom TTS:</strong> Web Speech API voice dictation and customized text-to-speech with speed control.</li>
                 </ul>
-                <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
-                    <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 0.7rem 1.6rem; border-radius: 50px;">
+                <div class="modal-actions">
+                    <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary modal-action-btn">
                         <i class='bx bx-globe'></i> Launch Web App
                     </a>
-                    <a href="https://github.com/dullareymart19webde/dexter-web-ai" target="_blank" class="btn-outline" style="display: inline-flex; align-items: center; gap: 8px; padding: 0.7rem 1.6rem; border-radius: 50px;">
+                    <a href="https://github.com/dullareymart19webde/dexter-web-ai" target="_blank" class="btn-outline modal-action-btn">
                         <i class='bx bxl-github'></i> GitHub Source
                     </a>
                 </div>
@@ -851,7 +861,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-devcon-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/devcon.jpg" alt="DEVCON Bits of Light" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+                <img src="img/devcon.jpg" alt="DEVCON Bits of Light" class="modal-hero-img">
                 <h2>DEVCON Bits of Light - Frontend Forge</h2>
                 <p>This certificate was awarded for active participation in the Frontend Forge workshop during the DEVCON Bits of Light Roadshow. The workshop covered the fundamentals of UI/UX design, including design principles, Human-Computer Interaction (HCI), and user-centered design.</p>
                 <p>This experience highlighted my dedication to developing meaningful and accessible digital experiences while exploring creativity and innovation.</p>
@@ -863,7 +873,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-ict-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+                <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" class="modal-hero-img">
                 <h2>ICT Days</h2>
                 <p>This certificate recognizes my participation and achievement during the Information & Communications Technology (ICT) Days. It reflects my ongoing commitment to staying updated with the latest technological trends and enhancing my technical skills in the fast-paced IT industry.</p>
             </div>
@@ -874,7 +884,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-seminar-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+                <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img">
                 <h2>Seminar & Workshop 2026</h2>
                 <p>Awarded for participating in the 2026 Technical Skills Development Seminar & Workshop. This event focused on collaborative problem-solving, advanced software development practices, and expanding practical knowledge in modern technology stacks.</p>
             </div>
@@ -884,12 +894,11 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-packet-tracer-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+                <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" class="modal-hero-img">
                 <h2>Getting Started with Cisco Packet Tracer</h2>
                 <p>This certificate was awarded for successfully completing the "Getting Started with Cisco Packet Tracer" course, offered by Networking Academy through the Cisco Networking Academy program. It highlights foundational knowledge in network simulation and configuration.</p>
             </div>
         </div>
-    </div>
     </div>
 
     <!-- Privacy Policy Modal -->
@@ -1133,6 +1142,39 @@
             } catch(e) {}
         });
 
+        // --- 3D Tilt on Hero Card (pointer-driven, Z-layered children) ---
+        (function initHeroTilt() {
+            const card = document.getElementById('heroTiltCard');
+            if (!card) return;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) return;
+
+            const MAX_TILT = 9; // degrees
+            let rafId = null;
+
+            function applyTilt(clientX, clientY) {
+                const rect = card.getBoundingClientRect();
+                const px = (clientX - rect.left) / rect.width;
+                const py = (clientY - rect.top) / rect.height;
+                const rotateY = (px - 0.5) * 2 * MAX_TILT;
+                const rotateX = -(py - 0.5) * 2 * MAX_TILT;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
+                card.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
+                card.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
+            }
+
+            card.addEventListener('pointermove', function(e) {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => applyTilt(e.clientX, e.clientY));
+            });
+
+            card.addEventListener('pointerleave', function() {
+                if (rafId) cancelAnimationFrame(rafId);
+                card.style.transform = '';
+            });
+        })();
+
         // --- Intersection Observer for Scroll Animations ---
         const observerOptions = {
             threshold: 0.1,
@@ -1279,23 +1321,19 @@
         function toggleCertificates() {
             const grid = document.getElementById('cert-grid-container');
             const icon = document.getElementById('cert-toggle-icon');
-            if (grid.style.display === 'none' || grid.style.display === '') {
-                grid.style.display = 'grid';
-                icon.style.transform = 'rotate(180deg)';
-                // Ensure items are shown
-                const cards = grid.querySelectorAll('.cert-card');
-                cards.forEach((card, index) => {
-                    setTimeout(() => {
-                        card.classList.add('show');
-                        card.classList.add('visible');
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, index * 50);
-                });
-            } else {
-                grid.style.display = 'none';
-                icon.style.transform = 'rotate(0deg)';
-            }
+            const wasHidden = grid.hidden;
+            grid.hidden = !wasHidden;
+            icon.style.transform = wasHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (!wasHidden) return;
+            const cards = grid.querySelectorAll('.cert-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('show');
+                    card.classList.add('visible');
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
         }
 
         // --- Store Purchase Inquiry Logic ---

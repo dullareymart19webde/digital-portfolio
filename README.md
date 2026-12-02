@@ -3,12 +3,13 @@
 Welcome to the repository for my official personal digital portfolio, **Rey Mart Dulla**. This project serves as a centralized hub to showcase my skills, educational background, live web platforms, and premium software products.
 
 ## 🌟 Overview
-Built as a modern, premium Single Page Application (SPA), this portfolio utilizes custom vanilla CSS and JavaScript to provide a lightning-fast, seamless browsing experience without page reloads. It features a clean, modern aesthetic, dynamic glassmorphism effects, typing animations, and a fully functional Dark/Light mode toggle.
+Built as a modern, premium Single Page Application (SPA), this portfolio utilizes custom vanilla CSS and JavaScript to provide a lightning-fast, seamless browsing experience without page reloads. It features a monochrome obsidian design system, an extruded `</rey>` wordmark, a 3D pointer-tilted hero card, and a fully functional Dark/Light mode toggle.
 
 ## 🛠️ Built With
 * **HTML5:** Semantic structuring and SPA layout.
-* **CSS3:** Custom variables, CSS Grid/Flexbox layouts, glassmorphism UI, Dark Mode support, and advanced micro-animations.
-* **Vanilla JavaScript:** DOM manipulation for tab-switching logic, modal dialogs, responsive mobile menus, and typewriter effects.
+* **CSS3:** Custom design tokens, CSS Grid/Flexbox layouts, 3D transforms, Dark Mode support, and advanced micro-animations.
+* **Vanilla JavaScript:** DOM manipulation for tab-switching logic, modal dialogs, responsive mobile menus, and pointer-driven 3D tilt.
+* **Fonts:** Inter (UI) and JetBrains Mono (the `</rey>` wordmark).
 
 ## 📂 Project Sections
 1. **Home:** Introduction, typing animation hero section, and quick-access navigation.
