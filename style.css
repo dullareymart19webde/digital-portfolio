@@ -1073,11 +1073,13 @@ body.dark-mode .cert-img-wrapper {
     color: var(--bg-color);
     width: 55px;
     height: 55px;
+    border: none;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 2.6rem;
+    cursor: pointer;
     box-shadow: 0 10px 20px var(--main-fade);
     z-index: 999;
     transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -1328,6 +1330,13 @@ body.dark-mode .cert-img-wrapper {
     overflow: hidden;
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow);
+    background: var(--bg-color);
+    padding: 0;
+    cursor: zoom-in;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.gallery-item:hover {
+    border-color: var(--main-color);
 }
 .gallery-item img {
     width: 100%;
@@ -2059,22 +2068,6 @@ body.dark-mode .cert-img-wrapper {
     padding-top: 4.5rem;
 }
 
-/* --- Insights (updating state) --- */
-.insights-shell {
-    position: relative;
-    margin-top: 3rem;
-}
-/* Posts are drafted but not published — say so instead of a dead link */
-.blog-more-soon {
-    color: var(--p-color);
-    cursor: default;
-}
-.blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
 /* --- Case study modals --- */
 .modal-case-study {
     max-width: 800px;
@@ -2145,6 +2138,28 @@ body.dark-mode .cert-img-wrapper {
     border-radius: 50px;
     font-size: 1.2rem;
     font-weight: 600;
+}
+
+/* --- Honest states for work that isn't live yet --- */
+.view-link-disabled {
+    color: var(--p-color);
+    cursor: default;
+    opacity: 0.75;
+}
+.view-link-disabled:hover {
+    text-decoration: none;
+    color: var(--p-color);
+}
+/* Shop cards pair a contact CTA with a case-study link */
+.shop-footer-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.shop-detail-btn {
+    padding: 1.2rem 1.8rem;
+    font-size: 1.4rem;
 }
 
 /* --- Section rhythm --- */
@@ -2301,46 +2316,6 @@ body.dark-mode .cert-img-wrapper {
     cursor: pointer;
 }
 
-/* --- Insights blog cards --- */
-.blog-card {
-    background: var(--card-bg);
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    transition: transform 0.3s;
-    cursor: pointer;
-}
-.blog-thumb {
-    height: 200px;
-}
-.blog-thumb-photo { background: url('img/profile.jpg') center/cover; }
-.blog-thumb-ai { background: linear-gradient(45deg, #1f4037, #99f2c8); }
-.blog-thumb-mobile { background: linear-gradient(45deg, #2193b0, #6dd5ed); }
-.blog-body {
-    padding: 2rem;
-}
-.blog-tag {
-    color: var(--main-color);
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-.blog-title {
-    margin: 1rem 0;
-}
-.blog-excerpt {
-    color: var(--text-color);
-    opacity: 0.8;
-    margin-bottom: 1.5rem;
-}
-.blog-more {
-    color: var(--main-color);
-    text-decoration: none;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
 /* --- GitHub Activity --- */
 .github-card {
     background: var(--card-bg);
@@ -2487,10 +2462,6 @@ body.dark-mode .marquee-item {
     to { transform: rotate(360deg); }
 }
 
-.blog-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
 
 /* Responsive Fixes for New Features */
 @media (max-width: 768px) {
@@ -2517,9 +2488,6 @@ body.dark-mode .marquee-item {
     .github-stats-section .github-card img {
         height: auto !important;
         max-width: 100% !important;
-    }
-    .blog-grid {
-        grid-template-columns: 1fr !important;
     }
 }
 /* =========================================================================

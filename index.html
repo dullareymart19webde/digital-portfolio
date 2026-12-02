@@ -32,7 +32,7 @@
     <header class="header">
         <div class="header-left">
             <div class="logo-box">
-                <a href="#" class="logo-mark" aria-label="Rey Mart Dulla — home">
+                <a href="javascript:void(0);" onclick="switchTab('home', 'Home')" class="logo-mark" aria-label="Rey Mart Dulla — home">
                     <span class="logo-mark-text"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
                 </a>
             </div>
@@ -51,9 +51,6 @@
                 </div>
             </div>
 
-            <button class="tab-link" data-target="insights" onclick="switchTab('insights', 'Insights')">Insights</button>
-            
-            <!-- Renamed to About the Developer & placed after Insights -->
             <button class="tab-link" data-target="portfolio" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
             
             <button class="tab-link" data-target="contact" onclick="switchTab('contact', 'Contact')">Contact</button>
@@ -401,9 +398,9 @@
                         <div class="project-info">
                             <h4>Mindanaw Tribal School (MTS)</h4>
                             <p>An ongoing web platform developed for the Mindanaw Tribal School, focusing on preserving cultural heritage while providing modern educational resources.</p>
-                            <a href="#" target="_blank" class="view-link">
-                                Visit Live Project <i class='bx bx-link-external'></i>
-                            </a>
+                            <span class="view-link view-link-disabled">
+                                In Development <i class='bx bx-time-five'></i>
+                            </span>
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
@@ -411,9 +408,14 @@
                         <div class="project-info">
                             <h4>Online Voting System (E-Vote)</h4>
                             <p>A secure, fully functional web-based electronic voting platform. Designed to handle user authentication and reliable vote casting.</p>
-                            <a href="http://official-evote.rf.gd" target="_blank" class="view-link">
-                                Visit Live Project <i class='bx bx-link-external'></i>
-                            </a>
+                            <div class="project-actions">
+                                <a href="http://official-evote.rf.gd" target="_blank" rel="noopener noreferrer" class="view-link view-link-flush">
+                                    Visit Live Project <i class='bx bx-link-external'></i>
+                                </a>
+                                <a href="javascript:void(0);" onclick="openModal('cs-evote-modal')" class="view-link view-link-flush">
+                                    View Details <i class='bx bx-window-open'></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
@@ -455,9 +457,14 @@
 
                             <div class="shop-footer">
                                 <div class="shop-price">Inquire<span></span></div>
-                                <button class="btn-purchase" onclick="purchaseInquiry('PadMaster')">
-                                    <i class='bx bx-cart-add'></i> Contact Me
-                                </button>
+                                <div class="shop-footer-actions">
+                                    <button class="btn-purchase" onclick="purchaseInquiry('PadMaster')">
+                                        <i class='bx bx-cart-add'></i> Contact Me
+                                    </button>
+                                    <button class="btn-outline shop-detail-btn" onclick="openModal('cs-padmaster-modal')">
+                                        <i class='bx bx-window-open'></i> Details
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -471,9 +478,14 @@
 
                             <div class="shop-footer">
                                 <div class="shop-price">Inquire<span></span></div>
-                                <button class="btn-purchase" onclick="purchaseInquiry('Offline AI Engine (VAI)')">
-                                    <i class='bx bx-cart-add'></i> Contact Me
-                                </button>
+                                <div class="shop-footer-actions">
+                                    <button class="btn-purchase" onclick="purchaseInquiry('Offline AI Engine (VAI)')">
+                                        <i class='bx bx-cart-add'></i> Contact Me
+                                    </button>
+                                    <button class="btn-outline shop-detail-btn" onclick="openModal('cs-vai-modal')">
+                                        <i class='bx bx-window-open'></i> Details
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -540,48 +552,6 @@
         </section>
 
 
-        <!-- INSIGHTS TAB -->
-        <section id="insights" class="tab-content">
-            <div class="section-header">
-                <h2 class="heading">Tech <span>Insights</span></h2>
-                <p>Thoughts, tutorials, and my journey in software development.</p>
-            </div>
-            
-            <div class="insights-shell">
-                <div class="blog-grid">
-                <div class="blog-card">
-                    <div class="blog-thumb blog-thumb-photo"></div>
-                    <div class="blog-body">
-                        <span class="blog-tag">WEB DEVELOPMENT</span>
-                        <h3 class="blog-title">Why Next.js is the Future of React Applications</h3>
-                        <p class="blog-excerpt">Exploring the benefits of Server-Side Rendering and static site generation in modern web apps.</p>
-                        <span class="blog-more blog-more-soon">Full post coming soon <i class='bx bx-time-five' aria-hidden="true"></i></span>
-                    </div>
-                </div>
-                
-                <div class="blog-card">
-                    <div class="blog-thumb blog-thumb-ai"></div>
-                    <div class="blog-body">
-                        <span class="blog-tag">AI & MACHINE LEARNING</span>
-                        <h3 class="blog-title">Building an Offline AI Engine (VAI)</h3>
-                        <p class="blog-excerpt">The challenges and breakthroughs of creating a privacy-first AI agent running locally.</p>
-                        <span class="blog-more blog-more-soon">Full post coming soon <i class='bx bx-time-five' aria-hidden="true"></i></span>
-                    </div>
-                </div>
-
-                <div class="blog-card">
-                    <div class="blog-thumb blog-thumb-mobile"></div>
-                    <div class="blog-body">
-                        <span class="blog-tag">MOBILE DEV</span>
-                        <h3 class="blog-title">Cross-Platform Mobile Apps with Flutter</h3>
-                        <p class="blog-excerpt">How I use Flutter to deliver seamless mobile experiences on both iOS and Android simultaneously.</p>
-                        <span class="blog-more blog-more-soon">Full post coming soon <i class='bx bx-time-five' aria-hidden="true"></i></span>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-
         <!-- CONTACT TAB -->
         <section id="contact" class="tab-content">
             <div class="section-header">
@@ -638,10 +608,9 @@
                     <span class="footer-partnership-text">In partnership with <a href="https://daosecurity.onrender.com" target="_blank">DAO Security</a> for pen testing and security assurance.</span>
                 </p>
                 <div class="footer-socials">
-                    <a href="https://www.facebook.com/profile.php?id=61594969979712" target="_blank"><i class='bx bxl-facebook'></i></a>
-                    <a href="#"><i class='bx bxl-youtube'></i></a>
-                    <a href="#"><i class='bx bxl-linkedin'></i></a>
-                    <a href="https://github.com/dullareymart19webde" target="_blank"><i class='bx bxl-github'></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61594969979712" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class='bx bxl-facebook' aria-hidden="true"></i></a>
+                    <a href="https://github.com/dullareymart19webde" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github' aria-hidden="true"></i></a>
+                    <a href="mailto:dullareymart19@gmail.com" aria-label="Email"><i class='bx bx-envelope' aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="footer-col">
@@ -659,7 +628,7 @@
                     <li><a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')">Websites</a></li>
                     <li><a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')">Desktop Apps</a></li>
                     <li><a href="https://github.com/dullareymart19webde" target="_blank">Source Codes</a></li>
-                    <li><a href="javascript:void(0);" onclick="switchTabAndScroll('portfolio', 'About the Developer', 'portfolio-certs'); toggleCertificates();">Certifications</a></li>
+                    <li><a href="javascript:void(0);" onclick="switchTabAndScroll('portfolio', 'About the Developer', 'portfolio-certs', toggleCertificates);">Certifications</a></li>
                 </ul>
             </div>
             <div class="footer-col contact-col">
@@ -691,13 +660,13 @@
 
         <!-- Project Modals -->
         <!-- CASE STUDY MODALS -->
-    <div id="cs-evote-modal" class="modal-overlay">
+    <div id="cs-evote-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-evote-title">
         <div class="modal-content modal-case-study">
-            <button class="close-btn" onclick="closeModal('cs-evote-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cs-evote-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/evote.png" alt="E-Vote Case Study" class="modal-hero-img" decoding="async">
                 <span class="case-eyebrow">Web Platform</span>
-                <h2 class="case-title">Online Voting System (E-Vote)</h2>
+                <h2 class="case-title" id="cs-evote-title">Online Voting System (E-Vote)</h2>
                 
                 <div class="case-body">
                     <div>
@@ -721,15 +690,15 @@
         </div>
     </div>
 
-    <div id="cs-padmaster-modal" class="modal-overlay">
+    <div id="cs-padmaster-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-padmaster-title">
         <div class="modal-content modal-case-study">
-            <button class="close-btn" onclick="closeModal('cs-padmaster-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cs-padmaster-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <div class="case-hero case-hero-slate">
                     <h1 class="case-hero-title">PadMaster <i class='bx bx-cloud' style="color: #60a5fa;"></i></h1>
                 </div>
                 <span class="case-eyebrow">Premium Software</span>
-                <h2 class="case-title">PadMaster Cloud Productivity</h2>
+                <h2 class="case-title" id="cs-padmaster-title">PadMaster Cloud Productivity</h2>
                 
                 <div class="case-body">
                     <div>
@@ -753,15 +722,15 @@
         </div>
     </div>
 
-    <div id="cs-vai-modal" class="modal-overlay">
+    <div id="cs-vai-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-vai-title">
         <div class="modal-content modal-case-study">
-            <button class="close-btn" onclick="closeModal('cs-vai-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cs-vai-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <div class="case-hero case-hero-indigo">
                     <h1 class="case-hero-title case-hero-title-indigo">V.A.I <i class='bx bx-brain' style="color: #a78bfa;"></i></h1>
                 </div>
                 <span class="case-eyebrow">AI Engine</span>
-                <h2 class="case-title">Offline AI Engine (VAI)</h2>
+                <h2 class="case-title" id="cs-vai-title">Offline AI Engine (VAI)</h2>
                 
                 <div class="case-body">
                     <div>
@@ -785,12 +754,12 @@
         </div>
     </div>
 
-    <div id="project-cafe-modal" class="modal-overlay">
+    <div id="project-cafe-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-cafe-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('project-cafe-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('project-cafe-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img" decoding="async">
-                <h2>Cafe & Restaurant Pre-Ordering System</h2>
+                <h2 id="project-cafe-title">Cafe & Restaurant Pre-Ordering System</h2>
                 <p>This is a modern, high-performance web application built with Next.js and Tailwind CSS. It is designed to streamline the ordering process for cafes and restaurants.</p>
                 <p>Features include a dynamic menu, responsive cart state management, and an intuitive user interface for seamless advance order processing.</p>
             </div>
@@ -798,12 +767,12 @@
     </div>
 
     <!-- Dexter AI Assistant Modal -->
-    <div id="project-dexter-modal" class="modal-overlay">
+    <div id="project-dexter-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-dexter-title">
         <div class="modal-content modal-narrow">
-            <button class="close-btn" onclick="closeModal('project-dexter-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('project-dexter-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" class="modal-hero-img modal-hero-img-cover" decoding="async">
-                <h2>Dexter AI – Intelligent Workspace Companion</h2>
+                <h2 id="project-dexter-title">Dexter AI – Intelligent Workspace Companion</h2>
                 <div class="dexter-tags">
                     <span class="dexter-tag dexter-tag-indigo">Gemini 2.5 Flash</span>
                     <span class="dexter-tag dexter-tag-pink">FLUX.1 Art Studio</span>
@@ -835,55 +804,55 @@
         </div>
     </div>
 <!-- Certificate Modals -->
-    <div id="cert-devcon-modal" class="modal-overlay">
+    <div id="cert-devcon-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-devcon-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-devcon-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cert-devcon-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/devcon.jpg" alt="DEVCON Bits of Light" class="modal-hero-img" decoding="async">
-                <h2>DEVCON Bits of Light - Frontend Forge</h2>
+                <h2 id="cert-devcon-title">DEVCON Bits of Light - Frontend Forge</h2>
                 <p>This certificate was awarded for active participation in the Frontend Forge workshop during the DEVCON Bits of Light Roadshow. The workshop covered the fundamentals of UI/UX design, including design principles, Human-Computer Interaction (HCI), and user-centered design.</p>
                 <p>This experience highlighted my dedication to developing meaningful and accessible digital experiences while exploring creativity and innovation.</p>
             </div>
         </div>
     </div>
 
-    <div id="cert-ict-modal" class="modal-overlay">
+    <div id="cert-ict-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-ict-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-ict-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cert-ict-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" class="modal-hero-img" decoding="async">
-                <h2>ICT Days</h2>
+                <h2 id="cert-ict-title">ICT Days</h2>
                 <p>This certificate recognizes my participation and achievement during the Information & Communications Technology (ICT) Days. It reflects my ongoing commitment to staying updated with the latest technological trends and enhancing my technical skills in the fast-paced IT industry.</p>
             </div>
         </div>
     </div>
 
-    <div id="cert-seminar-modal" class="modal-overlay">
+    <div id="cert-seminar-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-seminar-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-seminar-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cert-seminar-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img" decoding="async">
-                <h2>Seminar & Workshop 2026</h2>
+                <h2 id="cert-seminar-title">Seminar & Workshop 2026</h2>
                 <p>Awarded for participating in the 2026 Technical Skills Development Seminar & Workshop. This event focused on collaborative problem-solving, advanced software development practices, and expanding practical knowledge in modern technology stacks.</p>
             </div>
         </div>
     </div>
-    <div id="cert-packet-tracer-modal" class="modal-overlay">
+    <div id="cert-packet-tracer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-packet-tracer-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-packet-tracer-modal')"><i class='bx bx-x'></i></button>
+            <button class="close-btn" onclick="closeModal('cert-packet-tracer-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" class="modal-hero-img" decoding="async">
-                <h2>Getting Started with Cisco Packet Tracer</h2>
+                <h2 id="cert-packet-tracer-title">Getting Started with Cisco Packet Tracer</h2>
                 <p>This certificate was awarded for successfully completing the "Getting Started with Cisco Packet Tracer" course, offered by Networking Academy through the Cisco Networking Academy program. It highlights foundational knowledge in network simulation and configuration.</p>
             </div>
         </div>
     </div>
 
     <!-- Privacy Policy Modal -->
-    <div id="privacy-modal" class="modal-overlay">
+    <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('privacy-modal')"><i class='bx bx-x'></i></button>
-            <h2>Privacy Policy</h2>
+            <button class="close-btn" onclick="closeModal('privacy-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <h2 id="privacy-title">Privacy Policy</h2>
             <p><strong>Last Updated: April 2026</strong></p>
             <p>Welcome to my personal portfolio. Your privacy is important to me. This policy outlines how your information is handled when you visit my digital portfolio.</p>
             
@@ -905,10 +874,10 @@
     </div>
     
     <!-- Terms of Service Modal -->
-    <div id="terms-modal" class="modal-overlay">
+    <div id="terms-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="terms-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('terms-modal')"><i class='bx bx-x'></i></button>
-            <h2>Terms of Service</h2>
+            <button class="close-btn" onclick="closeModal('terms-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <h2 id="terms-title">Terms of Service</h2>
             <p><strong>Last Updated: April 2026</strong></p>
             <p>By accessing and using this personal digital portfolio, you accept and agree to be bound by the terms and provision of this agreement.</p>
             
@@ -930,37 +899,48 @@
     </div>
 
     <!-- Photo Gallery Modal -->
-    <div id="gallery-modal" class="modal-overlay">
+    <div id="gallery-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="gallery-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('gallery-modal')"><i class='bx bx-x'></i></button>
-            <h2>Photo Gallery</h2>
+            <button class="close-btn" onclick="closeModal('gallery-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <h2 id="gallery-title">Photo Gallery</h2>
             <p>A glimpse into my life, setup, and events.</p>
             
             <div class="gallery-grid">
-                <!-- Replace these src attributes with your actual photo paths -->
-                <div class="gallery-item"><img src="img/p1.jpg" alt="Gallery Photo 1" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
-                <div class="gallery-item"><img src="img/p2.jpg" alt="Gallery Photo 2" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
-                <div class="gallery-item"><img src="img/p3.jpg" alt="Gallery Photo 3" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
-                <div class="gallery-item"><img src="img/p4.jpeg" alt="Gallery Photo 4" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
-                <div class="gallery-item"><img src="img/p5.jpeg" alt="Gallery Photo 5" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
-                <div class="gallery-item"><img src="img/p6.jpg" alt="Gallery Photo 6" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
+                <button type="button" class="gallery-item" onclick="openZoom('img/p1.jpg')" aria-label="Enlarge gallery photo 1">
+                    <img src="img/p1.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-item" onclick="openZoom('img/p2.jpg')" aria-label="Enlarge gallery photo 2">
+                    <img src="img/p2.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-item" onclick="openZoom('img/p3.jpg')" aria-label="Enlarge gallery photo 3">
+                    <img src="img/p3.jpg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-item" onclick="openZoom('img/p4.jpeg')" aria-label="Enlarge gallery photo 4">
+                    <img src="img/p4.jpeg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-item" onclick="openZoom('img/p5.jpeg')" aria-label="Enlarge gallery photo 5">
+                    <img src="img/p5.jpeg" alt="" loading="lazy" decoding="async">
+                </button>
+                <button type="button" class="gallery-item" onclick="openZoom('img/p6.jpg')" aria-label="Enlarge gallery photo 6">
+                    <img src="img/p6.jpg" alt="" loading="lazy" decoding="async">
+                </button>
             </div>
         </div>
     </div>
 
 
     <!-- Image Zoom Modal -->
-    <div id="zoom-modal" class="modal-overlay">
+    <div id="zoom-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged photo">
         <div class="modal-content zoom-modal-content">
-            <button class="close-btn" onclick="closeModal('zoom-modal')"><i class='bx bx-x'></i></button>
-            <img id="zoomed-image" src="" alt="Zoomed Photo" decoding="async">
+            <button class="close-btn" onclick="closeModal('zoom-modal')" aria-label="Close enlarged photo"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <img id="zoomed-image" src="" alt="Enlarged photo" decoding="async">
         </div>
     </div>
 
     <!-- Floating Quick Contact Button -->
-    <a href="javascript:void(0);" onclick="switchTab('contact')" class="floating-contact" title="Hire Me">
-        <i class='bx bx-message-square-dots'></i>
-    </a>
+    <button type="button" onclick="switchTab('contact', 'Contact')" class="floating-contact" aria-label="Go to contact form">
+        <i class='bx bx-message-square-dots' aria-hidden="true"></i>
+    </button>
 
     <!-- Floating Back to Top Button -->
     <button id="backToTopBtn" class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
@@ -1006,7 +986,7 @@
 
 
 
-        function switchTabAndScroll(tabId, tabTitle, targetSectionId) {
+        function switchTabAndScroll(tabId, tabTitle, targetSectionId, afterSwitch) {
             switchTab(tabId, tabTitle);
             
             // Sync with project category filters if applicable
@@ -1016,6 +996,9 @@
             
             // Wait for tab transition, then scroll
             setTimeout(() => {
+                // Run the callback first so the target is laid out before we measure it
+                if (typeof afterSwitch === 'function') afterSwitch();
+
                 const targetElement = document.getElementById(targetSectionId);
                 if (targetElement) {
                     const headerOffset = 80;
@@ -1038,6 +1021,9 @@
         }
 
         function switchTab(tabId, tabTitle = '') {
+            const currentTab = document.querySelector('.tab-content.active');
+            const tabChanged = !currentTab || currentTab.id !== tabId;
+
             let tabContents = document.getElementsByClassName("tab-content");
             for (let i = 0; i < tabContents.length; i++) {
                 tabContents[i].classList.remove("active");
@@ -1073,26 +1059,104 @@
                 const mobileTitle = document.getElementById('mobile-page-title');
                 if (mobileTitle) mobileTitle.textContent = tabTitle;
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function openModal(modalId) {
-            document.getElementById(modalId).classList.add('show');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('show');
-            
-            
-            if (document.querySelectorAll('.modal-overlay.show').length === 0) {
-                document.body.style.overflow = 'auto';
+            // Only jump to the top when the tab actually changed — otherwise
+            // switchTabAndScroll's targeted scroll gets cancelled.
+            if (tabChanged) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
+        // --- Modal system: focus trap, Escape to close, backdrop to close ---
+        const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+        let lastFocusedElement = null;
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            lastFocusedElement = document.activeElement;
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            // The overlay transitions visibility:hidden -> visible, and focus()
+            // is a no-op while it is still hidden. Wait for the element to be
+            // genuinely focusable rather than guessing at a frame count.
+            const focusFirst = () => {
+                const first = modal.querySelector(FOCUSABLE);
+                if (!first) return;
+                first.focus();
+                if (!modal.contains(document.activeElement)) {
+                    // Still not focusable — retry once the transition settles.
+                    setTimeout(focusFirst, 60);
+                }
+            };
+            requestAnimationFrame(focusFirst);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+
+            if (document.querySelectorAll('.modal-overlay.show').length === 0) {
+                document.body.style.overflow = 'auto';
+            }
+            // Return focus to whatever opened the dialog
+            if (lastFocusedElement && document.contains(lastFocusedElement)) {
+                lastFocusedElement.focus();
+            }
+        }
+
+        // Escape closes the topmost dialog
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const open = document.querySelectorAll('.modal-overlay.show');
+            if (open.length === 0) return;
+            closeModal(open[open.length - 1].id);
+        });
+
+        // Tab is trapped inside the topmost dialog
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+            const open = document.querySelectorAll('.modal-overlay.show');
+            if (open.length === 0) return;
+            const modal = open[open.length - 1];
+            const items = Array.from(modal.querySelectorAll(FOCUSABLE))
+                .filter(el => el.checkVisibility
+                    ? el.checkVisibility({ visibilityProperty: true })
+                    : el.offsetParent !== null);
+            if (items.length === 0) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+
+            // Focus escaped the dialog — pull it back to the first control
+            if (!modal.contains(document.activeElement)) {
+                e.preventDefault();
+                first.focus();
+                return;
+            }
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+
+        // Clicking the backdrop (outside the dialog panel) closes it
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeModal(overlay.id);
+            });
+        });
+
         function openZoom(src) {
             document.getElementById('zoomed-image').src = src;
-            document.getElementById('zoom-modal').classList.add('show');
+            // Route through openModal so the zoom dialog gets the same
+            // scroll lock, aria state and focus handling as every other modal.
+            openModal('zoom-modal');
         }
 
         const themeToggle = document.getElementById('theme-toggle');
@@ -1103,6 +1167,8 @@
             if (localStorage.getItem('theme') === 'dark') {
                 body.classList.add('dark-mode');
                 themeIcon.classList.replace('bx-moon', 'bx-sun');
+                themeToggle.setAttribute('aria-label', 'Switch to light mode');
+                themeToggle.setAttribute('aria-pressed', 'true');
             }
         } catch(e) {}
 
@@ -1284,7 +1350,7 @@
                     if (response.ok) {
                         contactForm.reset();
                         showToast({
-                            title: 'Message Sent Successfully! 🎉',
+                            title: 'Message sent successfully',
                             message: 'Thank you for reaching out. I typically respond to all inquiries within 24 hours.',
                             type: 'success',
                             actionText: 'Download Client Intake Form'
@@ -1292,7 +1358,7 @@
                     } else {
                         showToast({
                             title: 'Submission Issue',
-                            message: 'Could not send via server. Please contact directly at reymartdulla17@gmail.com',
+                            message: 'Could not send via server. Please contact directly at dullareymart19@gmail.com',
                             type: 'error'
                         });
                     }
@@ -1300,7 +1366,7 @@
                 .catch(error => {
                     showToast({
                         title: 'Submission Failed',
-                        message: 'Network error. Please email directly at reymartdulla17@gmail.com',
+                        message: 'Network error. Please email directly at dullareymart19@gmail.com',
                         type: 'error'
                     });
                 })
@@ -1335,7 +1401,7 @@
         // --- Store Purchase Inquiry Logic ---
         function purchaseInquiry(productName) {
             // Switch to Contact Tab
-            switchTab('contact');
+            switchTab('contact', 'Contact');
             
             // Prefill Subject with product name
             const subjectInput = document.querySelector('input[name="subject"]');
@@ -1352,8 +1418,6 @@
                 }, 2000);
             }
             
-            // Scroll to the contact form smoothly
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         }
 
         // --- KONAMI CODE EASTER EGG ---
@@ -1373,7 +1437,7 @@
         });
 
         function activateEasterEgg() {
-            alert("🎮 YOU FOUND THE DEVELOPER EASTER EGG! 🎮\n\nLeveling up your digital experience...");
+            alert("You found the developer Easter egg!\n\nLeveling up your digital experience...");
             document.body.style.animation = "spin 1s linear";
             setTimeout(() => { document.body.style.animation = ""; }, 1000);
             

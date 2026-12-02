@@ -12,7 +12,7 @@ Built as a modern, premium Single Page Application (SPA), this portfolio utilize
 * **Fonts:** Inter (UI) and JetBrains Mono (the `</rey>` wordmark).
 
 ## 📂 Project Sections
-1. **Home:** Introduction, typing animation hero section, and quick-access navigation.
+1. **Home:** Introduction, 3D pointer-tilted tech-stack card, and quick-access navigation.
 2. **Digital Portfolio:** Details about my background as an IT Student at Torres Capitol College, and an interactive look at my core technical skills and certificates.
 3. **Projects:** 
    * **Web Platforms:** Live case studies of web platforms I have built (e.g., Mindanaw Tribal School, Online Voting System, El Roi Christian Academy).
