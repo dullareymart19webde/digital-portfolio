@@ -31,6 +31,20 @@
     --extrude-shadow: rgba(0, 0, 0, 0.35);
     /* Syntax punctuation in the wordmark — one step behind the name */
     --bracket-color: #8a8f98;
+    /* Spacing scale — one rhythm for the whole page */
+    --space-1: 0.4rem;
+    --space-2: 0.8rem;
+    --space-3: 1.2rem;
+    --space-4: 1.6rem;
+    --space-5: 2.4rem;
+    --space-6: 3.2rem;
+    --space-7: 4.8rem;
+    --space-8: 6.4rem;
+    --space-9: 9.6rem;
+    /* Motion — two durations, reserved for deliberate moments */
+    --dur-fast: 150ms;
+    --dur-base: 250ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 body.dark-mode {
         --bg-color: #0a0e17;
@@ -233,6 +247,23 @@ body.dark-mode .shape-center {
     align-items: center;
     gap: 4rem; 
 }
+/* Skip link — keyboard users jump past the nav */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10000;
+    padding: 1.2rem 2rem;
+    background: var(--main-color);
+    color: var(--bg-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 0 0 0.8rem 0;
+}
+.skip-link:focus {
+    left: 0;
+}
+
 /* =========================================================================
    HEADER LOCKUP — </rey> extruded monospace wordmark
    Depth is built from light/shadow only; no new hues are introduced.
@@ -323,13 +354,6 @@ body.dark-mode .shape-center {
     box-shadow: 0 5px 15px var(--main-fade);
 }
 
-.dropdown-icon {
-    font-size: 1.6rem;
-    vertical-align: middle;
-    margin-left: 0.3rem;
-    transition: transform 0.3s;
-}
-
 /* Dropdown Styles */
 .dropdown-wrapper {
     position: relative;
@@ -361,10 +385,6 @@ body.dark-mode .dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(5px);
-}
-
-.dropdown-wrapper:hover .dropdown-icon {
-    transform: rotate(180deg);
 }
 
 .dropdown-menu::before {
@@ -498,8 +518,9 @@ body.dark-mode .dropdown-menu {
    the same depth ramp as the wordmark, at a smaller scale */
 .section-heading {
     text-align: center;
-    margin-bottom: 3rem;
-    font-size: 4rem;
+    margin-bottom: var(--space-6);
+    font-size: clamp(2.6rem, 4vw, 4rem);
+    letter-spacing: -0.02em;
 }
 .section-heading::after {
     content: '';
@@ -546,10 +567,11 @@ body.dark-mode .dropdown-menu {
     letter-spacing: 2px;
 }
 .home-text h1 {
-    font-size: 5.5rem;
+    font-size: clamp(3.4rem, 5.2vw, 5.5rem);
     font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 2rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-5);
     color: var(--text-color);
 }
 .text-highlight {
@@ -995,41 +1017,6 @@ body.dark-mode .cert-img-wrapper {
 }
 .view-link:hover { text-decoration: underline; color: var(--accent-color); }
 
-/* Apps / Coming Soon */
-.coming-soon-box {
-    background: var(--header-bg);
-    backdrop-filter: blur(5px);
-    border-radius: 2rem;
-    padding: 6rem 3rem;
-    text-align: center;
-    box-shadow: var(--shadow);
-    border: 2px dashed var(--main-light);
-    max-width: 600px;
-    margin: 4rem auto 0; 
-    transition: 0.3s;
-}
-.coming-soon-box:hover {
-    transform: translateY(-5px);
-    border-color: var(--main-color);
-    background: var(--card-bg);
-}
-.coming-soon-box i {
-    font-size: 6.5rem;
-    color: var(--main-color);
-    margin-bottom: 2rem;
-    animation: bounce 2s infinite ease-in-out;
-}
-.coming-soon-box h3 {
-    font-size: 2.4rem;
-    color: var(--text-color);
-    margin-bottom: 1rem;
-}
-.coming-soon-box p {
-    font-size: 1.6rem;
-    color: var(--p-color);
-    line-height: 1.6;
-}
-
 /* Contact */
 .contact-container {
     max-width: 700px;
@@ -1325,21 +1312,6 @@ body.dark-mode .cert-img-wrapper {
     color: var(--p-color);
     line-height: 1.7;
     margin-bottom: 1.5rem;
-}
-
-.modal-tech-tags {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 2rem;
-}
-.modal-tech-tags span {
-    background: var(--main-fade);
-    color: var(--main-color);
-    padding: 0.5rem 1.5rem;
-    border-radius: 5rem;
-    font-size: 1.3rem;
-    font-weight: 600;
 }
 
 /* Gallery Grid */
@@ -2092,34 +2064,10 @@ body.dark-mode .cert-img-wrapper {
     position: relative;
     margin-top: 3rem;
 }
-.insights-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(8px);
-    border-radius: 15px;
-}
-.insights-overlay-pill {
-    background: var(--card-bg);
-    padding: 1.5rem 3rem;
-    border-radius: 50px;
-    border: 2px solid var(--main-color);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
-.insights-overlay-title {
-    color: var(--text-color);
-    font-size: 2rem;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/* Posts are drafted but not published — say so instead of a dead link */
+.blog-more-soon {
+    color: var(--p-color);
+    cursor: default;
 }
 .blog-grid {
     display: grid;
@@ -2201,7 +2149,7 @@ body.dark-mode .cert-img-wrapper {
 
 /* --- Section rhythm --- */
 .section-block {
-    margin-top: 8rem;
+    margin-top: var(--space-9);
 }
 .section-block-faq {
     margin-bottom: 4rem;
@@ -2338,6 +2286,12 @@ body.dark-mode .cert-img-wrapper {
     display: flex;
     align-items: center;
     gap: 10px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
 }
 .cert-toggle-icon {
     font-size: 2rem;
@@ -2442,7 +2396,7 @@ body.dark-mode .cert-img-wrapper {
 
 /* --- High-End Tech Stack Marquee / Ticker --- */
 .tech-marquee-wrapper {
-    margin: 6rem 0 3.5rem;
+    margin: var(--space-8) 0 var(--space-6);
     padding: 2.2rem 0;
     background: var(--card-bg);
     border-top: 1px solid var(--border-color);
@@ -2458,10 +2412,12 @@ body.dark-mode .cert-img-wrapper {
     animation-play-state: paused;
 }
 
+/* The track is cloned once in JS so the markup stays at 13 items instead of 26.
+   The clone is aria-hidden so assistive tech hears each technology once. */
 .marquee-track {
     display: flex;
     align-items: center;
-    gap: 2.4rem;
+    gap: var(--space-5);
     width: max-content;
     animation: scroll-marquee 32s linear infinite;
     will-change: transform;
@@ -2561,9 +2517,6 @@ body.dark-mode .marquee-item {
     .github-stats-section .github-card img {
         height: auto !important;
         max-width: 100% !important;
-    }
-    .video-intro {
-        margin: 1rem 0 !important;
     }
     .blog-grid {
         grid-template-columns: 1fr !important;

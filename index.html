@@ -20,9 +20,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Modern Engineering Blueprint Tech Grid & Ambient Spotlight (Linear/Vercel Aesthetic) -->
     <div class="bg-grid-pattern" aria-hidden="true"></div>
     <div class="bg-ambient-spotlight" aria-hidden="true"></div>
@@ -38,8 +38,8 @@
             </div>
         </div>
 
-        <nav class="tab-nav">
-            <button class="tab-link active" data-target="home" onclick="switchTab('home', 'Home')">Home</button>
+        <nav class="tab-nav" id="primaryNav" aria-label="Primary">
+            <button class="tab-link active" data-target="home" aria-current="page" onclick="switchTab('home', 'Home')">Home</button>
             
             <div class="dropdown-wrapper">
                 <!-- Removed arrow down -->
@@ -67,16 +67,16 @@
         <div id="mobile-page-title" class="mobile-page-title">Home</div>
 
         <div class="header-right">
-            <button id="theme-toggle" class="theme-btn"><i class='bx bx-moon'></i></button>
+            <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false"><i class='bx bx-moon' aria-hidden="true"></i></button>
             <div class="desktop-only desktop-flex">
                 <a href="my-cv.pdf" download class="btn-outline header-btn">Download CV</a>
                 <a href="javascript:void(0);" onclick="switchTab('contact', 'Contact')" class="btn-outline header-btn">Hire Me</a>
                 <a href="Client_Intake_Form.doc" download class="btn-primary header-btn header-btn-solid">Start a Project</a>
             </div>
-            <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><i class='bx bx-menu' aria-hidden="true"></i></button>
         </div>
     </header>
-    <main class="main-content">
+    <main class="main-content" id="main-content">
         <!-- Decorative Floating Visuals -->
         <div class="floating-icon icon-1"><i class='bx bxl-flutter'></i></div>
         <div class="floating-icon icon-2"><i class='bx bxl-android'></i></div>
@@ -90,7 +90,7 @@
                         <span class="status-pulse-dot"></span>
                         <span>Available for Freelance & Full-Stack Projects</span>
                     </div>
-                    <h3 class="static-intro">Rey Mart Dulla <span class="logo-sub">Software, Web & Mobile App Developer</span></h3>
+                    <p class="static-intro">Rey Mart Dulla <span class="logo-sub">Software, Web & Mobile App Developer</span></p>
                     <h1>Engineering Smart <br><span class="text-highlight">Digital Solutions.</span></h1>
                     <p>Combining backend reliability with frontend clarity. I build responsive web platforms, efficient desktop applications, and cross-platform mobile apps tailored for real-world problem-solving.</p>
                     <div class="hero-actions">
@@ -108,13 +108,13 @@
                         </div>
                         <div class="tilt-layer tilt-layer-2">
                             <div class="tech-icons">
-                                <i class="fab fa-python"></i>
-                                <i class="fab fa-js"></i>
-                                <i class="fab fa-java"></i>
-                                <i class="fab fa-html5"></i>
-                                <i class="fab fa-css3-alt"></i>
-                                <i class="fab fa-php"></i>
-                                <i class="fab fa-android"></i>
+                                <i class="bx bxl-python"></i>
+                                <i class="bx bxl-javascript"></i>
+                                <i class="bx bxl-java"></i>
+                                <i class="bx bxl-html5"></i>
+                                <i class="bx bxl-css3"></i>
+                                <i class="bx bxl-php"></i>
+                                <i class="bx bxl-android"></i>
                                 <i class='bx bxl-flutter'></i>
                             </div>
                         </div>
@@ -125,37 +125,22 @@
                     </div>
                 </div>
             </div>
-            <!-- TECH STACK MARQUEE -->
+            <!-- TECH STACK MARQUEE — the track is duplicated in CSS, not markup -->
             <div class="tech-marquee-wrapper">
                 <div class="marquee-track">
-                    <div class="marquee-item"><i class="fab fa-html5" style="color: #E34F26;"></i> <span>HTML5</span></div>
-                    <div class="marquee-item"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> <span>CSS3</span></div>
-                    <div class="marquee-item"><i class="fab fa-js" style="color: #F7DF1E;"></i> <span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="fab fa-react" style="color: #61DAFB;"></i> <span>React</span></div>
-                    <div class="marquee-item"><i class="fab fa-python" style="color: #3776AB;"></i> <span>Python</span></div>
-                    <div class="marquee-item"><i class="fab fa-java" style="color: #E76F00;"></i> <span>Java</span></div>
-                    <div class="marquee-item"><i class="fab fa-php" style="color: #777BB4;"></i> <span>PHP</span></div>
-                    <div class="marquee-item"><i class="fas fa-database" style="color: #4479A1;"></i> <span>MySQL</span></div>
+                    <div class="marquee-item"><i class="bx bxl-html5" style="color: #E34F26;"></i> <span>HTML5</span></div>
+                    <div class="marquee-item"><i class="bx bxl-css3" style="color: #1572B6;"></i> <span>CSS3</span></div>
+                    <div class="marquee-item"><i class="bx bxl-javascript" style="color: #F7DF1E;"></i> <span>JavaScript</span></div>
+                    <div class="marquee-item"><i class="bx bxl-react" style="color: #61DAFB;"></i> <span>React</span></div>
+                    <div class="marquee-item"><i class="bx bxl-python" style="color: #3776AB;"></i> <span>Python</span></div>
+                    <div class="marquee-item"><i class="bx bxl-java" style="color: #E76F00;"></i> <span>Java</span></div>
+                    <div class="marquee-item"><i class="bx bxl-php" style="color: #777BB4;"></i> <span>PHP</span></div>
+                    <div class="marquee-item"><i class="bx bx-data" style="color: #4479A1;"></i> <span>MySQL</span></div>
                     <div class="marquee-item"><i class="bx bxl-flutter" style="color: #02569B;"></i> <span>Flutter</span></div>
-                    <div class="marquee-item"><i class="fab fa-android" style="color: #3DDC84;"></i> <span>Android</span></div>
-                    <div class="marquee-item"><i class="fas fa-fire" style="color: #FFA611;"></i> <span>Firebase</span></div>
-                    <div class="marquee-item"><i class="fab fa-node-js" style="color: #68A063;"></i> <span>Node.js</span></div>
-                    <div class="marquee-item"><i class="fab fa-git-alt" style="color: #F05032;"></i> <span>Git</span></div>
-                    
-                    <!-- DUPLICATE FOR SEAMLESS 100% INFINITE LOOP -->
-                    <div class="marquee-item"><i class="fab fa-html5" style="color: #E34F26;"></i> <span>HTML5</span></div>
-                    <div class="marquee-item"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> <span>CSS3</span></div>
-                    <div class="marquee-item"><i class="fab fa-js" style="color: #F7DF1E;"></i> <span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="fab fa-react" style="color: #61DAFB;"></i> <span>React</span></div>
-                    <div class="marquee-item"><i class="fab fa-python" style="color: #3776AB;"></i> <span>Python</span></div>
-                    <div class="marquee-item"><i class="fab fa-java" style="color: #E76F00;"></i> <span>Java</span></div>
-                    <div class="marquee-item"><i class="fab fa-php" style="color: #777BB4;"></i> <span>PHP</span></div>
-                    <div class="marquee-item"><i class="fas fa-database" style="color: #4479A1;"></i> <span>MySQL</span></div>
-                    <div class="marquee-item"><i class="bx bxl-flutter" style="color: #02569B;"></i> <span>Flutter</span></div>
-                    <div class="marquee-item"><i class="fab fa-android" style="color: #3DDC84;"></i> <span>Android</span></div>
-                    <div class="marquee-item"><i class="fas fa-fire" style="color: #FFA611;"></i> <span>Firebase</span></div>
-                    <div class="marquee-item"><i class="fab fa-node-js" style="color: #68A063;"></i> <span>Node.js</span></div>
-                    <div class="marquee-item"><i class="fab fa-git-alt" style="color: #F05032;"></i> <span>Git</span></div>
+                    <div class="marquee-item"><i class="bx bxl-android" style="color: #3DDC84;"></i> <span>Android</span></div>
+                    <div class="marquee-item"><i class="bx bxl-firebase" style="color: #FFA611;"></i> <span>Firebase</span></div>
+                    <div class="marquee-item"><i class="bx bxl-nodejs" style="color: #68A063;"></i> <span>Node.js</span></div>
+                    <div class="marquee-item"><i class="bx bxl-git" style="color: #F05032;"></i> <span>Git</span></div>
                 </div>
             </div>
             <!-- SERVICES SECTION -->
@@ -278,7 +263,7 @@
             <div class="about-grid" id="portfolio-about">
                 <div class="about-img-box">
                     <div class="image-blob-bg"></div>
-                    <img src="img/profile.jpg" alt="Rey Mart Dulla">
+                    <img src="img/profile.jpg" alt="Rey Mart Dulla" decoding="async">
                     <div class="sticker badge-dev"><i class='bx bx-mobile'></i> Mobile Dev</div>
                 </div>
                 <div class="about-text">
@@ -291,28 +276,28 @@
                     <div class="about-actions"><button class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class='bx bx-download'></i> Download CV</a></div>
 
                     <div class="skills-grid" id="portfolio-skills">
-                        <div class="skill-card animate-on-scroll"><i class="fab fa-html5"></i><h4>HTML/CSS</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fab fa-js"></i><h4>JavaScript & React</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fab fa-python"></i><h4>Python</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fab fa-java"></i><h4>Java</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fab fa-php"></i><h4>PHP</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fas fa-database"></i><h4>MySQL & Firebase</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fas fa-laptop-code"></i><h4>Android Studio & VS Code</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-html5"></i><h4>HTML/CSS</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-javascript"></i><h4>JavaScript & React</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-python"></i><h4>Python</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-java"></i><h4>Java</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-php"></i><h4>PHP</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bx-data"></i><h4>MySQL & Firebase</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bx-laptop"></i><h4>Android Studio & VS Code</h4></div>
                         <div class="skill-card animate-on-scroll"><i class="bx bxl-flutter"></i><h4>Flutter / Dart</h4></div>
                         <div class="skill-card animate-on-scroll"><i class="bx bxl-android"></i><h4>Android / Kotlin</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="fab fa-swift"></i><h4>React Native</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-typescript"></i><h4>React Native</h4></div>
                     </div>
 
                     <!-- CERTIFICATIONS SECTION (Aligned neatly under the bio/skills) -->
                     <div class="certifications-section" id="portfolio-certs">
-                        <h3 class="cert-heading" onclick="toggleCertificates()">
+                        <button type="button" class="cert-heading" id="certToggle" aria-expanded="false" aria-controls="cert-grid-container" onclick="toggleCertificates()">
                             <span>Certificates</span>
-                            <i class='bx bx-chevron-down cert-toggle-icon' id="cert-toggle-icon"></i>
-                        </h3>
+                            <i class='bx bx-chevron-down cert-toggle-icon' id="cert-toggle-icon" aria-hidden="true"></i>
+                        </button>
                         <div class="cert-grid" id="cert-grid-container" hidden>
                             <div class="cert-card animate-on-scroll" onclick="openModal('cert-devcon-modal')">
                                 <div class="cert-img-wrapper">
-                                    <img src="img/devcon.jpg" alt="DEVCON Bits of Light" loading="lazy">
+                                    <img src="img/devcon.jpg" alt="DEVCON Bits of Light" loading="lazy" decoding="async">
                                 </div>
                                 <div class="cert-info">
                                     <h4>DEVCON Bits of Light</h4>
@@ -321,7 +306,7 @@
                             </div>
                             <div class="cert-card animate-on-scroll" onclick="openModal('cert-ict-modal')">
                                 <div class="cert-img-wrapper">
-                                    <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" loading="lazy">
+                                    <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" loading="lazy" decoding="async">
                                 </div>
                                 <div class="cert-info">
                                     <h4>ICT Days</h4>
@@ -330,7 +315,7 @@
                             </div>
                             <div class="cert-card animate-on-scroll" onclick="openModal('cert-seminar-modal')">
                                 <div class="cert-img-wrapper">
-                                    <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" loading="lazy">
+                                    <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" loading="lazy" decoding="async">
                                 </div>
                                 <div class="cert-info">
                                     <h4>Seminar & Workshop 2026</h4>
@@ -339,7 +324,7 @@
                             </div>
                             <div class="cert-card animate-on-scroll" onclick="openModal('cert-packet-tracer-modal')">
                                 <div class="cert-img-wrapper">
-                                    <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" loading="lazy">
+                                    <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" loading="lazy" decoding="async">
                                 </div>
                                 <div class="cert-info">
                                     <h4>Cisco Packet Tracer</h4>
@@ -355,10 +340,10 @@
             <div class="github-stats-section">
                 <h3 class="heading github-heading">GitHub <span>Activity</span></h3>
                 <div class="github-card">
-                    <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's Github chart" />
+                    <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's Github chart" / decoding="async">
                     <div class="github-stats-row">
-                        <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="GitHub Stats" class="github-stat-img" />
-                        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="Top Languages" class="github-stat-img" />
+                        <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="GitHub Stats" class="github-stat-img" / decoding="async">
+                        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="Top Languages" class="github-stat-img" / decoding="async">
                     </div>
                 </div>
             </div>
@@ -396,7 +381,7 @@
                 <div class="projects-container projects-container-web">
                     <div class="project-card spotlight-card animate-on-scroll">
                         <div class="badge-ongoing badge-ai">AI PLATFORM</div>
-                        <div class="img-wrapper img-wrapper-flush"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="img-cover"></div>
+                        <div class="img-wrapper img-wrapper-flush"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
                             <h4>Dexter AI – Intelligent Workspace Assistant</h4>
                             <p>Next-Gen Multimodal AI companion powered by Gemini 2.5 Flash & Firebase. Features multi-turn chat memory, vision analysis, live web search, code sandbox runner, voice input & TTS, KaTeX math, and Mermaid diagrams.</p>
@@ -412,7 +397,7 @@
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
                         <div class="badge-ongoing">ONGOING</div>
-                        <div class="img-wrapper"><img src="img/mts-logo.png" alt="Mindanaw Tribal School" loading="lazy"></div>
+                        <div class="img-wrapper"><img src="img/mts-logo.png" alt="Mindanaw Tribal School" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>Mindanaw Tribal School (MTS)</h4>
                             <p>An ongoing web platform developed for the Mindanaw Tribal School, focusing on preserving cultural heritage while providing modern educational resources.</p>
@@ -422,7 +407,7 @@
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="img-wrapper"><img src="img/evote.png" alt="Online Voting System" loading="lazy"></div>
+                        <div class="img-wrapper"><img src="img/evote.png" alt="Online Voting System" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>Online Voting System (E-Vote)</h4>
                             <p>A secure, fully functional web-based electronic voting platform. Designed to handle user authentication and reliable vote casting.</p>
@@ -432,7 +417,7 @@
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="img-wrapper"><img src="img/el-roi.png" alt="El Roi Christian Academy" loading="lazy"></div>
+                        <div class="img-wrapper"><img src="img/el-roi.png" alt="El Roi Christian Academy" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>El Roi Christian Academy (ERCA)</h4>
                             <p>An official web platform developed for El Roi Christian Academy, providing information on educational programs, admissions, and the latest updates for students and parents.</p>
@@ -443,7 +428,7 @@
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
                         <div class="badge-ongoing badge-new">NEW</div>
-                        <div class="img-wrapper img-wrapper-flush"><img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" loading="lazy" class="img-cover"></div>
+                        <div class="img-wrapper img-wrapper-flush"><img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
                             <h4>Cafe & Restaurant Pre-Ordering System</h4>
                             <p>An advanced Pre-Ordering System built with Next.js, featuring a beautiful UI for browsing menus, managing cart states, and processing advance orders seamlessly.</p>
@@ -505,7 +490,7 @@
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro badge-ai">AI WEB & APK</div>
                         <div class="shop-img-box shop-img-box-tight">
-                            <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="shop-app-icon">
+                            <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Dexter (AI Assistant)</h3>
@@ -525,7 +510,7 @@
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro">OFFLINE AI</div>
                         <div class="shop-img-box shop-img-box-loose">
-                            <img src="img/Chatbuddy_logo_nobg.png" alt="Chatbuddy (Offline AI)" loading="lazy" class="shop-app-icon">
+                            <img src="img/Chatbuddy_logo_nobg.png" alt="Chatbuddy (Offline AI)" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Chatbuddy (Offline AI)</h3>
@@ -540,7 +525,7 @@
                     <div class="shop-item spotlight-card animate-on-scroll">
                         <div class="badge-pro">AI ENGINE</div>
                         <div class="shop-img-box shop-img-box-loose">
-                            <img src="img/atmos_logo_nobg.png" alt="Atmos AI" loading="lazy" class="shop-app-icon">
+                            <img src="img/atmos_logo_nobg.png" alt="Atmos AI" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Atmos AI</h3>
@@ -563,13 +548,6 @@
             </div>
             
             <div class="insights-shell">
-                <div class="insights-overlay">
-                    <div class="insights-overlay-pill">
-                        <h3 class="insights-overlay-title">
-                            <i class='bx bx-loader-alt bx-spin' style="color: var(--main-color);"></i> Updating...
-                        </h3>
-                    </div>
-                </div>
                 <div class="blog-grid">
                 <div class="blog-card">
                     <div class="blog-thumb blog-thumb-photo"></div>
@@ -577,7 +555,7 @@
                         <span class="blog-tag">WEB DEVELOPMENT</span>
                         <h3 class="blog-title">Why Next.js is the Future of React Applications</h3>
                         <p class="blog-excerpt">Exploring the benefits of Server-Side Rendering and static site generation in modern web apps.</p>
-                        <a href="javascript:void(0);" class="blog-more">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                        <span class="blog-more blog-more-soon">Full post coming soon <i class='bx bx-time-five' aria-hidden="true"></i></span>
                     </div>
                 </div>
                 
@@ -587,7 +565,7 @@
                         <span class="blog-tag">AI & MACHINE LEARNING</span>
                         <h3 class="blog-title">Building an Offline AI Engine (VAI)</h3>
                         <p class="blog-excerpt">The challenges and breakthroughs of creating a privacy-first AI agent running locally.</p>
-                        <a href="javascript:void(0);" class="blog-more">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                        <span class="blog-more blog-more-soon">Full post coming soon <i class='bx bx-time-five' aria-hidden="true"></i></span>
                     </div>
                 </div>
 
@@ -597,7 +575,7 @@
                         <span class="blog-tag">MOBILE DEV</span>
                         <h3 class="blog-title">Cross-Platform Mobile Apps with Flutter</h3>
                         <p class="blog-excerpt">How I use Flutter to deliver seamless mobile experiences on both iOS and Android simultaneously.</p>
-                        <a href="javascript:void(0);" class="blog-more">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                        <span class="blog-more blog-more-soon">Full post coming soon <i class='bx bx-time-five' aria-hidden="true"></i></span>
                     </div>
                 </div>
             </div>
@@ -717,7 +695,7 @@
         <div class="modal-content modal-case-study">
             <button class="close-btn" onclick="closeModal('cs-evote-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/evote.png" alt="E-Vote Case Study" class="modal-hero-img">
+                <img src="img/evote.png" alt="E-Vote Case Study" class="modal-hero-img" decoding="async">
                 <span class="case-eyebrow">Web Platform</span>
                 <h2 class="case-title">Online Voting System (E-Vote)</h2>
                 
@@ -733,9 +711,9 @@
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
                         <div class="case-tags">
-                            <span class="case-tag"><i class='fab fa-php'></i> PHP / MySQL</span>
-                            <span class="case-tag"><i class='fab fa-js'></i> JavaScript</span>
-                            <span class="case-tag"><i class='fab fa-css3-alt'></i> Tailwind CSS</span>
+                            <span class="case-tag"><i class='bx bxl-php'></i> PHP / MySQL</span>
+                            <span class="case-tag"><i class='bx bxl-javascript'></i> JavaScript</span>
+                            <span class="case-tag"><i class='bx bxl-css3'></i> Tailwind CSS</span>
                         </div>
                     </div>
                 </div>
@@ -766,7 +744,7 @@
                         <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
                         <div class="case-tags">
                             <span class="case-tag"><i class='bx bxl-flutter'></i> Flutter / Dart</span>
-                            <span class="case-tag"><i class='fas fa-database'></i> Firebase</span>
+                            <span class="case-tag"><i class='bx bx-data'></i> Firebase</span>
                             <span class="case-tag"><i class='bx bxl-react'></i> React.js</span>
                         </div>
                     </div>
@@ -797,9 +775,9 @@
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
                         <div class="case-tags">
-                            <span class="case-tag"><i class='fab fa-python'></i> Python</span>
+                            <span class="case-tag"><i class='bx bxl-python'></i> Python</span>
                             <span class="case-tag"><i class='bx bx-chip'></i> Local LLM Architecture</span>
-                            <span class="case-tag"><i class='fab fa-node-js'></i> Electron (UI)</span>
+                            <span class="case-tag"><i class='bx bxl-nodejs'></i> Electron (UI)</span>
                         </div>
                     </div>
                 </div>
@@ -811,7 +789,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('project-cafe-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img">
+                <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img" decoding="async">
                 <h2>Cafe & Restaurant Pre-Ordering System</h2>
                 <p>This is a modern, high-performance web application built with Next.js and Tailwind CSS. It is designed to streamline the ordering process for cafes and restaurants.</p>
                 <p>Features include a dynamic menu, responsive cart state management, and an intuitive user interface for seamless advance order processing.</p>
@@ -824,7 +802,7 @@
         <div class="modal-content modal-narrow">
             <button class="close-btn" onclick="closeModal('project-dexter-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" class="modal-hero-img modal-hero-img-cover">
+                <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" class="modal-hero-img modal-hero-img-cover" decoding="async">
                 <h2>Dexter AI – Intelligent Workspace Companion</h2>
                 <div class="dexter-tags">
                     <span class="dexter-tag dexter-tag-indigo">Gemini 2.5 Flash</span>
@@ -861,7 +839,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-devcon-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/devcon.jpg" alt="DEVCON Bits of Light" class="modal-hero-img">
+                <img src="img/devcon.jpg" alt="DEVCON Bits of Light" class="modal-hero-img" decoding="async">
                 <h2>DEVCON Bits of Light - Frontend Forge</h2>
                 <p>This certificate was awarded for active participation in the Frontend Forge workshop during the DEVCON Bits of Light Roadshow. The workshop covered the fundamentals of UI/UX design, including design principles, Human-Computer Interaction (HCI), and user-centered design.</p>
                 <p>This experience highlighted my dedication to developing meaningful and accessible digital experiences while exploring creativity and innovation.</p>
@@ -873,7 +851,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-ict-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" class="modal-hero-img">
+                <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" class="modal-hero-img" decoding="async">
                 <h2>ICT Days</h2>
                 <p>This certificate recognizes my participation and achievement during the Information & Communications Technology (ICT) Days. It reflects my ongoing commitment to staying updated with the latest technological trends and enhancing my technical skills in the fast-paced IT industry.</p>
             </div>
@@ -884,7 +862,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-seminar-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img">
+                <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img" decoding="async">
                 <h2>Seminar & Workshop 2026</h2>
                 <p>Awarded for participating in the 2026 Technical Skills Development Seminar & Workshop. This event focused on collaborative problem-solving, advanced software development practices, and expanding practical knowledge in modern technology stacks.</p>
             </div>
@@ -894,7 +872,7 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cert-packet-tracer-modal')"><i class='bx bx-x'></i></button>
             <div class="project-details">
-                <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" class="modal-hero-img">
+                <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" class="modal-hero-img" decoding="async">
                 <h2>Getting Started with Cisco Packet Tracer</h2>
                 <p>This certificate was awarded for successfully completing the "Getting Started with Cisco Packet Tracer" course, offered by Networking Academy through the Cisco Networking Academy program. It highlights foundational knowledge in network simulation and configuration.</p>
             </div>
@@ -960,12 +938,12 @@
             
             <div class="gallery-grid">
                 <!-- Replace these src attributes with your actual photo paths -->
-                <div class="gallery-item"><img src="img/p1.jpg" alt="Gallery Photo 1" loading="lazy" onclick="openZoom(this.src)"></div>
-                <div class="gallery-item"><img src="img/p2.jpg" alt="Gallery Photo 2" loading="lazy" onclick="openZoom(this.src)"></div>
-                <div class="gallery-item"><img src="img/p3.jpg" alt="Gallery Photo 3" loading="lazy" onclick="openZoom(this.src)"></div>
-                <div class="gallery-item"><img src="img/p4.jpeg" alt="Gallery Photo 4" loading="lazy" onclick="openZoom(this.src)"></div>
-                <div class="gallery-item"><img src="img/p5.jpeg" alt="Gallery Photo 5" loading="lazy" onclick="openZoom(this.src)"></div>
-                <div class="gallery-item"><img src="img/p6.jpg" alt="Gallery Photo 6" loading="lazy" onclick="openZoom(this.src)"></div>
+                <div class="gallery-item"><img src="img/p1.jpg" alt="Gallery Photo 1" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
+                <div class="gallery-item"><img src="img/p2.jpg" alt="Gallery Photo 2" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
+                <div class="gallery-item"><img src="img/p3.jpg" alt="Gallery Photo 3" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
+                <div class="gallery-item"><img src="img/p4.jpeg" alt="Gallery Photo 4" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
+                <div class="gallery-item"><img src="img/p5.jpeg" alt="Gallery Photo 5" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
+                <div class="gallery-item"><img src="img/p6.jpg" alt="Gallery Photo 6" loading="lazy" onclick="openZoom(this.src)" decoding="async"></div>
             </div>
         </div>
     </div>
@@ -975,7 +953,7 @@
     <div id="zoom-modal" class="modal-overlay">
         <div class="modal-content zoom-modal-content">
             <button class="close-btn" onclick="closeModal('zoom-modal')"><i class='bx bx-x'></i></button>
-            <img id="zoomed-image" src="" alt="Zoomed Photo">
+            <img id="zoomed-image" src="" alt="Zoomed Photo" decoding="async">
         </div>
     </div>
 
@@ -998,11 +976,10 @@
             menuToggle.addEventListener('click', () => {
                 tabNav.classList.toggle('nav-open');
                 const icon = menuToggle.querySelector('i');
-                if (tabNav.classList.contains('nav-open')) {
-                    icon.classList.replace('bx-menu', 'bx-x');
-                } else {
-                    icon.classList.replace('bx-x', 'bx-menu');
-                }
+                const isOpen = tabNav.classList.contains('nav-open');
+                icon.classList.replace(isOpen ? 'bx-menu' : 'bx-x', isOpen ? 'bx-x' : 'bx-menu');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+                menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
             });
         }
         
@@ -1068,6 +1045,7 @@
             let tabLinks = document.getElementsByClassName("tab-link");
             for (let i = 0; i < tabLinks.length; i++) {
                 tabLinks[i].classList.remove("active");
+                tabLinks[i].removeAttribute("aria-current");
             }
             
             const targetTab = document.getElementById(tabId);
@@ -1089,6 +1067,7 @@
             let targetLink = document.querySelector(`.tab-link[data-target="${tabId}"]`);
             if (targetLink) {
                 targetLink.classList.add("active");
+                targetLink.setAttribute('aria-current', 'page');
             }
             if (tabTitle) {
                 const mobileTitle = document.getElementById('mobile-page-title');
@@ -1133,8 +1112,12 @@
             
             if (isDark) {
                 themeIcon.classList.replace('bx-moon', 'bx-sun');
+                themeToggle.setAttribute('aria-label', 'Switch to light mode');
+                themeToggle.setAttribute('aria-pressed', 'true');
             } else {
                 themeIcon.classList.replace('bx-sun', 'bx-moon');
+                themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+                themeToggle.setAttribute('aria-pressed', 'false');
             }
 
             try {
@@ -1173,6 +1156,17 @@
                 if (rafId) cancelAnimationFrame(rafId);
                 card.style.transform = '';
             });
+        })();
+
+        // --- Marquee: clone the track once so the loop is seamless with half the markup ---
+        (function initMarquee() {
+            const track = document.querySelector('.marquee-track');
+            if (!track || track.dataset.cloned) return;
+            const clone = track.cloneNode(true);
+            clone.removeAttribute('id');
+            clone.setAttribute('aria-hidden', 'true');
+            track.dataset.cloned = 'true';
+            track.parentElement.appendChild(clone);
         })();
 
         // --- Intersection Observer for Scroll Animations ---
@@ -1321,9 +1315,11 @@
         function toggleCertificates() {
             const grid = document.getElementById('cert-grid-container');
             const icon = document.getElementById('cert-toggle-icon');
+            const toggle = document.getElementById('certToggle');
             const wasHidden = grid.hidden;
             grid.hidden = !wasHidden;
             icon.style.transform = wasHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (toggle) toggle.setAttribute('aria-expanded', String(wasHidden));
             if (!wasHidden) return;
             const cards = grid.querySelectorAll('.cert-card');
             cards.forEach((card, index) => {
