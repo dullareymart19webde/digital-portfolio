@@ -32,45 +32,45 @@
     <header class="header">
         <div class="header-left">
             <div class="logo-box">
-                <a href="javascript:void(0);" onclick="switchTab('home', 'Home')" class="logo-mark" aria-label="Rey Mart Dulla — home">
+                <a href="#" onclick="switchTab('home', 'Home')" class="logo-mark" aria-label="Rey Mart Dulla — home">
                     <span class="logo-mark-text"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
                 </a>
             </div>
         </div>
 
         <nav class="tab-nav" id="primaryNav" aria-label="Primary">
-            <button class="tab-link active" data-target="home" aria-current="page" onclick="switchTab('home', 'Home')">Home</button>
+            <button type="button" class="tab-link active" data-target="home" aria-current="page" onclick="switchTab('home', 'Home')">Home</button>
             
             <div class="dropdown-wrapper">
                 <!-- Removed arrow down -->
-                <button class="tab-link" data-target="projects" onclick="switchTab('projects', 'Projects')">Projects</button>
+                <button type="button" class="tab-link" data-target="projects" onclick="switchTab('projects', 'Projects')">Projects</button>
                 <div class="dropdown-menu">
-                    <a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')"><i class='bx bx-globe'></i> Web Platforms</a>
-                    <a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')"><i class='bx bx-desktop'></i> Premium Software</a>
-                    <a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-apps')"><i class='bx bx-mobile'></i> Downloadable Apps</a>
+                    <a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')"><i class='bx bx-globe'></i> Web Platforms</a>
+                    <a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')"><i class='bx bx-desktop'></i> Premium Software</a>
+                    <a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-apps')"><i class='bx bx-mobile'></i> Downloadable Apps</a>
                 </div>
             </div>
 
-            <button class="tab-link" data-target="portfolio" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
+            <button type="button" class="tab-link" data-target="portfolio" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
             
-            <button class="tab-link" data-target="contact" onclick="switchTab('contact', 'Contact')">Contact</button>
+            <button type="button" class="tab-link" data-target="contact" onclick="switchTab('contact', 'Contact')">Contact</button>
 
             <!-- Mobile Only Links -->
             <a href="my-cv.pdf" download class="tab-link mobile-only">Download CV</a>
-            <button class="tab-link mobile-only" data-target="contact" onclick="switchTab('contact', 'Contact')">Hire Me</button>
+            <button type="button" class="tab-link mobile-only" data-target="contact" onclick="switchTab('contact', 'Contact')">Hire Me</button>
             <a href="Client_Intake_Form.doc" download class="tab-link mobile-only">Start a Project</a>
         </nav>
         
         <div id="mobile-page-title" class="mobile-page-title">Home</div>
 
         <div class="header-right">
-            <button id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false"><i class='bx bx-moon' aria-hidden="true"></i></button>
+            <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false"><i class='bx bx-moon' aria-hidden="true"></i></button>
             <div class="desktop-only desktop-flex">
                 <a href="my-cv.pdf" download class="btn-outline header-btn">Download CV</a>
-                <a href="javascript:void(0);" onclick="switchTab('contact', 'Contact')" class="btn-outline header-btn">Hire Me</a>
+                <a href="#" onclick="switchTab('contact', 'Contact')" class="btn-outline header-btn">Hire Me</a>
                 <a href="Client_Intake_Form.doc" download class="btn-primary header-btn header-btn-solid">Start a Project</a>
             </div>
-            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><i class='bx bx-menu' aria-hidden="true"></i></button>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><i class='bx bx-menu' aria-hidden="true"></i></button>
         </div>
     </header>
     <main class="main-content" id="main-content">
@@ -91,7 +91,7 @@
                     <h1>Engineering Smart <br><span class="text-highlight">Digital Solutions.</span></h1>
                     <p>Combining backend reliability with frontend clarity. I build responsive web platforms, efficient desktop applications, and cross-platform mobile apps tailored for real-world problem-solving.</p>
                     <div class="hero-actions">
-                        <button class="btn-primary" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
+                        <button type="button" class="btn-primary" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
                         <div class="play-btn-box" onclick="switchTab('projects', 'Projects')">
                             <div class="play-btn"><i class='bx bx-code-alt'></i></div>
                             <span>Live Projects</span>
@@ -125,19 +125,19 @@
             <!-- TECH STACK MARQUEE — the track is duplicated in CSS, not markup -->
             <div class="tech-marquee-wrapper">
                 <div class="marquee-track">
-                    <div class="marquee-item"><i class="bx bxl-html5" style="color: #E34F26;"></i> <span>HTML5</span></div>
-                    <div class="marquee-item"><i class="bx bxl-css3" style="color: #1572B6;"></i> <span>CSS3</span></div>
-                    <div class="marquee-item"><i class="bx bxl-javascript" style="color: #F7DF1E;"></i> <span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="bx bxl-react" style="color: #61DAFB;"></i> <span>React</span></div>
-                    <div class="marquee-item"><i class="bx bxl-python" style="color: #3776AB;"></i> <span>Python</span></div>
-                    <div class="marquee-item"><i class="bx bxl-java" style="color: #E76F00;"></i> <span>Java</span></div>
-                    <div class="marquee-item"><i class="bx bxl-php" style="color: #777BB4;"></i> <span>PHP</span></div>
-                    <div class="marquee-item"><i class="bx bx-data" style="color: #4479A1;"></i> <span>MySQL</span></div>
-                    <div class="marquee-item"><i class="bx bxl-flutter" style="color: #02569B;"></i> <span>Flutter</span></div>
-                    <div class="marquee-item"><i class="bx bxl-android" style="color: #3DDC84;"></i> <span>Android</span></div>
-                    <div class="marquee-item"><i class="bx bxl-firebase" style="color: #FFA611;"></i> <span>Firebase</span></div>
-                    <div class="marquee-item"><i class="bx bxl-nodejs" style="color: #68A063;"></i> <span>Node.js</span></div>
-                    <div class="marquee-item"><i class="bx bxl-git" style="color: #F05032;"></i> <span>Git</span></div>
+                    <div class="marquee-item"><i class="bx bxl-html5 brand-html5"></i> <span>HTML5</span></div>
+                    <div class="marquee-item"><i class="bx bxl-css3 brand-css3"></i> <span>CSS3</span></div>
+                    <div class="marquee-item"><i class="bx bxl-javascript brand-javascript"></i> <span>JavaScript</span></div>
+                    <div class="marquee-item"><i class="bx bxl-react brand-react"></i> <span>React</span></div>
+                    <div class="marquee-item"><i class="bx bxl-python brand-python"></i> <span>Python</span></div>
+                    <div class="marquee-item"><i class="bx bxl-java brand-java"></i> <span>Java</span></div>
+                    <div class="marquee-item"><i class="bx bxl-php brand-php"></i> <span>PHP</span></div>
+                    <div class="marquee-item"><i class="bx bx-data brand-data"></i> <span>MySQL</span></div>
+                    <div class="marquee-item"><i class="bx bxl-flutter brand-flutter"></i> <span>Flutter</span></div>
+                    <div class="marquee-item"><i class="bx bxl-android brand-android"></i> <span>Android</span></div>
+                    <div class="marquee-item"><i class="bx bxl-firebase brand-firebase"></i> <span>Firebase</span></div>
+                    <div class="marquee-item"><i class="bx bxl-nodejs brand-nodejs"></i> <span>Node.js</span></div>
+                    <div class="marquee-item"><i class="bx bxl-git brand-git"></i> <span>Git</span></div>
                 </div>
             </div>
             <!-- SERVICES SECTION -->
@@ -270,7 +270,7 @@
                     
 
                     
-                    <div class="about-actions"><button class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class='bx bx-download'></i> Download CV</a></div>
+                    <div class="about-actions"><button type="button" class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class='bx bx-download'></i> Download CV</a></div>
 
                     <div class="skills-grid" id="portfolio-skills">
                         <div class="skill-card animate-on-scroll"><i class="bx bxl-html5"></i><h4>HTML/CSS</h4></div>
@@ -356,16 +356,16 @@
 
             <!-- Interactive Category Filter Bar -->
             <div class="project-filter-bar">
-                <button class="filter-btn active" data-filter="all" onclick="filterProjects('all')">
+                <button type="button" class="filter-btn active" data-filter="all" onclick="filterProjects('all')">
                     <i class='bx bx-grid-alt'></i> All Projects <span class="filter-count">10</span>
                 </button>
-                <button class="filter-btn" data-filter="web" onclick="filterProjects('web')">
+                <button type="button" class="filter-btn" data-filter="web" onclick="filterProjects('web')">
                     <i class='bx bx-globe'></i> Web Platforms <span class="filter-count">5</span>
                 </button>
-                <button class="filter-btn" data-filter="software" onclick="filterProjects('software')">
+                <button type="button" class="filter-btn" data-filter="software" onclick="filterProjects('software')">
                     <i class='bx bx-desktop'></i> Premium Software <span class="filter-count">2</span>
                 </button>
-                <button class="filter-btn" data-filter="apps" onclick="filterProjects('apps')">
+                <button type="button" class="filter-btn" data-filter="apps" onclick="filterProjects('apps')">
                     <i class='bx bx-mobile-alt'></i> Downloadable Apps <span class="filter-count">3</span>
                 </button>
             </div>
@@ -386,7 +386,7 @@
                                 <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="view-link view-link-flush">
                                     Live Web App <i class='bx bx-link-external'></i>
                                 </a>
-                                <a href="javascript:void(0);" onclick="openModal('project-dexter-modal')" class="view-link view-link-flush">
+                                <a href="#" onclick="openModal('project-dexter-modal')" class="view-link view-link-flush">
                                     View Details <i class='bx bx-window-open'></i>
                                 </a>
                             </div>
@@ -412,7 +412,7 @@
                                 <a href="http://official-evote.rf.gd" target="_blank" rel="noopener noreferrer" class="view-link view-link-flush">
                                     Visit Live Project <i class='bx bx-link-external'></i>
                                 </a>
-                                <a href="javascript:void(0);" onclick="openModal('cs-evote-modal')" class="view-link view-link-flush">
+                                <a href="#" onclick="openModal('cs-evote-modal')" class="view-link view-link-flush">
                                     View Details <i class='bx bx-window-open'></i>
                                 </a>
                             </div>
@@ -434,7 +434,7 @@
                         <div class="project-info">
                             <h4>Cafe & Restaurant Pre-Ordering System</h4>
                             <p>An advanced Pre-Ordering System built with Next.js, featuring a beautiful UI for browsing menus, managing cart states, and processing advance orders seamlessly.</p>
-                            <a href="javascript:void(0);" onclick="openModal('project-cafe-modal')" class="view-link view-link-flush">
+                            <a href="#" onclick="openModal('project-cafe-modal')" class="view-link view-link-flush">
                                 View Details <i class='bx bx-window-open'></i>
                             </a>
                         </div>
@@ -458,10 +458,10 @@
                             <div class="shop-footer">
                                 <div class="shop-price">Inquire<span></span></div>
                                 <div class="shop-footer-actions">
-                                    <button class="btn-purchase" onclick="purchaseInquiry('PadMaster')">
+                                    <button type="button" class="btn-purchase" onclick="purchaseInquiry('PadMaster')">
                                         <i class='bx bx-cart-add'></i> Contact Me
                                     </button>
-                                    <button class="btn-outline shop-detail-btn" onclick="openModal('cs-padmaster-modal')">
+                                    <button type="button" class="btn-outline shop-detail-btn" onclick="openModal('cs-padmaster-modal')">
                                         <i class='bx bx-window-open'></i> Details
                                     </button>
                                 </div>
@@ -479,10 +479,10 @@
                             <div class="shop-footer">
                                 <div class="shop-price">Inquire<span></span></div>
                                 <div class="shop-footer-actions">
-                                    <button class="btn-purchase" onclick="purchaseInquiry('Offline AI Engine (VAI)')">
+                                    <button type="button" class="btn-purchase" onclick="purchaseInquiry('Offline AI Engine (VAI)')">
                                         <i class='bx bx-cart-add'></i> Contact Me
                                     </button>
-                                    <button class="btn-outline shop-detail-btn" onclick="openModal('cs-vai-modal')">
+                                    <button type="button" class="btn-outline shop-detail-btn" onclick="openModal('cs-vai-modal')">
                                         <i class='bx bx-window-open'></i> Details
                                     </button>
                                 </div>
@@ -616,19 +616,19 @@
             <div class="footer-col">
                 <h4>About</h4>
                 <ul>
-                    <li><a href="javascript:void(0);" onclick="switchTab('portfolio', 'About the Developer')">My History</a></li>
-                    <li><a href="javascript:void(0);" onclick="switchTab('portfolio', 'About the Developer')">Education</a></li>
-                    <li><a href="javascript:void(0);" onclick="switchTab('portfolio', 'About the Developer')">Tech Stack</a></li>
+                    <li><a href="#" onclick="switchTab('portfolio', 'About the Developer')">My History</a></li>
+                    <li><a href="#" onclick="switchTab('portfolio', 'About the Developer')">Education</a></li>
+                    <li><a href="#" onclick="switchTab('portfolio', 'About the Developer')">Tech Stack</a></li>
                     <li><a href="my-cv.pdf" download>Resume / CV</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Important Links</h4>
                 <ul>
-                    <li><a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')">Websites</a></li>
-                    <li><a href="javascript:void(0);" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')">Desktop Apps</a></li>
+                    <li><a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')">Websites</a></li>
+                    <li><a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')">Desktop Apps</a></li>
                     <li><a href="https://github.com/dullareymart19webde" target="_blank">Source Codes</a></li>
-                    <li><a href="javascript:void(0);" onclick="switchTabAndScroll('portfolio', 'About the Developer', 'portfolio-certs', toggleCertificates);">Certifications</a></li>
+                    <li><a href="#" onclick="switchTabAndScroll('portfolio', 'About the Developer', 'portfolio-certs', toggleCertificates);">Certifications</a></li>
                 </ul>
             </div>
             <div class="footer-col contact-col">
@@ -652,8 +652,8 @@
         <div class="footer-bottom">
             <p>&copy; 2026 Rey Mart Dulla. All Rights Reserved.</p>
             <div class="footer-bottom-links">
-                <a href="javascript:void(0);" onclick="openModal('privacy-modal')">Privacy Policy</a>
-                <a href="javascript:void(0);" onclick="openModal('terms-modal')">Terms of Service</a>
+                <a href="#" onclick="openModal('privacy-modal')">Privacy Policy</a>
+                <a href="#" onclick="openModal('terms-modal')">Terms of Service</a>
             </div>
         </div>
     </footer>
@@ -662,7 +662,7 @@
         <!-- CASE STUDY MODALS -->
     <div id="cs-evote-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-evote-title">
         <div class="modal-content modal-case-study">
-            <button class="close-btn" onclick="closeModal('cs-evote-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cs-evote-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/evote.png" alt="E-Vote Case Study" class="modal-hero-img" decoding="async">
                 <span class="case-eyebrow">Web Platform</span>
@@ -670,15 +670,15 @@
                 
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
+                        <h4 class="case-block-title"><i class='bx bx-target-lock case-icon'></i> The Problem</h4>
                         <p class="case-block-text">Traditional voting methods are often prone to human error, lengthy manual counting, and low participation rates due to physical constraints. Organizations needed a secure, remote way to conduct elections transparently.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
+                        <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
                         <p class="case-block-text">I architected a full-stack digital voting platform with secure user authentication, real-time dashboard analytics, and encrypted vote casting mechanisms. The system ensures each user can only vote once, maintaining absolute integrity.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
+                        <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
                         <div class="case-tags">
                             <span class="case-tag"><i class='bx bxl-php'></i> PHP / MySQL</span>
                             <span class="case-tag"><i class='bx bxl-javascript'></i> JavaScript</span>
@@ -692,25 +692,25 @@
 
     <div id="cs-padmaster-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-padmaster-title">
         <div class="modal-content modal-case-study">
-            <button class="close-btn" onclick="closeModal('cs-padmaster-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cs-padmaster-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <div class="case-hero case-hero-slate">
-                    <h1 class="case-hero-title">PadMaster <i class='bx bx-cloud' style="color: #60a5fa;"></i></h1>
+                    <h1 class="case-hero-title">PadMaster <i class='bx bx-cloud case-icon-cloud'></i></h1>
                 </div>
                 <span class="case-eyebrow">Premium Software</span>
                 <h2 class="case-title" id="cs-padmaster-title">PadMaster Cloud Productivity</h2>
                 
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
+                        <h4 class="case-block-title"><i class='bx bx-target-lock case-icon'></i> The Problem</h4>
                         <p class="case-block-text">Professionals and students struggle with fragmented notes across different devices. Most free tools lack cross-platform synchronization or feel bloated with unnecessary features.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
+                        <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
                         <p class="case-block-text">PadMaster is a meticulously crafted productivity application designed for speed. It features an ultra-responsive UI, seamless cloud synchronization via Firebase, and both a Desktop and Mobile version. Write once, access anywhere.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
+                        <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
                         <div class="case-tags">
                             <span class="case-tag"><i class='bx bxl-flutter'></i> Flutter / Dart</span>
                             <span class="case-tag"><i class='bx bx-data'></i> Firebase</span>
@@ -724,25 +724,25 @@
 
     <div id="cs-vai-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-vai-title">
         <div class="modal-content modal-case-study">
-            <button class="close-btn" onclick="closeModal('cs-vai-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cs-vai-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <div class="case-hero case-hero-indigo">
-                    <h1 class="case-hero-title case-hero-title-indigo">V.A.I <i class='bx bx-brain' style="color: #a78bfa;"></i></h1>
+                    <h1 class="case-hero-title case-hero-title-indigo">V.A.I <i class='bx bx-brain case-icon-brain'></i></h1>
                 </div>
                 <span class="case-eyebrow">AI Engine</span>
                 <h2 class="case-title" id="cs-vai-title">Offline AI Engine (VAI)</h2>
                 
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-target-lock' style="color: var(--main-color);"></i> The Problem</h4>
+                        <h4 class="case-block-title"><i class='bx bx-target-lock case-icon'></i> The Problem</h4>
                         <p class="case-block-text">Modern AI tools require a constant, high-speed internet connection and often compromise user privacy by sending sensitive prompt data to third-party cloud servers.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-bulb' style="color: var(--main-color);"></i> The Solution</h4>
+                        <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
                         <p class="case-block-text">I engineered a highly optimized, local AI model wrapper that runs inference directly on the user's hardware. It guarantees 100% privacy, zero latency delays from network hops, and works completely offline while delivering intelligent contextual responses.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-code-block' style="color: var(--main-color);"></i> Technologies Used</h4>
+                        <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
                         <div class="case-tags">
                             <span class="case-tag"><i class='bx bxl-python'></i> Python</span>
                             <span class="case-tag"><i class='bx bx-chip'></i> Local LLM Architecture</span>
@@ -756,7 +756,7 @@
 
     <div id="project-cafe-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-cafe-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('project-cafe-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('project-cafe-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img" decoding="async">
                 <h2 id="project-cafe-title">Cafe & Restaurant Pre-Ordering System</h2>
@@ -769,7 +769,7 @@
     <!-- Dexter AI Assistant Modal -->
     <div id="project-dexter-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-dexter-title">
         <div class="modal-content modal-narrow">
-            <button class="close-btn" onclick="closeModal('project-dexter-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('project-dexter-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" class="modal-hero-img modal-hero-img-cover" decoding="async">
                 <h2 id="project-dexter-title">Dexter AI – Intelligent Workspace Companion</h2>
@@ -806,7 +806,7 @@
 <!-- Certificate Modals -->
     <div id="cert-devcon-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-devcon-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-devcon-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cert-devcon-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/devcon.jpg" alt="DEVCON Bits of Light" class="modal-hero-img" decoding="async">
                 <h2 id="cert-devcon-title">DEVCON Bits of Light - Frontend Forge</h2>
@@ -818,7 +818,7 @@
 
     <div id="cert-ict-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-ict-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-ict-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cert-ict-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" class="modal-hero-img" decoding="async">
                 <h2 id="cert-ict-title">ICT Days</h2>
@@ -829,7 +829,7 @@
 
     <div id="cert-seminar-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-seminar-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-seminar-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cert-seminar-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img" decoding="async">
                 <h2 id="cert-seminar-title">Seminar & Workshop 2026</h2>
@@ -839,7 +839,7 @@
     </div>
     <div id="cert-packet-tracer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-packet-tracer-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cert-packet-tracer-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('cert-packet-tracer-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" class="modal-hero-img" decoding="async">
                 <h2 id="cert-packet-tracer-title">Getting Started with Cisco Packet Tracer</h2>
@@ -851,7 +851,7 @@
     <!-- Privacy Policy Modal -->
     <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('privacy-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('privacy-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <h2 id="privacy-title">Privacy Policy</h2>
             <p><strong>Last Updated: April 2026</strong></p>
             <p>Welcome to my personal portfolio. Your privacy is important to me. This policy outlines how your information is handled when you visit my digital portfolio.</p>
@@ -876,7 +876,7 @@
     <!-- Terms of Service Modal -->
     <div id="terms-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="terms-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('terms-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('terms-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <h2 id="terms-title">Terms of Service</h2>
             <p><strong>Last Updated: April 2026</strong></p>
             <p>By accessing and using this personal digital portfolio, you accept and agree to be bound by the terms and provision of this agreement.</p>
@@ -901,28 +901,28 @@
     <!-- Photo Gallery Modal -->
     <div id="gallery-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="gallery-title">
         <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('gallery-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('gallery-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
             <h2 id="gallery-title">Photo Gallery</h2>
             <p>A glimpse into my life, setup, and events.</p>
             
             <div class="gallery-grid">
                 <button type="button" class="gallery-item" onclick="openZoom('img/p1.jpg')" aria-label="Enlarge gallery photo 1">
-                    <img src="img/p1.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="img/p1.jpg" alt="Gallery photo" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="gallery-item" onclick="openZoom('img/p2.jpg')" aria-label="Enlarge gallery photo 2">
-                    <img src="img/p2.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="img/p2.jpg" alt="Gallery photo" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="gallery-item" onclick="openZoom('img/p3.jpg')" aria-label="Enlarge gallery photo 3">
-                    <img src="img/p3.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="img/p3.jpg" alt="Gallery photo" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="gallery-item" onclick="openZoom('img/p4.jpeg')" aria-label="Enlarge gallery photo 4">
-                    <img src="img/p4.jpeg" alt="" loading="lazy" decoding="async">
+                    <img src="img/p4.jpeg" alt="Gallery photo" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="gallery-item" onclick="openZoom('img/p5.jpeg')" aria-label="Enlarge gallery photo 5">
-                    <img src="img/p5.jpeg" alt="" loading="lazy" decoding="async">
+                    <img src="img/p5.jpeg" alt="Gallery photo" loading="lazy" decoding="async">
                 </button>
                 <button type="button" class="gallery-item" onclick="openZoom('img/p6.jpg')" aria-label="Enlarge gallery photo 6">
-                    <img src="img/p6.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="img/p6.jpg" alt="Gallery photo" loading="lazy" decoding="async">
                 </button>
             </div>
         </div>
@@ -932,7 +932,7 @@
     <!-- Image Zoom Modal -->
     <div id="zoom-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged photo">
         <div class="modal-content zoom-modal-content">
-            <button class="close-btn" onclick="closeModal('zoom-modal')" aria-label="Close enlarged photo"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" onclick="closeModal('zoom-modal')" aria-label="Close enlarged photo"><i class='bx bx-x' aria-hidden="true"></i></button>
             <img id="zoomed-image" src="" alt="Enlarged photo" decoding="async">
         </div>
     </div>
@@ -943,7 +943,7 @@
     </button>
 
     <!-- Floating Back to Top Button -->
-    <button id="backToTopBtn" class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+    <button type="button" id="backToTopBtn" class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
         <i class='bx bx-up-arrow-alt'></i>
     </button>
 
@@ -1317,7 +1317,7 @@
                     <div class="toast-desc">${message}</div>
                     ${actionHtml}
                 </div>
-                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+                <button type="button" class="toast-close" onclick="this.parentElement.remove()">&times;</button>
             `;
 
             container.appendChild(toast);

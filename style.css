@@ -3086,3 +3086,59 @@ body:not(.dark-mode) .spotlight-card::before {
         max-width: 100%;
     }
 }
+
+.brand-html5 { color: #E34F26; }
+.brand-css3 { color: #1572B6; }
+.brand-javascript { color: #F7DF1E; }
+.brand-react { color: #61DAFB; }
+.brand-python { color: #3776AB; }
+.brand-php { color: #777BB4; }
+.brand-data { color: #4479A1; }
+.brand-flutter { color: #02569B; }
+.brand-android { color: #3DDC84; }
+.brand-firebase { color: #FFA611; }
+.brand-nodejs { color: #68A063; }
+.brand-git { color: #F05032; }
+/* Case study icon colors */
+.case-icon { color: var(--main-color); }
+.case-icon-cloud { color: #60a5fa; }
+.case-icon-brain { color: #a78bfa; }
+
+/* Print styles */
+@media print {
+    .header, .floating-contact, .back-to-top, .cta-banner, .modal-overlay {
+        display: none !important;
+    }
+    .main-content {
+        padding: 0 !important;
+    }
+    .home-grid-wrapper {
+        display: block !important;
+    }
+    .home-hero-comp {
+        display: none !important;
+    }
+    .tab-content {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .tech-stack-card, .project-card, .service-card, .cert-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-inside: avoid;
+    }
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+    a[href^="mailto:"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+}
