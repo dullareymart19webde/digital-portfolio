@@ -58,15 +58,15 @@ body.dark-mode {
     --main-light: #cccccc;
     --main-fade: rgba(255, 255, 255, 0.1);
     --accent-color: #aaaaaa;
-    /* Extrusion ramp — dark theme reads as a receding shadow */
-    --extrude-1: #c8ccd4;
-    --extrude-2: #a8aeb9;
-    --extrude-3: #888e99;
-    --extrude-4: #6b7280;
-    --extrude-5: #4b515c;
-    --extrude-6: #2c313a;
-    --extrude-7: #171b22;
-    --extrude-shadow: rgba(0, 0, 0, 0.6);
+    /* Extrusion ramp — dark theme reads as a receding shadow (lighter = closer) */
+    --extrude-1: #e8e8ec;
+    --extrude-2: #d0d4dc;
+    --extrude-3: #b8bcc4;
+    --extrude-4: #9ca3ac;
+    --extrude-5: #828a94;
+    --extrude-6: #6a727c;
+    --extrude-7: #525a64;
+    --extrude-shadow: rgba(255, 255, 255, 0.4);
     --bracket-color: #5c6472;
 }
 body {
@@ -458,17 +458,25 @@ body.dark-mode .dropdown-menu {
 .header-right a i:hover { color: var(--main-color); }
 .theme-btn {
     background: transparent;
-    color: var(--p-color);
+    color: var(--text-color);
     font-size: 2.4rem;
     cursor: pointer;
     transition: 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
 }
 .theme-btn:hover {
+    background: var(--main-fade);
     color: var(--main-color);
     transform: scale(1.1);
+}
+.theme-btn:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
 }
 .btn-outline {
     font-size: 1.4rem;
@@ -478,11 +486,16 @@ body.dark-mode .dropdown-menu {
     border-radius: 5rem;
     font-weight: 600;
     transition: 0.3s;
+    background: transparent;
 }
 .btn-outline:hover {
     background: var(--main-color);
     color: var(--bg-color);
     border-color: var(--main-color);
+}
+.btn-outline:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
 }
 .main-content {
     flex: 1;
@@ -604,6 +617,10 @@ body.dark-mode .dropdown-menu {
     transform: translateY(-3px);
     background: var(--main-light);
 }
+.btn-primary:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
+}
 .play-btn-box {
     display: flex;
     align-items: center;
@@ -626,6 +643,10 @@ body.dark-mode .dropdown-menu {
     background: var(--main-color);
     color: var(--bg-color);
     box-shadow: 0 10px 15px var(--main-fade);
+}
+.play-btn:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
 }
 .play-btn-box span {
     font-size: 1.5rem;
@@ -2839,44 +2860,64 @@ body.dark-mode .btn-primary:hover {
     align-items: center;
     gap: 0.9rem;
     padding: 0.7rem 1.6rem;
-    background: rgba(34, 197, 94, 0.08);
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: var(--status-bg);
+    border: 1px solid var(--status-border);
     border-radius: 50px;
     font-size: 1.25rem;
     font-weight: 600;
-    color: #22c55e;
+    color: var(--status-color);
     margin-bottom: 2rem;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.1);
+    box-shadow: 0 4px 15px var(--status-shadow);
     transition: all 0.3s ease;
 }
 .hero-status-pill:hover {
-    background: rgba(34, 197, 94, 0.15);
+    background: var(--status-hover-bg);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.2);
+    box-shadow: 0 6px 20px var(--status-shadow);
 }
 .status-pulse-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    animation: pulse-green 2s infinite;
+    background: var(--status-color);
+    box-shadow: 0 0 0 0 var(--status-pulse-shadow);
+    animation: pulse-status 2s infinite;
 }
-@keyframes pulse-green {
+@keyframes pulse-status {
     0% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        box-shadow: 0 0 0 0 var(--status-pulse-shadow);
     }
     70% {
         transform: scale(1);
-        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+        box-shadow: 0 0 0 8px transparent;
     }
     100% {
         transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+        box-shadow: 0 0 0 0 transparent;
     }
+}
+
+/* Light mode status variables */
+:root {
+    --status-bg: rgba(34, 197, 94, 0.08);
+    --status-border: rgba(34, 197, 94, 0.3);
+    --status-color: #16a34a;
+    --status-hover-bg: rgba(34, 197, 94, 0.15);
+    --status-shadow: rgba(34, 197, 94, 0.1);
+    --status-pulse-shadow: rgba(34, 197, 94, 0.7);
+}
+
+/* Dark mode status variables */
+body.dark-mode {
+    --status-bg: rgba(34, 197, 94, 0.12);
+    --status-border: rgba(34, 197, 94, 0.4);
+    --status-color: #4ade80;
+    --status-hover-bg: rgba(34, 197, 94, 0.2);
+    --status-shadow: rgba(34, 197, 94, 0.15);
+    --status-pulse-shadow: rgba(34, 197, 94, 0.8);
 }
 
 
@@ -3142,3 +3183,18 @@ body:not(.dark-mode) .spotlight-card::before {
         color: #666;
     }
 }
+
+/* Dark mode brand color adjustments */
+body.dark-mode .brand-html5 { color: #e34f26; }
+body.dark-mode .brand-css3 { color: #1572b6; }
+body.dark-mode .brand-javascript { color: #f7df1e; }
+body.dark-mode .brand-react { color: #61dafb; }
+body.dark-mode .brand-python { color: #3776ab; }
+body.dark-mode .brand-java { color: #e76f00; }
+body.dark-mode .brand-php { color: #777bb4; }
+body.dark-mode .brand-data { color: #4479a1; }
+body.dark-mode .brand-flutter { color: #02569b; }
+body.dark-mode .brand-android { color: #3ddc84; }
+body.dark-mode .brand-firebase { color: #ffa611; }
+body.dark-mode .brand-nodejs { color: #68a063; }
+body.dark-mode .brand-git { color: #f05032; }
