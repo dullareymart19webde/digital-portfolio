@@ -1,3 +1,8 @@
 .agentchan/
+.agents/
 __pycache__/
 *.pyc
+
+# Local QA / screenshot artifacts
+.*.png
+.*.html

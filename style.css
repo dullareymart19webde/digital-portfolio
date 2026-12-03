@@ -254,6 +254,9 @@ body.dark-mode .shape-center {
     top: 0;
     z-index: 10000;
     padding: 1.2rem 2rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
     background: var(--main-color);
     color: var(--bg-color);
     font-size: 1.5rem;
@@ -280,6 +283,9 @@ body.dark-mode .shape-center {
     gap: 1.1rem;
     perspective: 600px;
     text-decoration: none;
+    min-height: 44px;
+    padding: 0 0.4rem;
+    margin-left: -0.4rem;
 }
 /* --- Extruded monospace wordmark --- */
 .logo-mark-text {
@@ -327,22 +333,27 @@ body.dark-mode .shape-center {
     display: flex;
     align-items: center;
     background: var(--card-bg);
-    padding: 0.5rem 1rem;
+    padding: 0.35rem 0.6rem;
     border-radius: 50px;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     margin: 0 auto;
-    gap: 0.5rem;
+    gap: 0.2rem;
 }
 .tab-link {
     background: transparent;
     color: var(--p-color);
     font-size: 1.5rem;
     font-weight: 500;
-    padding: 1rem 2rem;
+    padding: 1rem 1.6rem;
     border-radius: 0.8rem;
     cursor: pointer;
     transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    white-space: nowrap;
 }
 .tab-link:hover {
     color: var(--main-color);
@@ -410,6 +421,7 @@ body.dark-mode .dropdown-menu {
     font-weight: 500;
     text-decoration: none;
     transition: 0.3s;
+    min-height: 44px;
 }
 
 .dropdown-menu a i {
@@ -446,6 +458,7 @@ body.dark-mode .dropdown-menu {
     padding: 0.6rem 1.5rem;
     border-radius: 50px;
     white-space: nowrap;
+    min-height: 44px;
 }
 .header-btn-solid {
     font-weight: 700;
@@ -487,6 +500,10 @@ body.dark-mode .dropdown-menu {
     font-weight: 600;
     transition: 0.3s;
     background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
 }
 .btn-outline:hover {
     background: var(--main-color);
@@ -612,6 +629,10 @@ body.dark-mode .dropdown-menu {
     transition: 0.3s;
     cursor: pointer;
     box-shadow: 0 10px 20px var(--main-fade);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
 }
 .btn-primary:hover {
     transform: translateY(-3px);
@@ -1191,8 +1212,8 @@ body.dark-mode .cert-img-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 4rem;
-    height: 4rem;
+    width: 44px;
+    height: 44px;
     background: var(--main-fade);
     border-radius: 50%;
     color: var(--text-color);
@@ -1214,7 +1235,9 @@ body.dark-mode .cert-img-wrapper {
     font-size: 1.5rem;
     color: #94a3b8;
     transition: 0.3s;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     cursor: pointer;
 }
 .footer-col ul li a:hover {
@@ -1256,6 +1279,10 @@ body.dark-mode .cert-img-wrapper {
     color: #64748b;
     transition: 0.3s;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.4rem;
 }
 .footer-bottom-links a:hover {
     color: #fff;
@@ -1509,8 +1536,6 @@ body.dark-mode .cert-img-wrapper {
     .header-right {
         gap: 1.2rem !important;
     }
-    .header-right .social-link,
-    .header-right .download-btn,
     .header-right .desktop-only {
         display: none !important;
     }
@@ -1582,6 +1607,7 @@ body.dark-mode .cert-img-wrapper {
         justify-content: flex-start;
         border-radius: 0.8rem;
         transition: 0.2s;
+        min-height: 44px;
     }
     .dropdown-menu a:hover {
         background: var(--card-bg);
@@ -1789,8 +1815,7 @@ body.dark-mode .cert-img-wrapper {
 }
 
 /* 2. Interaction: Minimum Touch Targets */
-.social-link, 
-.theme-btn, 
+.theme-btn,
 .menu-toggle,
 .floating-contact,
 .back-to-top {
@@ -1799,7 +1824,7 @@ body.dark-mode .cert-img-wrapper {
 }
 
 /* Safely center content without overriding mobile/desktop display rules */
-.social-link, .theme-btn, .floating-contact, .back-to-top {
+.theme-btn, .floating-contact, .back-to-top {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1896,7 +1921,9 @@ body.dark-mode .cert-img-wrapper {
     font-weight: 700;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
+    min-height: 44px;
 }
 
 /* Services Section */
@@ -2357,12 +2384,54 @@ body.dark-mode .cert-img-wrapper {
     gap: 15px;
     flex-wrap: wrap;
 }
+.github-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .github-stat-img {
     height: 150px;
     background: var(--bg-color);
     border-radius: 10px;
     padding: 10px;
     border: 1px solid var(--border-color);
+}
+/* Shown only when the third-party stats API fails */
+.github-stat-fallback {
+    display: none;
+    max-width: 260px;
+    padding: 1.6rem 1.8rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-color);
+    color: var(--p-color);
+    font-size: 1.3rem;
+    line-height: 1.6;
+    text-align: center;
+}
+.github-stat.is-unavailable .github-stat-fallback {
+    display: block;
+}
+.github-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--main-color);
+    font-size: 1.35rem;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.github-profile-link:hover {
+    background: var(--main-color);
+    color: var(--bg-color);
+    border-color: var(--main-color);
+}
+.github-profile-link i {
+    font-size: 1.8rem;
 }
 
 /* Full-bleed project screenshots: no letterboxing */
@@ -2653,16 +2722,21 @@ body.dark-mode .btn-primary:hover {
 .shape-center { animation: floatShapes 18s ease-in-out infinite 2s; }
 
 /* 6. COMPREHENSIVE PRODUCTION-GRADE MOBILE RESPONSIVENESS */
+/* Tablet / small-laptop range: tighten the type and padding but never below
+   the 44px tap target, so the nav does not jump when the breakpoint passes. */
 @media (min-width: 993px) and (max-width: 1200px) {
     .header-right .desktop-only a {
-        padding: 0.5rem 1rem !important;
-        font-size: 1.2rem !important;
+        padding: 0.6rem 1.1rem !important;
+        font-size: 1.25rem !important;
     }
     .tab-nav {
-        padding: 0.5rem !important;
+        padding: 0.35rem 0.6rem !important;
+        gap: 0.2rem !important;
     }
     .tab-nav .tab-link {
-        padding: 0.5rem 1rem !important;
+        padding: 0.6rem 1.1rem !important;
+        font-size: 1.4rem !important;
+        min-height: 44px !important;
     }
 }
 
