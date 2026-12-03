@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
-<body>
+<body class="dark-mode">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Modern Engineering Blueprint Tech Grid & Ambient Spotlight (Linear/Vercel Aesthetic) -->
     <div class="bg-grid-pattern" aria-hidden="true"></div>
@@ -64,7 +64,6 @@
         <div id="mobile-page-title" class="mobile-page-title">Home</div>
 
         <div class="header-right">
-            <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false"><i class='bx bx-moon' aria-hidden="true"></i></button>
             <div class="desktop-only desktop-flex">
                 <a href="my-cv.pdf" download class="btn-outline header-btn">Download CV</a>
                 <a href="#" onclick="switchTab('contact', 'Contact')" class="btn-outline header-btn">Hire Me</a>
@@ -122,23 +121,10 @@
                     </div>
                 </div>
             </div>
-            <!-- TECH STACK MARQUEE — the track is duplicated in CSS, not markup -->
+            <!-- TECH STACK MARQUEE — 13 items here; the track is cloned once in JS
+                 so the loop has exactly two copies and translateX(-50%) aligns. -->
             <div class="tech-marquee-wrapper">
                 <div class="marquee-track">
-                    <div class="marquee-item"><i class="bx bxl-html5 brand-html5"></i> <span>HTML5</span></div>
-                    <div class="marquee-item"><i class="bx bxl-css3 brand-css3"></i> <span>CSS3</span></div>
-                    <div class="marquee-item"><i class="bx bxl-javascript brand-javascript"></i> <span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="bx bxl-react brand-react"></i> <span>React</span></div>
-                    <div class="marquee-item"><i class="bx bxl-python brand-python"></i> <span>Python</span></div>
-                    <div class="marquee-item"><i class="bx bxl-java brand-java"></i> <span>Java</span></div>
-                    <div class="marquee-item"><i class="bx bxl-php brand-php"></i> <span>PHP</span></div>
-                    <div class="marquee-item"><i class="bx bx-data brand-data"></i> <span>MySQL</span></div>
-                    <div class="marquee-item"><i class="bx bxl-flutter brand-flutter"></i> <span>Flutter</span></div>
-                    <div class="marquee-item"><i class="bx bxl-android brand-android"></i> <span>Android</span></div>
-                    <div class="marquee-item"><i class="bx bxl-firebase brand-firebase"></i> <span>Firebase</span></div>
-                    <div class="marquee-item"><i class="bx bxl-nodejs brand-nodejs"></i> <span>Node.js</span></div>
-                    <div class="marquee-item"><i class="bx bxl-git brand-git"></i> <span>Git</span></div>
-                    <!-- Duplicate for seamless loop -->
                     <div class="marquee-item"><i class="bx bxl-html5 brand-html5"></i> <span>HTML5</span></div>
                     <div class="marquee-item"><i class="bx bxl-css3 brand-css3"></i> <span>CSS3</span></div>
                     <div class="marquee-item"><i class="bx bxl-javascript brand-javascript"></i> <span>JavaScript</span></div>
@@ -1182,38 +1168,6 @@
             openModal('zoom-modal');
         }
 
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-        const body = document.body;
-
-        try {
-            if (localStorage.getItem('theme') === 'dark') {
-                body.classList.add('dark-mode');
-                themeIcon.classList.replace('bx-moon', 'bx-sun');
-                themeToggle.setAttribute('aria-label', 'Switch to light mode');
-                themeToggle.setAttribute('aria-pressed', 'true');
-            }
-        } catch(e) {}
-
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            
-            if (isDark) {
-                themeIcon.classList.replace('bx-moon', 'bx-sun');
-                themeToggle.setAttribute('aria-label', 'Switch to light mode');
-                themeToggle.setAttribute('aria-pressed', 'true');
-            } else {
-                themeIcon.classList.replace('bx-sun', 'bx-moon');
-                themeToggle.setAttribute('aria-label', 'Switch to dark mode');
-                themeToggle.setAttribute('aria-pressed', 'false');
-            }
-
-            try {
-                localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            } catch(e) {}
-        });
-
         // --- 3D Tilt on Hero Card (pointer-driven, Z-layered children) ---
         (function initHeroTilt() {
             const card = document.getElementById('heroTiltCard');
@@ -1261,15 +1215,22 @@
             if (img.complete && img.naturalWidth === 0) showFallback();
         });
 
-        // --- Marquee: clone the track once so the loop is seamless with half the markup ---
+        // --- Marquee: clone the items INSIDE the track so the loop is seamless.
+        //     Appending the clone to the wrapper would render it as a second row,
+        //     and translateX(-50%) only lines up when the track holds exactly
+        //     two copies of the item set. ---
         (function initMarquee() {
             const track = document.querySelector('.marquee-track');
             if (!track || track.dataset.cloned) return;
-            const clone = track.cloneNode(true);
-            clone.removeAttribute('id');
-            clone.setAttribute('aria-hidden', 'true');
+            const items = Array.from(track.children);
+            const fragment = document.createDocumentFragment();
+            items.forEach(item => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                fragment.appendChild(clone);
+            });
+            track.appendChild(fragment);
             track.dataset.cloned = 'true';
-            track.parentElement.appendChild(clone);
         })();
 
         // --- Intersection Observer for Scroll Animations ---
