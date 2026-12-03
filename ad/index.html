@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rey Mart Dulla — 30 Second Portfolio Ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0b0d14;
+    --card: #11141c;
+    --raised: #1a1e28;
+    --text: #eef0f5;
+    --p: #a3a9b8;
+    --muted: #7a8296;
+    --line: rgba(238, 240, 245, 0.08);
+    --accent: #4cc38a;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---- The frame: a 16:9 stage that scales to the viewport ---- */
+.stage {
+    position: relative;
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 9;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Terminal chrome ---- */
+.term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: var(--raised);
+    border-bottom: 1px solid var(--line);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.term-title {
+    margin-left: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.term-body {
+    position: absolute;
+    inset: 45px 0 0 0;
+    padding: 20px 32px;
+    font-size: clamp(10px, 1.22vw, 15px);
+    line-height: 1.62;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.term-body::-webkit-scrollbar { display: none; }
+
+/* ---- Lines ---- */
+.line { white-space: pre-wrap; word-break: break-word; }
+.line.cmd { color: var(--text); }
+.line.cmd .prompt { color: var(--accent); }
+.line.out { color: var(--p); }
+.line.key { color: var(--accent); }
+.line.val { color: var(--text); }
+.line.dim { color: var(--muted); }
+.line.big { color: var(--text); font-size: 1.55em; font-weight: 700; letter-spacing: -0.02em; }
+.line.big .accent { color: var(--accent); }
+
+/* ---- The blinking caret ---- */
+.caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    vertical-align: -0.16em;
+    background: var(--accent);
+    animation: blink 1.05s step-end infinite;
+}
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+/* ---- CTA overlay ---- */
+.cta {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s var(--ease);
+    text-align: center;
+    padding: 24px;
+}
+.cta.on { opacity: 1; pointer-events: auto; }
+.cta .mark {
+    font-size: clamp(30px, 5.2vw, 66px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    text-shadow: 1px 1px 0 #e8e8ec, 2px 2px 0 #d0d4dc, 3px 3px 0 #b8bcc4, 4px 4px 0 #9ca3ac;
+}
+.cta .mark .sl { color: #8b95a8; }
+.cta .role { font-size: clamp(12px, 1.5vw, 18px); color: var(--p); }
+.cta .url {
+    font-size: clamp(14px, 1.9vw, 24px);
+    color: var(--accent);
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--raised);
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+.cta .contact { font-size: clamp(10px, 1.25vw, 15px); color: var(--muted); }
+
+/* ---- Controls ---- */
+.controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+button {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 18px;
+    min-height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--raised);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #0b0d14; font-weight: 700; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meta { font-size: 12px; color: var(--muted); text-align: center; max-width: 640px; line-height: 1.6; }
+.meta code { color: var(--p); }
+
+/* ---- Progress bar ---- */
+.progress {
+    width: min(1280px, 100%);
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+@media (max-width: 640px) {
+    body { padding: 12px; gap: 14px; }
+    .term-body { padding: 16px 18px; }
+    .stage { border-radius: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+    <div class="term-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="term-title">rey@portfolio — zsh</span>
+    </div>
+    <div class="term-body" id="term"></div>
+    <div class="cta" id="cta">
+        <div class="mark"><<span class="sl">/</span>rey></div>
+        <div class="role">Full-stack web & mobile developer</div>
+        <div class="url">reymartdulla.dev</div>
+        <div class="contact">dullareymart19@gmail.com &nbsp;·&nbsp; +63 966 025 8776</div>
+    </div>
+</div>
+
+<div class="progress"><i id="bar"></i></div>
+
+<div class="controls">
+    <button class="primary" id="playBtn">Play ad</button>
+    <button id="voiceBtn">Voiceover: on</button>
+    <button id="restartBtn">Restart</button>
+</div>
+
+<p class="meta">
+    30 second animated ad. Voiceover uses the browser's built-in speech engine.
+    To record a professional voice track, use <code>voiceover-script.txt</code> in this folder.
+</p>
+
+<script>
+/* ============================================================
+   The ad runs as a timeline of steps. Each step either types a
+   line, reveals one instantly, or waits. One clock drives both
+   the screen and the voiceover, so they stay in sync.
+   ============================================================ */
+
+const TERM = document.getElementById('term');
+const CTA  = document.getElementById('cta');
+const BAR  = document.getElementById('bar');
+
+const SPEECH = window.speechSynthesis || null;
+let voiceOn = true;
+let voice = null;
+let timers = [];
+let rafId = null;
+let startedAt = 0;
+let running = false;
+
+/* ---- Voiceover lines, keyed to the beat they belong to ---- */
+const VO = {
+  hook:  "This is what your next developer looks like.",
+  who:   "Rey Mart Dulla. Full-stack web and mobile developer, based in Bukidnon.",
+  stack: "React, Next.js, Flutter, Python, Java, Node, MySQL and Firebase.",
+  work:  "Live platforms, desktop software, and shipped apps.",
+  cta:   "Bring me your idea. I'll ship it. Rey Mart Dulla dot dev."
+};
+
+function pickVoice() {
+  if (!SPEECH) return null;
+  const voices = SPEECH.getVoices();
+  if (!voices.length) return null;
+  // Prefer a natural English voice when the system offers one.
+  const prefer = ['Daniel', 'Google UK English Male', 'Alex', 'Google US English', 'Samantha'];
+  for (const name of prefer) {
+    const hit = voices.find(v => v.name.includes(name));
+    if (hit) return hit;
+  }
+  return voices.find(v => v.lang.startsWith('en')) || voices[0];
+}
+
+if (SPEECH) {
+  voice = pickVoice();
+  SPEECH.onvoiceschanged = () => { voice = pickVoice(); };
+}
+
+function speak(text, delayMs) {
+  if (!SPEECH || !voiceOn || !text) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice;
+  u.rate = 1.02;
+  u.pitch = 1;
+  u.volume = 1;
+  setTimeout(() => { try { SPEECH.speak(u); } catch (e) {} }, delayMs);
+}
+
+/* ---- Terminal helpers ---- */
+function line(cls, html) {
+  const el = document.createElement('div');
+  el.className = 'line ' + cls;
+  el.innerHTML = html;
+  TERM.appendChild(el);
+  // Follow the output, the way a terminal does
+  TERM.scrollTop = TERM.scrollHeight;
+  return el;
+}
+
+function prompt() {
+  return line('cmd', `<span class="prompt">rey@portfolio</span>:<span class="prompt">~</span>$ <span class="typed"></span><span class="caret"></span>`);
+}
+
+function clearCaret() {
+  const c = TERM.querySelector('.caret');
+  if (c) c.remove();
+}
+
+/* Type a command into the prompt, character by character. */
+function typeCommand(cmd, speed = 42) {
+  return new Promise(resolve => {
+    const el = prompt();
+    const slot = el.querySelector('.typed');
+    let i = 0;
+    const tick = () => {
+      if (i >= cmd.length) { resolve(); return; }
+      slot.textContent += cmd[i++];
+      timers.push(setTimeout(tick, speed));
+    };
+    tick();
+  });
+}
+
+/* Type a value line. */
+function typeOut(cls, text, speed = 18, delay = 0) {
+  return new Promise(resolve => {
+    timers.push(setTimeout(() => {
+      const el = line(cls, '');
+      const node = document.createTextNode('');
+      el.appendChild(node);
+      // If the line carries markup, type its plain-text form and swap the
+      // markup in at the end, so tags never appear as literal characters.
+      const hasMarkup = text.includes('<');
+      const plain = hasMarkup ? new DOMParser().parseFromString(text, 'text/html').body.textContent : text;
+      let i = 0;
+      const tick = () => {
+        if (i >= plain.length) {
+          if (hasMarkup) el.innerHTML = text;
+          resolve();
+          return;
+        }
+        node.textContent += plain[i++];
+        timers.push(setTimeout(tick, speed));
+      };
+      tick();
+    }, delay));
+  });
+}
+
+/* Hold a beat for a fixed slice of the ad's runtime. The timeline is
+   written against absolute second markers, so the ad always lands on
+   30 seconds no matter how fast the typing runs. */
+function until(second) {
+  const target = startedAt + second * 1000;
+  const ms = Math.max(0, target - performance.now());
+  return wait(ms);
+}
+
+function wait(ms) {
+  return new Promise(resolve => timers.push(setTimeout(resolve, ms)));
+}
+
+function clearTerm() { TERM.innerHTML = ''; }
+
+/* ============================================================
+   The timeline
+   ============================================================ */
+async function runAd() {
+  running = true;
+  clearTerm();
+  CTA.classList.remove('on');
+  BAR.style.width = '0%';
+  startedAt = performance.now();
+
+  /* The timeline is written against absolute second markers, so the ad
+     always lands on 30 seconds regardless of typing speed. */
+
+  /* --- Beat 1: hook (0-4s) --- */
+  await typeCommand('whoami --brief', 46);
+  speak(VO.hook, 250);
+  await until(3.2);
+  clearCaret();
+  await typeOut('out', 'Rey Mart Dulla', 26);
+  await typeOut('out', 'Full-stack web & mobile developer', 16, 120);
+  await typeOut('dim', 'Quezon, Bukidnon, Philippines', 16, 120);
+  await until(10.4);
+
+  /* --- Beat 2: stack (10.4-18.6s) --- */
+  await typeCommand('stack --list', 40);
+  speak(VO.stack, 200);
+  await until(11.6);
+  clearCaret();
+  const stack = ['React', 'Next.js', 'Flutter', 'Python', 'Java', 'Node.js', 'MySQL', 'Firebase'];
+  for (const s of stack) {
+    await typeOut('out', `<span class="key">${s.padEnd(10, ' ').replace(/ /g,'&nbsp;')}</span><span class="dim">active</span>`, 12, 60);
+  }
+  await until(18.6);
+
+  /* --- Beat 3: work (18.6-24.4s) --- */
+  await typeCommand('projects --recent', 40);
+  speak(VO.work, 200);
+  await until(19.6);
+  clearCaret();
+  await typeOut('out', '<span class="key">web&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="val">Dexter AI &nbsp;·&nbsp; E-Vote &nbsp;·&nbsp; El Roi Academy</span>', 12, 60);
+  await typeOut('out', '<span class="key">desktop</span><span class="val">PadMaster &nbsp;·&nbsp; Offline AI Engine</span>', 12, 80);
+  await typeOut('out', '<span class="key">mobile&nbsp;</span><span class="val">Dexter &nbsp;·&nbsp; Chatbuddy &nbsp;·&nbsp; Atmos AI</span>', 12, 80);
+  await until(24.4);
+
+  /* --- Beat 4: CTA (24.4-30s) --- */
+  await typeCommand('hire --rey', 46);
+  speak(VO.cta, 250);
+  await until(25.6);
+  clearCaret();
+  await typeOut('out', '<span class="key">contact</span><span class="val">dullareymart19@gmail.com</span>', 14, 80);
+  await until(26.2);
+  CTA.classList.add('on');
+  await until(30);
+
+  CTA.classList.remove('on');
+  running = false;
+  BAR.style.width = '0%';
+}
+
+/* ---- Progress bar driven by the same clock ---- */
+function progress() {
+  if (!running) return;
+  const elapsed = performance.now() - startedAt;
+  const pct = Math.min(100, (elapsed / 30000) * 100);
+  BAR.style.width = pct + '%';
+  rafId = requestAnimationFrame(progress);
+}
+
+function stop() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  cancelAnimationFrame(rafId);
+  if (SPEECH) { try { SPEECH.cancel(); } catch (e) {} }
+  running = false;
+  BAR.style.width = '0%';
+}
+
+document.getElementById('playBtn').addEventListener('click', () => {
+  stop();
+  clearTerm();
+  rafId = requestAnimationFrame(progress);
+  runAd();
+});
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  stop();
+  clearTerm();
+  document.getElementById('playBtn').click();
+});
+
+const voiceBtn = document.getElementById('voiceBtn');
+voiceBtn.addEventListener('click', () => {
+  voiceOn = !voiceOn;
+  voiceBtn.textContent = 'Voiceover: ' + (voiceOn ? 'on' : 'off');
+  if (!voiceOn && SPEECH) { try { SPEECH.cancel(); } catch (e) {} }
+});
+
+// If the browser has no speech voices installed, the toggle cannot deliver
+// audio. Say so plainly rather than pretending it is on.
+function refreshVoiceState() {
+  if (!SPEECH) {
+    voiceOn = false;
+    voiceBtn.textContent = 'Voiceover: unavailable';
+    voiceBtn.disabled = true;
+    return;
+  }
+  const voices = SPEECH.getVoices();
+  if (voices.length && !voice) voice = pickVoice();
+  if (!voices.length) {
+    voiceOn = false;
+    voiceBtn.textContent = 'Voiceover: no voices';
+    voiceBtn.disabled = true;
+  }
+}
+refreshVoiceState();
+if (SPEECH) {
+  SPEECH.addEventListener('voiceschanged', refreshVoiceState);
+  setTimeout(refreshVoiceState, 1200);
+}
+
+/* Space toggles play/pause-free restart; useful when recording. */
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && e.target === document.body) {
+    e.preventDefault();
+    document.getElementById('playBtn').click();
+  }
+});
+</script>
+</body>
+</html>

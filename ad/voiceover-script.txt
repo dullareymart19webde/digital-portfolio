@@ -1,0 +1,97 @@
+30 SECOND VOICEOVER SCRIPT
+Rey Mart Dulla — Personal Digital Portfolio
+================================================
+
+Total runtime: 30 seconds
+Voice direction: calm, plain, unhurried. A person explaining their
+work, not a salesperson. No music under the first line. No upspeak.
+Read at roughly 145 words per minute.
+
+--------------------------------------------------
+TIMING MAP
+--------------------------------------------------
+
+[00:00 - 00:04]  BEAT 1 — HOOK
+  SCREEN: Terminal opens, cursor blinks, types: whoami --brief
+  SAY: "This is what your next developer looks like."
+
+[00:04 - 00:11]  BEAT 2 — IDENTITY
+  SCREEN: Name, role and location print out
+  SAY: "Rey Mart Dulla. Full-stack web and mobile developer,
+        based in Bukidnon."
+
+[00:11 - 00:19]  BEAT 3 — PROOF
+  SCREEN: stack --list prints the technologies one by one
+  SAY: "React, Next.js, Flutter, Python, Java, Node, MySQL
+        and Firebase."
+
+[00:19 - 00:25]  BEAT 4 — WORK
+  SCREEN: projects --recent lists the live work
+  SAY: "Live platforms, desktop software, and shipped apps."
+
+[00:25 - 00:30]  BEAT 5 — CALL TO ACTION
+  SCREEN: hire --rey, then the </rey> mark and contact details
+  SAY: "Bring me your idea. I'll ship it. Rey Mart Dulla dot dev."
+
+--------------------------------------------------
+WORD COUNT: 56 words
+--------------------------------------------------
+
+FULL SCRIPT (continuous read)
+
+  This is what your next developer looks like.
+  Rey Mart Dulla. Full-stack web and mobile developer, based in
+  Bukidnon.
+  React, Next.js, Flutter, Python, Java, Node, MySQL and Firebase.
+  Live platforms, desktop software, and shipped apps.
+  Bring me your idea. I'll ship it. Rey Mart Dulla dot dev.
+
+--------------------------------------------------
+RECORDING NOTES
+--------------------------------------------------
+
+- The line "Rey Mart Dulla dot dev" is spoken, not read as a URL.
+  If the domain is not live yet, swap it for:
+      "Bring me your idea. I'll ship it. Find me at Rey Mart Dulla dot dev."
+  or replace the whole line with the email read out slowly.
+
+- Every claim in this script is checkable against the portfolio:
+    * Full-stack web and mobile developer — the About section
+    * Bukidnon — the contact section lists Quezon, Bukidnon
+    * The eight technologies — the tech stack section
+    * Live platforms, desktop software, shipped apps — the Projects tab
+  Do not add a number (years, clients, projects) unless it is true.
+
+- Record at 48kHz, mono or stereo, -16 LUFS for social platforms.
+  Leave 200ms of silence at the head and 500ms at the tail.
+
+- If you use an external TTS (ElevenLabs, OpenAI, Google Studio),
+  pick a natural male or female voice at low energy. Avoid the
+  "newsreader" and "excited" presets — they read as an ad for a
+  product, not for a person.
+
+--------------------------------------------------
+HOW TO USE THIS AD
+--------------------------------------------------
+
+1. Open index.html in a browser and press "Play ad".
+   The animation runs on its own; the voiceover uses the browser's
+   built-in speech engine.
+
+2. To record the screen:
+   - Use a screen recorder (OBS, QuickTime, Loom, or a phone's
+     built-in screen record on a desktop browser).
+   - Set the browser to full screen (F11) so the ad fills the frame.
+   - Press "Play ad" and record 30 seconds.
+   - For a clean audio track, press "Voiceover: off" first, record the
+     video, then lay the recorded voiceover on top in any editor.
+
+3. Export settings for social:
+   - 1920x1080 (16:9) for YouTube, LinkedIn, X
+   - 1080x1350 (4:5) for Instagram feed
+   - 1080x1920 (9:16) for Stories, Reels, TikTok
+   The stage scales to the viewport, so it fits any of these without
+   cropping.
+
+4. The ad loops cleanly: after 30 seconds it resets to the terminal
+   prompt, ready to play again.

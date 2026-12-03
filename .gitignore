@@ -6,3 +6,6 @@ __pycache__/
 # Local QA / screenshot artifacts
 .*.png
 .*.html
+
+# Ad QA frames
+ad/.*.png
