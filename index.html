@@ -1,71 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rey Mart Dulla | Personal Digital Portfolio</title>
-    
+
     <!-- SEO & Open Graph Meta Tags -->
     <meta name="description" content="Rey Mart Dulla is a Software, Full-Stack Web, and Mobile App Developer building responsive web platforms, cross-platform mobile apps, and efficient desktop applications.">
     <meta name="keywords" content="Rey Mart Dulla, Software Developer, Full-Stack Web Developer, Mobile App Developer, Flutter, Android Studio, Web Developer, Freelance Developer, Personal Portfolio, Philippines, Web Design">
     <meta name="author" content="Rey Mart Dulla">
     <meta property="og:title" content="Rey Mart Dulla | Personal Digital Portfolio">
     <meta property="og:description" content="Engineering Smart Digital Solutions. Work with Rey Mart Dulla for web and software development.">
-    <meta property="og:image" content="img/New-rebranded-loho.jpg">
+    <meta property="og:image" content="img/og-preview.png">
     <meta property="og:type" content="website">
 
-    <link rel="icon" type="image/png" href="img/rebranded-logo.png">
-    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-<body class="dark-mode">
+<body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="header">
         <div class="header-left">
             <div class="logo-box">
-                <a href="#" onclick="switchTab('home', 'Home')" class="logo-mark" aria-label="Rey Mart Dulla — home">
-                    <span class="logo-mark-text"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
-                </a>
+                <button type="button" class="logo-mark" data-tab="home" aria-label="Rey Mart Dulla — home">
+                    <span class="logo-mark-text"><span class="logo-bracket">&lt;</span><span class="logo-slash">/</span><span class="logo-name">rey</span><span class="logo-bracket">&gt;</span></span>
+                </button>
             </div>
         </div>
 
         <nav class="tab-nav" id="primaryNav" aria-label="Primary">
-            <button type="button" class="tab-link active" data-target="home" aria-current="page" onclick="switchTab('home', 'Home')">Home</button>
-            
+            <button type="button" class="tab-link active" data-target="home" data-tab="home" aria-current="page">Home</button>
+
             <div class="dropdown-wrapper">
-                <!-- Removed arrow down -->
-                <button type="button" class="tab-link" data-target="projects" onclick="switchTab('projects', 'Projects')">Projects</button>
+                <button type="button" class="tab-link" data-target="projects" data-tab="projects">Projects</button>
                 <div class="dropdown-menu">
-                    <a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')"><i class='bx bx-globe'></i> Web Platforms</a>
-                    <a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')"><i class='bx bx-desktop'></i> Premium Software</a>
-                    <a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-apps')"><i class='bx bx-mobile'></i> Downloadable Apps</a>
+                    <button type="button" data-tab="projects" data-scroll="projects-web" data-filter-sync="web"><i class="bx bx-globe" aria-hidden="true"></i> Web Platforms</button>
+                    <button type="button" data-tab="projects" data-scroll="projects-software" data-filter-sync="software"><i class="bx bx-desktop" aria-hidden="true"></i> Premium Software</button>
+                    <button type="button" data-tab="projects" data-scroll="projects-apps" data-filter-sync="apps"><i class="bx bx-mobile" aria-hidden="true"></i> Downloadable Apps</button>
                 </div>
             </div>
 
-            <button type="button" class="tab-link" data-target="portfolio" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
-            
-            <button type="button" class="tab-link" data-target="contact" onclick="switchTab('contact', 'Contact')">Contact</button>
+            <button type="button" class="tab-link" data-target="portfolio" data-tab="portfolio">About the Developer</button>
+            <button type="button" class="tab-link" data-target="contact" data-tab="contact">Contact</button>
 
-            <!-- Mobile Only Links -->
+            <!-- Mobile Only Actions -->
             <a href="my-cv.pdf" download class="tab-link mobile-only">Download CV</a>
-            <button type="button" class="tab-link mobile-only" data-target="contact" onclick="switchTab('contact', 'Contact')">Hire Me</button>
+            <button type="button" class="tab-link mobile-only" data-tab="contact">Hire Me</button>
             <a href="Client_Intake_Form.doc" download class="tab-link mobile-only">Start a Project</a>
         </nav>
-        
-        <div id="mobile-page-title" class="mobile-page-title">Home</div>
 
         <div class="header-right">
+            <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark/white theme">
+                <i class="bx bx-sun" aria-hidden="true"></i>
+            </button>
             <div class="desktop-only desktop-flex">
                 <a href="my-cv.pdf" download class="btn-outline header-btn">Download CV</a>
-                <a href="#" onclick="switchTab('contact', 'Contact')" class="btn-outline header-btn">Hire Me</a>
-                <a href="Client_Intake_Form.doc" download class="btn-primary header-btn header-btn-solid">Start a Project</a>
+                <button type="button" class="btn-outline header-btn" data-tab="contact">Hire Me</button>
+                <a href="Client_Intake_Form.doc" download class="btn-primary header-btn">Start a Project</a>
             </div>
-            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav"><i class='bx bx-menu' aria-hidden="true"></i></button>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+                <i class="bx bx-menu" aria-hidden="true"></i>
+            </button>
         </div>
     </header>
+
     <main class="main-content" id="main-content">
         <!-- HOME TAB -->
         <section id="home" class="tab-content active">
@@ -75,23 +89,23 @@
                         <span class="status-dot" aria-hidden="true"></span>
                         <span>Open to freelance and full-stack work</span>
                     </p>
-                    <p class="static-intro">Rey Mart Dulla <span class="logo-sub">Software, Web & Mobile App Developer</span></p>
+                    <p class="static-intro">Rey Mart Dulla <span class="logo-sub">Software, Web &amp; Mobile App Developer</span></p>
                     <h1>Engineering Smart <br><span class="text-highlight">Digital Solutions.</span></h1>
                     <p>I build responsive web platforms, desktop applications and cross-platform mobile apps. The work is shipped as working code, not mockups.</p>
                     <div class="hero-actions">
-                        <button type="button" class="btn-primary" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
-                        <div class="play-btn-box" onclick="switchTab('projects', 'Projects')">
-                            <div class="play-btn"><i class='bx bx-code-alt'></i></div>
+                        <button type="button" class="btn-primary" data-tab="portfolio">About the Developer</button>
+                        <button type="button" class="play-btn-box" data-tab="projects">
+                            <span class="play-btn" aria-hidden="true"><i class="bx bx-code-alt"></i></span>
                             <span>Live Projects</span>
-                        </div>
+                        </button>
                     </div>
                 </div>
                 <div class="home-hero-comp">
                     <div class="terminal">
                         <div class="terminal-bar">
-                            <span class="terminal-dot"></span>
-                            <span class="terminal-dot"></span>
-                            <span class="terminal-dot"></span>
+                            <span class="terminal-dot" aria-hidden="true"></span>
+                            <span class="terminal-dot" aria-hidden="true"></span>
+                            <span class="terminal-dot" aria-hidden="true"></span>
                             <span class="terminal-file">stack.ts</span>
                         </div>
                         <div class="terminal-body">
@@ -100,7 +114,7 @@
                             <p class="terminal-line terminal-indent"><span class="term-key">mobile</span><span class="term-punct">:</span> <span class="term-str">'Flutter, Kotlin'</span><span class="term-punct">,</span></p>
                             <p class="terminal-line terminal-indent"><span class="term-key">backend</span><span class="term-punct">:</span> <span class="term-str">'Python, Java, Node'</span><span class="term-punct">,</span></p>
                             <p class="terminal-line terminal-indent"><span class="term-key">data</span><span class="term-punct">:</span> <span class="term-str">'MySQL, Firebase'</span></p>
-                            <p class="terminal-line"><span class="term-punct">});</span><span class="terminal-caret"></span></p>
+                            <p class="terminal-line"><span class="term-punct">});</span><span class="terminal-caret" aria-hidden="true"></span></p>
                         </div>
                         <div class="terminal-foot">
                             <span class="terminal-status"><span class="status-dot" aria-hidden="true"></span> Building</span>
@@ -109,42 +123,43 @@
                     </div>
                 </div>
             </div>
-            <!-- TECH STACK MARQUEE — 13 items here; the track is cloned once in JS
-                 so the loop has exactly two copies and translateX(-50%) aligns. -->
+
+            <!-- TECH STACK MARQUEE — 13 items here; cloned once inside .marquee-track by script.js -->
             <div class="tech-marquee-wrapper">
                 <div class="marquee-track">
-                    <div class="marquee-item"><i class="bx bxl-html5"></i> <span>HTML5</span></div>
-                    <div class="marquee-item"><i class="bx bxl-css3"></i> <span>CSS3</span></div>
-                    <div class="marquee-item"><i class="bx bxl-javascript"></i> <span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="bx bxl-react"></i> <span>React</span></div>
-                    <div class="marquee-item"><i class="bx bxl-python"></i> <span>Python</span></div>
-                    <div class="marquee-item"><i class="bx bxl-java"></i> <span>Java</span></div>
-                    <div class="marquee-item"><i class="bx bxl-php"></i> <span>PHP</span></div>
-                    <div class="marquee-item"><i class="bx bx-data"></i> <span>MySQL</span></div>
-                    <div class="marquee-item"><i class="bx bxl-flutter"></i> <span>Flutter</span></div>
-                    <div class="marquee-item"><i class="bx bxl-android"></i> <span>Android</span></div>
-                    <div class="marquee-item"><i class="bx bxl-firebase"></i> <span>Firebase</span></div>
-                    <div class="marquee-item"><i class="bx bxl-nodejs"></i> <span>Node.js</span></div>
-                    <div class="marquee-item"><i class="bx bxl-git"></i> <span>Git</span></div>
+                    <div class="marquee-item"><i class="bx bxl-html5 brand-html5" aria-hidden="true"></i><span>HTML5</span></div>
+                    <div class="marquee-item"><i class="bx bxl-css3 brand-css3" aria-hidden="true"></i><span>CSS3</span></div>
+                    <div class="marquee-item"><i class="bx bxl-javascript brand-javascript" aria-hidden="true"></i><span>JavaScript</span></div>
+                    <div class="marquee-item"><i class="bx bxl-react brand-react" aria-hidden="true"></i><span>React</span></div>
+                    <div class="marquee-item"><i class="bx bxl-python brand-python" aria-hidden="true"></i><span>Python</span></div>
+                    <div class="marquee-item"><i class="bx bxl-java brand-java" aria-hidden="true"></i><span>Java</span></div>
+                    <div class="marquee-item"><i class="bx bxl-php brand-php" aria-hidden="true"></i><span>PHP</span></div>
+                    <div class="marquee-item"><i class="bx bx-data brand-data" aria-hidden="true"></i><span>MySQL</span></div>
+                    <div class="marquee-item"><i class="bx bxl-flutter brand-flutter" aria-hidden="true"></i><span>Flutter</span></div>
+                    <div class="marquee-item"><i class="bx bxl-android brand-android" aria-hidden="true"></i><span>Android</span></div>
+                    <div class="marquee-item"><i class="bx bxl-firebase brand-firebase" aria-hidden="true"></i><span>Firebase</span></div>
+                    <div class="marquee-item"><i class="bx bxl-nodejs brand-nodejs" aria-hidden="true"></i><span>Node.js</span></div>
+                    <div class="marquee-item"><i class="bx bxl-git brand-git" aria-hidden="true"></i><span>Git</span></div>
                 </div>
             </div>
+
             <!-- SERVICES SECTION -->
             <div class="section-block">
                 <h2 class="heading section-heading">My <span>Services</span></h2>
                 <div class="services-grid">
-                    <div class="service-card spotlight-card">
-                        <i class='bx bx-id-card'></i>
+                    <div class="service-card">
+                        <div class="service-icon-box"><i class="bx bx-id-card" aria-hidden="true"></i></div>
                         <h3>Digital Portfolios</h3>
                         <p>A portfolio built to load fast and read clearly on every screen, styled to your brand.</p>
                     </div>
-                    <div class="service-card spotlight-card">
-                        <i class='bx bx-store-alt'></i>
+                    <div class="service-card">
+                        <div class="service-icon-box"><i class="bx bx-store-alt" aria-hidden="true"></i></div>
                         <h3>E-Commerce Solutions</h3>
                         <p>Online stores with a real cart, real checkout and a layout that works on a phone.</p>
                     </div>
-                    <div class="service-card spotlight-card">
-                        <i class='bx bx-mobile-alt'></i>
-                        <h3>Web & Mobile Apps</h3>
+                    <div class="service-card">
+                        <div class="service-icon-box"><i class="bx bx-mobile-alt" aria-hidden="true"></i></div>
+                        <h3>Web &amp; Mobile Apps</h3>
                         <p>One codebase, both app stores. Built on Flutter and shipped with the release checklist done.</p>
                     </div>
                 </div>
@@ -153,43 +168,32 @@
             <!-- SECURITY & ENGINEERING STANDARDS SECTION -->
             <div class="security-section section-block">
                 <div class="security-header">
-                    <div class="security-badge"><i class='bx bx-shield-quarter'></i> Trust & Standards</div>
-                    <h2 class="heading section-heading">Security & <span>Engineering Rigor</span></h2>
+                    <div class="security-badge"><i class="bx bx-shield-quarter" aria-hidden="true"></i> Trust &amp; Standards</div>
+                    <h2 class="heading section-heading">Security &amp; <span>Engineering Rigor</span></h2>
                     <p class="security-intro">
                         Every project ships with encrypted transport, sanitised input and a written handover of the source code.
                     </p>
                 </div>
-                
+
                 <div class="security-grid">
-                    <div class="security-card spotlight-card animate-on-scroll">
-                        <div class="security-icon-box">
-                            <i class='bx bx-lock-alt'></i>
-                        </div>
-                        <h3>End-to-End Encryption & SSL</h3>
+                    <div class="security-card">
+                        <div class="security-icon-box"><i class="bx bx-lock-alt" aria-hidden="true"></i></div>
+                        <h3>End-to-End Encryption &amp; SSL</h3>
                         <p>API endpoints, client-server traffic and databases run over TLS, with secrets kept out of the source tree.</p>
                     </div>
-
-                    <div class="security-card spotlight-card animate-on-scroll">
-                        <div class="security-icon-box">
-                            <i class='bx bx-code-block'></i>
-                        </div>
+                    <div class="security-card">
+                        <div class="security-icon-box"><i class="bx bx-code-block" aria-hidden="true"></i></div>
                         <h3>OWASP Secure Coding</h3>
                         <p>Queries are parameterised, input is sanitised, and authentication uses OAuth and signed JWTs.</p>
                     </div>
-
-                    <div class="security-card spotlight-card animate-on-scroll">
-                        <div class="security-icon-box">
-                            <i class='bx bx-git-repo-forked'></i>
-                        </div>
-                        <h3>100% IP & Code Ownership</h3>
+                    <div class="security-card">
+                        <div class="security-icon-box"><i class="bx bx-git-repo-forked" aria-hidden="true"></i></div>
+                        <h3>100% IP &amp; Code Ownership</h3>
                         <p>You receive the repository, the documentation and the deployment credentials at handover. Nothing stays locked to me.</p>
                     </div>
-
-                    <div class="security-card spotlight-card animate-on-scroll">
-                        <div class="security-icon-box">
-                            <i class='bx bx-check-shield'></i>
-                        </div>
-                        <h3>Strict Privacy & NDA Protection</h3>
+                    <div class="security-card">
+                        <div class="security-icon-box"><i class="bx bx-check-shield" aria-hidden="true"></i></div>
+                        <h3>Strict Privacy &amp; NDA Protection</h3>
                         <p>Your logic, algorithms and customer data stay confidential. I sign an NDA before we start.</p>
                     </div>
                 </div>
@@ -249,38 +253,39 @@
                 <div class="about-img-box">
                     <div class="image-blob-bg"></div>
                     <img src="img/profile.jpg" alt="Rey Mart Dulla" decoding="async">
-                    <div class="sticker badge-dev"><i class='bx bx-mobile'></i> Mobile Dev</div>
+                    <div class="badge-dev"><i class="bx bx-mobile" aria-hidden="true"></i> Mobile Dev</div>
                 </div>
                 <div class="about-text">
-                    <h3>Rey Mart Dulla <br><span>Software, Full-Stack Web & Mobile App Developer | IT Student</span></h3>
+                    <h3>Rey Mart Dulla <span>Software, Full-Stack Web &amp; Mobile App Developer | IT Student</span></h3>
                     <p>I study at <b>Torres Capitol College (TCC)</b>. I started with small coding exercises and now build complete applications end to end.</p>
                     <p>Most of my time goes into the parts that are hard to see: tracing a bug to its cause, or tightening an interface until it stops getting in the way.</p>
-                    
 
-                    
-                    <div class="about-actions"><button type="button" class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class='bx bx-download'></i> Download CV</a></div>
-
-                    <div class="skills-grid" id="portfolio-skills">
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-html5"></i><h4>HTML/CSS</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-javascript"></i><h4>JavaScript & React</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-python"></i><h4>Python</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-java"></i><h4>Java</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-php"></i><h4>PHP</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bx-data"></i><h4>MySQL & Firebase</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bx-laptop"></i><h4>Android Studio & VS Code</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-flutter"></i><h4>Flutter / Dart</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-android"></i><h4>Android / Kotlin</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-typescript"></i><h4>React Native</h4></div>
+                    <div class="about-actions">
+                        <button type="button" class="btn-primary" data-modal="gallery-modal"><i class="bx bx-photo-album" aria-hidden="true"></i> View Photo Gallery</button>
+                        <a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class="bx bx-download" aria-hidden="true"></i> Download CV</a>
                     </div>
 
-                    <!-- CERTIFICATIONS SECTION (Aligned neatly under the bio/skills) -->
+                    <div class="skills-grid" id="portfolio-skills">
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-html5 brand-html5" aria-hidden="true"></i></div><h4>HTML / CSS</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-javascript brand-javascript" aria-hidden="true"></i></div><h4>JavaScript &amp; React</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-python brand-python" aria-hidden="true"></i></div><h4>Python</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-java brand-java" aria-hidden="true"></i></div><h4>Java</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-php brand-php" aria-hidden="true"></i></div><h4>PHP</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bx-data brand-data" aria-hidden="true"></i></div><h4>MySQL &amp; Firebase</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bx-laptop brand-tool" aria-hidden="true"></i></div><h4>Android Studio &amp; VS Code</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-flutter brand-flutter" aria-hidden="true"></i></div><h4>Flutter / Dart</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-android brand-android" aria-hidden="true"></i></div><h4>Android / Kotlin</h4></div>
+                        <div class="skill-card"><div class="skill-icon-box"><i class="bx bxl-react brand-react" aria-hidden="true"></i></div><h4>React Native</h4></div>
+                    </div>
+
+                    <!-- CERTIFICATIONS SECTION -->
                     <div class="certifications-section" id="portfolio-certs">
-                        <button type="button" class="cert-heading" id="certToggle" aria-expanded="false" aria-controls="cert-grid-container" onclick="toggleCertificates()">
+                        <button type="button" class="cert-heading" id="certToggle" aria-expanded="false" aria-controls="cert-grid-container">
                             <span>Certificates</span>
-                            <i class='bx bx-chevron-down cert-toggle-icon' id="cert-toggle-icon" aria-hidden="true"></i>
+                            <i class="bx bx-chevron-down cert-toggle-icon" id="cert-toggle-icon" aria-hidden="true"></i>
                         </button>
                         <div class="cert-grid" id="cert-grid-container" hidden>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-devcon-modal')">
+                            <button type="button" class="cert-card" data-modal="cert-devcon-modal">
                                 <div class="cert-img-wrapper">
                                     <img src="img/devcon.jpg" alt="DEVCON Bits of Light" loading="lazy" decoding="async">
                                 </div>
@@ -288,26 +293,26 @@
                                     <h4>DEVCON Bits of Light</h4>
                                     <p>Frontend Forge Workshop</p>
                                 </div>
-                            </div>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-ict-modal')">
+                            </button>
+                            <button type="button" class="cert-card" data-modal="cert-ict-modal">
                                 <div class="cert-img-wrapper">
                                     <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" loading="lazy" decoding="async">
                                 </div>
                                 <div class="cert-info">
                                     <h4>ICT Days</h4>
-                                    <p>Information & Communications Technology</p>
+                                    <p>Information &amp; Communications Technology</p>
                                 </div>
-                            </div>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-seminar-modal')">
+                            </button>
+                            <button type="button" class="cert-card" data-modal="cert-seminar-modal">
                                 <div class="cert-img-wrapper">
                                     <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" loading="lazy" decoding="async">
                                 </div>
                                 <div class="cert-info">
-                                    <h4>Seminar & Workshop 2026</h4>
+                                    <h4>Seminar &amp; Workshop 2026</h4>
                                     <p>Technical Skills Development</p>
                                 </div>
-                            </div>
-                            <div class="cert-card animate-on-scroll" onclick="openModal('cert-packet-tracer-modal')">
+                            </button>
+                            <button type="button" class="cert-card" data-modal="cert-packet-tracer-modal">
                                 <div class="cert-img-wrapper">
                                     <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" loading="lazy" decoding="async">
                                 </div>
@@ -315,33 +320,36 @@
                                     <h4>Cisco Packet Tracer</h4>
                                     <p>Networking Academy</p>
                                 </div>
-                            </div>
+                            </button>
                         </div>
                     </div>
-
                 </div>
             </div>
+
             <!-- GITHUB STATS SECTION -->
             <div class="github-stats-section">
                 <h3 class="heading github-heading">GitHub <span>Activity</span></h3>
                 <div class="github-card">
-                    <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's Github contribution chart" class="github-chart-img" decoding="async">
+                    <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's GitHub contribution chart" class="github-chart-img" decoding="async">
                     <div class="github-stats-row">
                         <div class="github-stat">
-                            <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="GitHub Stats" class="github-stat-img" decoding="async">
+                            <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=eef0f5&text_color=a3abbd&icon_color=4cc38a"
+                                 data-endpoint="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true"
+                                 alt="GitHub Stats" class="github-stat-img" decoding="async">
                             <p class="github-stat-fallback">GitHub stats are temporarily unavailable. View the live profile for the latest numbers.</p>
                         </div>
                         <div class="github-stat">
-                            <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=fff&text_color=ccc" alt="Top Languages" class="github-stat-img" decoding="async">
+                            <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=eef0f5&text_color=a3abbd&icon_color=4cc38a"
+                                 data-endpoint="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true"
+                                 alt="Top Languages" class="github-stat-img" decoding="async">
                             <p class="github-stat-fallback">Top languages are temporarily unavailable. View the live profile for the latest numbers.</p>
                         </div>
                     </div>
                     <a href="https://github.com/dullareymart19webde" target="_blank" rel="noopener noreferrer" class="github-profile-link">
-                        <i class='bx bxl-github' aria-hidden="true"></i> View the live GitHub profile
+                        <i class="bx bxl-github" aria-hidden="true"></i> View the live GitHub profile
                     </a>
                 </div>
             </div>
-
         </section>
 
         <!-- PROJECTS TAB -->
@@ -352,18 +360,18 @@
             </div>
 
             <!-- Interactive Category Filter Bar -->
-            <div class="project-filter-bar">
-                <button type="button" class="filter-btn active" data-filter="all" onclick="filterProjects('all')">
-                    <i class='bx bx-grid-alt'></i> All Projects <span class="filter-count">10</span>
+            <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+                    <i class="bx bx-grid-alt" aria-hidden="true"></i> All Projects <span class="filter-count">10</span>
                 </button>
-                <button type="button" class="filter-btn" data-filter="web" onclick="filterProjects('web')">
-                    <i class='bx bx-globe'></i> Web Platforms <span class="filter-count">5</span>
+                <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
+                    <i class="bx bx-globe" aria-hidden="true"></i> Web Platforms <span class="filter-count">5</span>
                 </button>
-                <button type="button" class="filter-btn" data-filter="software" onclick="filterProjects('software')">
-                    <i class='bx bx-desktop'></i> Premium Software <span class="filter-count">2</span>
+                <button type="button" class="filter-btn" data-filter="software" aria-pressed="false">
+                    <i class="bx bx-desktop" aria-hidden="true"></i> Premium Software <span class="filter-count">2</span>
                 </button>
-                <button type="button" class="filter-btn" data-filter="apps" onclick="filterProjects('apps')">
-                    <i class='bx bx-mobile-alt'></i> Downloadable Apps <span class="filter-count">3</span>
+                <button type="button" class="filter-btn" data-filter="apps" aria-pressed="false">
+                    <i class="bx bx-mobile-alt" aria-hidden="true"></i> Downloadable Apps <span class="filter-count">3</span>
                 </button>
             </div>
 
@@ -373,67 +381,67 @@
                     <h3 class="category-heading">Web Platforms</h3>
                 </div>
                 <div class="projects-container projects-container-web">
-                    <div class="project-card spotlight-card animate-on-scroll">
+                    <div class="project-card">
                         <span class="badge-text">AI platform</span>
                         <div class="img-wrapper img-wrapper-flush"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
                             <h4>Dexter AI – Intelligent Workspace Assistant</h4>
                             <p>An AI assistant on Gemini 2.5 Flash and Firebase. It holds multi-turn chat memory, reads images, searches the web, runs code, takes voice input and speaks back, and renders maths and diagrams.</p>
                             <div class="project-actions">
-                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="view-link view-link-flush" rel="noopener noreferrer">
-                                    Live Web App <i class='bx bx-link-external'></i>
+                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" rel="noopener noreferrer" class="view-link">
+                                    Live Web App <i class="bx bx-link-external" aria-hidden="true"></i>
                                 </a>
-                                <a href="#" onclick="openModal('project-dexter-modal')" class="view-link view-link-flush">
-                                    View Details <i class='bx bx-window-open'></i>
-                                </a>
+                                <button type="button" class="view-link" data-modal="project-dexter-modal">
+                                    View Details <i class="bx bx-window-open" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
-                    <div class="project-card spotlight-card animate-on-scroll">
+                    <div class="project-card">
                         <span class="badge-text">In development</span>
                         <div class="img-wrapper"><img src="img/mts-logo.png" alt="Mindanaw Tribal School" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>Mindanaw Tribal School (MTS)</h4>
                             <p>An ongoing web platform developed for the Mindanaw Tribal School, focusing on preserving cultural heritage while providing modern educational resources.</p>
                             <span class="view-link view-link-disabled">
-                                In Development <i class='bx bx-time-five'></i>
+                                In Development <i class="bx bx-time-five" aria-hidden="true"></i>
                             </span>
                         </div>
                     </div>
-                    <div class="project-card spotlight-card animate-on-scroll">
+                    <div class="project-card">
                         <div class="img-wrapper"><img src="img/evote.png" alt="Online Voting System" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>Online Voting System (E-Vote)</h4>
                             <p>A secure, fully functional web-based electronic voting platform. Designed to handle user authentication and reliable vote casting.</p>
                             <div class="project-actions">
-                                <a href="http://official-evote.rf.gd" target="_blank" rel="noopener noreferrer" class="view-link view-link-flush">
-                                    Visit Live Project <i class='bx bx-link-external'></i>
+                                <a href="http://official-evote.rf.gd" target="_blank" rel="noopener noreferrer" class="view-link">
+                                    Visit Live Project <i class="bx bx-link-external" aria-hidden="true"></i>
                                 </a>
-                                <a href="#" onclick="openModal('cs-evote-modal')" class="view-link view-link-flush">
-                                    View Details <i class='bx bx-window-open'></i>
-                                </a>
+                                <button type="button" class="view-link" data-modal="cs-evote-modal">
+                                    View Details <i class="bx bx-window-open" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
-                    <div class="project-card spotlight-card animate-on-scroll">
+                    <div class="project-card">
                         <div class="img-wrapper"><img src="img/el-roi.png" alt="El Roi Christian Academy" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>El Roi Christian Academy (ERCA)</h4>
                             <p>An official web platform developed for El Roi Christian Academy, providing information on educational programs, admissions, and the latest updates for students and parents.</p>
-                            <a href="http://elroichristianacademy.com" target="_blank" class="view-link" rel="noopener noreferrer">
-                                Visit Live Project <i class='bx bx-link-external'></i>
+                            <a href="http://elroichristianacademy.com" target="_blank" rel="noopener noreferrer" class="view-link">
+                                Visit Live Project <i class="bx bx-link-external" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
-                    <div class="project-card spotlight-card animate-on-scroll">
+                    <div class="project-card">
                         <span class="badge-text">Recent</span>
                         <div class="img-wrapper img-wrapper-flush"><img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
-                            <h4>Cafe & Restaurant Pre-Ordering System</h4>
+                            <h4>Cafe &amp; Restaurant Pre-Ordering System</h4>
                             <p>A pre-ordering system built with Next.js: menu browsing, cart state and advance orders for the front counter.</p>
-                            <a href="#" onclick="openModal('project-cafe-modal')" class="view-link view-link-flush">
-                                View Details <i class='bx bx-window-open'></i>
-                            </a>
+                            <button type="button" class="view-link" data-modal="project-cafe-modal">
+                                View Details <i class="bx bx-window-open" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -445,42 +453,38 @@
                     <h3 class="category-heading">Premium Software</h3>
                 </div>
                 <div class="shop-grid shop-grid-software">
-                    <!-- Product 1 -->
-                    <div class="shop-item spotlight-card animate-on-scroll">
+                    <div class="shop-item">
                         <span class="badge-text">Web and mobile</span>
                         <div class="shop-content shop-content-badged">
                             <h3 class="shop-title">PadMaster</h3>
                             <p class="shop-desc">A productivity app with a web edition and a mobile edition. Notes sync across both, so the same document is open on either.</p>
-
                             <div class="shop-footer">
-                                <div class="shop-price">Inquire<span></span></div>
+                                <div class="shop-price">Inquire</div>
                                 <div class="shop-footer-actions">
-                                    <button type="button" class="btn-purchase" onclick="purchaseInquiry('PadMaster')">
-                                        <i class='bx bx-cart-add'></i> Contact Me
+                                    <button type="button" class="btn-purchase" data-inquire="PadMaster">
+                                        <i class="bx bx-cart-add" aria-hidden="true"></i> Contact Me
                                     </button>
-                                    <button type="button" class="btn-outline shop-detail-btn" onclick="openModal('cs-padmaster-modal')">
-                                        <i class='bx bx-window-open'></i> Details
+                                    <button type="button" class="btn-outline shop-detail-btn" data-modal="cs-padmaster-modal">
+                                        <i class="bx bx-window-open" aria-hidden="true"></i> Details
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Product 2 -->
-                    <div class="shop-item spotlight-card animate-on-scroll">
+                    <div class="shop-item">
                         <span class="badge-text">Runs offline</span>
                         <div class="shop-content shop-content-badged">
                             <h3 class="shop-title">Offline AI Engine (VAI)</h3>
                             <p class="shop-desc">An AI agent that runs on your own machine. Prompts never leave the device, and it works with the network off.</p>
-
                             <div class="shop-footer">
-                                <div class="shop-price">Inquire<span></span></div>
+                                <div class="shop-price">Inquire</div>
                                 <div class="shop-footer-actions">
-                                    <button type="button" class="btn-purchase" onclick="purchaseInquiry('Offline AI Engine (VAI)')">
-                                        <i class='bx bx-cart-add'></i> Contact Me
+                                    <button type="button" class="btn-purchase" data-inquire="Offline AI Engine (VAI)">
+                                        <i class="bx bx-cart-add" aria-hidden="true"></i> Contact Me
                                     </button>
-                                    <button type="button" class="btn-outline shop-detail-btn" onclick="openModal('cs-vai-modal')">
-                                        <i class='bx bx-window-open'></i> Details
+                                    <button type="button" class="btn-outline shop-detail-btn" data-modal="cs-vai-modal">
+                                        <i class="bx bx-window-open" aria-hidden="true"></i> Details
                                     </button>
                                 </div>
                             </div>
@@ -495,59 +499,59 @@
                     <h3 class="category-heading">Downloadable Apps</h3>
                 </div>
                 <div class="shop-grid shop-grid-apps">
-                    <!-- Product 1: dexTer -->
-                    <div class="shop-item spotlight-card animate-on-scroll">
+                    <div class="shop-item">
                         <span class="badge-text">Web and APK</span>
-                        <div class="shop-img-box shop-img-box-tight">
+                        <div class="shop-img-box">
                             <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Dexter (AI Assistant)</h3>
                             <p class="shop-desc">The workspace assistant, with Gemini 2.5 Flash, image input and voice. Try the web version or install the Android build.</p>
                             <div class="shop-actions">
-                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary shop-action-btn" rel="noopener noreferrer">
-                                    <i class='bx bx-globe'></i> Launch Web App
+                                <a href="https://dexter-ai-phi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary shop-action-btn">
+                                    <i class="bx bx-globe" aria-hidden="true"></i> Launch Web App
                                 </a>
-                                <a href="https://www.mediafire.com/file/7enzkcjvcoiu1d9/Dexter_by_Rey_Mart_Dulla.apk/file" target="_blank" class="btn-outline shop-action-btn shop-action-btn-sm" rel="noopener noreferrer">
-                                    <i class='bx bx-download'></i> Download APK
+                                <a href="https://www.mediafire.com/file/7enzkcjvcoiu1d9/Dexter_by_Rey_Mart_Dulla.apk/file" target="_blank" rel="noopener noreferrer" class="btn-outline shop-action-btn">
+                                    <i class="bx bx-download" aria-hidden="true"></i> Download APK
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Product 2: Chatbuddy -->
-                    <div class="shop-item spotlight-card animate-on-scroll">
+                    <div class="shop-item">
                         <span class="badge-text">Runs offline</span>
-                        <div class="shop-img-box shop-img-box-loose">
+                        <div class="shop-img-box">
                             <img src="img/Chatbuddy_logo_nobg.png" alt="Chatbuddy (Offline AI)" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Chatbuddy (Offline AI)</h3>
                             <p class="shop-desc">Your reliable offline AI assistant. Fast and always available without an internet connection.</p>
-                            <a href="https://www.mediafire.com/file/sfsu7b8q8u95v06/Chatbuddy_Offline_AI.apk/file" target="_blank" class="btn-primary shop-action-btn shop-action-btn-spaced" rel="noopener noreferrer">
-                                <i class='bx bx-download'></i> Download APK
-                            </a>
+                            <div class="shop-actions">
+                                <a href="https://www.mediafire.com/file/sfsu7b8q8u95v06/Chatbuddy_Offline_AI.apk/file" target="_blank" rel="noopener noreferrer" class="btn-primary shop-action-btn">
+                                    <i class="bx bx-download" aria-hidden="true"></i> Download APK
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Product 3: Atmos AI -->
-                    <div class="shop-item spotlight-card animate-on-scroll">
+                    <div class="shop-item">
                         <span class="badge-text">Runs offline</span>
-                        <div class="shop-img-box shop-img-box-loose">
+                        <div class="shop-img-box">
                             <img src="img/atmos_logo_nobg.png" alt="Atmos AI" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Atmos AI</h3>
                             <p class="shop-desc">An AI app built for fast local inference on everyday hardware.</p>
-                            <a href="https://www.mediafire.com/file/0p3dyner7td3kiw/Atmos_AI.apk/file" target="_blank" class="btn-primary shop-action-btn shop-action-btn-spaced" rel="noopener noreferrer">
-                                <i class='bx bx-download'></i> Download APK
-                            </a>
+                            <div class="shop-actions">
+                                <a href="https://www.mediafire.com/file/0p3dyner7td3kiw/Atmos_AI.apk/file" target="_blank" rel="noopener noreferrer" class="btn-primary shop-action-btn">
+                                    <i class="bx bx-download" aria-hidden="true"></i> Download APK
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-
 
         <!-- CONTACT TAB -->
         <section id="contact" class="tab-content">
@@ -567,29 +571,26 @@
                             <input type="email" id="email" name="email" placeholder="john@example.com" required>
                         </div>
                     </div>
-                    <div class="input-box">
-                        <div class="input-group input-group-full">
-                            <label for="subject">Email Subject</label>
-                            <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
-                        </div>
+                    <div class="input-group">
+                        <label for="subject">Email Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
                     </div>
-                    <div class="input-group input-group-full">
+                    <div class="input-group">
                         <label for="message">Your Message</label>
-                        <textarea id="message" name="message" cols="30" rows="10" placeholder="Hello Rey, I would like to discuss..." required></textarea>
+                        <textarea id="message" name="message" cols="30" rows="8" placeholder="Hello Rey, I would like to discuss..." required></textarea>
                     </div>
                     <button type="submit" id="submitBtn" class="btn-primary submit-btn">Send Message</button>
-                    <div id="formMessage"></div>
                 </form>
             </div>
         </section>
     </main>
 
-        <!-- HIRE ME CTA BANNER -->
+    <!-- HIRE ME CTA BANNER -->
     <section class="cta-banner">
         <h2>Ready to elevate your digital presence?</h2>
-        <p>Let's build a stunning, high-performance portfolio exactly like this one.</p>
-        <a href="Client_Intake_Form.doc" download class="btn-outline cta-btn">
-            <i class='bx bxs-file-doc'></i> Download Intake Form
+        <p>Let's build a fast, clean portfolio or product tailored to your goals.</p>
+        <a href="Client_Intake_Form.doc" download class="btn-primary cta-btn">
+            <i class="bx bxs-file-doc" aria-hidden="true"></i> Download Intake Form
         </a>
     </section>
 
@@ -597,50 +598,50 @@
         <div class="footer-container">
             <div class="footer-col">
                 <div class="footer-logo">
-                    <span class="logo-mark-text footer-mark"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
+                    <span class="logo-mark-text footer-mark"><span class="logo-bracket">&lt;</span><span class="logo-slash">/</span><span class="logo-name">rey</span><span class="logo-bracket">&gt;</span></span>
                 </div>
                 <p>Building quality digital solutions and fostering innovation to empower the next generation of web and software platforms.</p>
                 <p class="footer-partnership">
-                    <i class='bx bx-check-shield footer-partnership-icon'></i>
+                    <i class="bx bx-check-shield footer-partnership-icon" aria-hidden="true"></i>
                     <span class="footer-partnership-text">In partnership with <a href="https://daosecurity.onrender.com" target="_blank" rel="noopener noreferrer">DAO Security</a> for pen testing and security assurance.</span>
                 </p>
                 <div class="footer-socials">
-                    <a href="https://www.facebook.com/profile.php?id=61594969979712" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class='bx bxl-facebook' aria-hidden="true"></i></a>
-                    <a href="https://github.com/dullareymart19webde" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class='bx bxl-github' aria-hidden="true"></i></a>
-                    <a href="mailto:dullareymart19@gmail.com" aria-label="Email"><i class='bx bx-envelope' aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61594969979712" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
+                    <a href="https://github.com/dullareymart19webde" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github" aria-hidden="true"></i></a>
+                    <a href="mailto:dullareymart19@gmail.com" aria-label="Email"><i class="bx bx-envelope" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="footer-col">
                 <h4>About</h4>
                 <ul>
-                    <li><a href="#" onclick="switchTab('portfolio', 'About the Developer')">My History</a></li>
-                    <li><a href="#" onclick="switchTab('portfolio', 'About the Developer')">Education</a></li>
-                    <li><a href="#" onclick="switchTab('portfolio', 'About the Developer')">Tech Stack</a></li>
+                    <li><button type="button" class="footer-link-btn" data-tab="portfolio" data-scroll="portfolio-about">My History</button></li>
+                    <li><button type="button" class="footer-link-btn" data-tab="portfolio" data-scroll="portfolio-skills">Tech Stack</button></li>
+                    <li><button type="button" class="footer-link-btn" data-tab="portfolio" data-scroll="portfolio-certs" data-open-certs="true">Certifications</button></li>
                     <li><a href="my-cv.pdf" download>Resume / CV</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Important Links</h4>
                 <ul>
-                    <li><a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-web')">Websites</a></li>
-                    <li><a href="#" onclick="switchTabAndScroll('projects', 'Projects', 'projects-software')">Desktop Apps</a></li>
+                    <li><button type="button" class="footer-link-btn" data-tab="projects" data-scroll="projects-web" data-filter-sync="web">Websites</button></li>
+                    <li><button type="button" class="footer-link-btn" data-tab="projects" data-scroll="projects-software" data-filter-sync="software">Desktop Apps</button></li>
+                    <li><button type="button" class="footer-link-btn" data-tab="projects" data-scroll="projects-apps" data-filter-sync="apps">Mobile Apps</button></li>
                     <li><a href="https://github.com/dullareymart19webde" target="_blank" rel="noopener noreferrer">Source Codes</a></li>
-                    <li><a href="#" onclick="switchTabAndScroll('portfolio', 'About the Developer', 'portfolio-certs', toggleCertificates);">Certifications</a></li>
                 </ul>
             </div>
             <div class="footer-col contact-col">
                 <h4>Get In Touch</h4>
                 <ul>
                     <li>
-                        <i class='bx bx-map'></i>
+                        <i class="bx bx-map" aria-hidden="true"></i>
                         <span>Quezon, Bukidnon, Philippines</span>
                     </li>
                     <li>
-                        <i class='bx bx-phone'></i>
+                        <i class="bx bx-phone" aria-hidden="true"></i>
                         <span>+63 966 025 8776</span>
                     </li>
                     <li>
-                        <i class='bx bx-envelope'></i>
+                        <i class="bx bx-envelope" aria-hidden="true"></i>
                         <span>dullareymart19@gmail.com</span>
                     </li>
                 </ul>
@@ -649,37 +650,35 @@
         <div class="footer-bottom">
             <p>&copy; 2026 Rey Mart Dulla. All Rights Reserved.</p>
             <div class="footer-bottom-links">
-                <a href="#" onclick="openModal('privacy-modal')">Privacy Policy</a>
-                <a href="#" onclick="openModal('terms-modal')">Terms of Service</a>
+                <button type="button" data-modal="privacy-modal">Privacy Policy</button>
+                <button type="button" data-modal="terms-modal">Terms of Service</button>
             </div>
         </div>
     </footer>
 
-        <!-- Project Modals -->
-        <!-- CASE STUDY MODALS -->
+    <!-- CASE STUDY MODALS -->
     <div id="cs-evote-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-evote-title">
         <div class="modal-content modal-case-study">
-            <button type="button" class="close-btn" onclick="closeModal('cs-evote-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cs-evote-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/evote.png" alt="E-Vote Case Study" class="modal-hero-img" decoding="async">
                 <span class="case-eyebrow">Web Platform</span>
                 <h2 class="case-title" id="cs-evote-title">Online Voting System (E-Vote)</h2>
-                
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-target-lock case-icon'></i> The Problem</h4>
+                        <h4 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h4>
                         <p class="case-block-text">Traditional voting methods are often prone to human error, lengthy manual counting, and low participation rates due to physical constraints. Organizations needed a secure, remote way to conduct elections transparently.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
+                        <h4 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h4>
                         <p class="case-block-text">I built a full-stack voting platform with user authentication, live results and encrypted vote casting. Each account can cast one vote, enforced server side.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
+                        <h4 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h4>
                         <div class="case-tags">
-                            <span class="case-tag"><i class='bx bxl-php'></i> PHP / MySQL</span>
-                            <span class="case-tag"><i class='bx bxl-javascript'></i> JavaScript</span>
-                            <span class="case-tag"><i class='bx bxl-css3'></i> Tailwind CSS</span>
+                            <span class="case-tag"><i class="bx bxl-php brand-php" aria-hidden="true"></i> PHP / MySQL</span>
+                            <span class="case-tag"><i class="bx bxl-javascript brand-javascript" aria-hidden="true"></i> JavaScript</span>
+                            <span class="case-tag"><i class="bx bxl-css3 brand-css3" aria-hidden="true"></i> Tailwind CSS</span>
                         </div>
                     </div>
                 </div>
@@ -689,29 +688,28 @@
 
     <div id="cs-padmaster-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-padmaster-title">
         <div class="modal-content modal-case-study">
-            <button type="button" class="close-btn" onclick="closeModal('cs-padmaster-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cs-padmaster-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <div class="case-hero case-hero-slate">
-                    <h2 class="case-hero-title">PadMaster <i class='bx bx-cloud case-icon-cloud'></i></h2>
+                    <h2 class="case-hero-title">PadMaster <i class="bx bx-cloud case-icon-cloud" aria-hidden="true"></i></h2>
                 </div>
                 <span class="case-eyebrow">Premium Software</span>
                 <h2 class="case-title" id="cs-padmaster-title">PadMaster Cloud Productivity</h2>
-                
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-target-lock case-icon'></i> The Problem</h4>
+                        <h4 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h4>
                         <p class="case-block-text">Professionals and students struggle with fragmented notes across different devices. Most free tools lack cross-platform synchronization or feel bloated with unnecessary features.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
+                        <h4 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h4>
                         <p class="case-block-text">PadMaster is a productivity app built for speed. It syncs through Firebase and ships as both a desktop and a mobile version, so a note written on one is open on the other.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
+                        <h4 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h4>
                         <div class="case-tags">
-                            <span class="case-tag"><i class='bx bxl-flutter'></i> Flutter / Dart</span>
-                            <span class="case-tag"><i class='bx bx-data'></i> Firebase</span>
-                            <span class="case-tag"><i class='bx bxl-react'></i> React.js</span>
+                            <span class="case-tag"><i class="bx bxl-flutter brand-flutter" aria-hidden="true"></i> Flutter / Dart</span>
+                            <span class="case-tag"><i class="bx bx-data brand-data" aria-hidden="true"></i> Firebase</span>
+                            <span class="case-tag"><i class="bx bxl-react brand-react" aria-hidden="true"></i> React.js</span>
                         </div>
                     </div>
                 </div>
@@ -721,29 +719,28 @@
 
     <div id="cs-vai-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cs-vai-title">
         <div class="modal-content modal-case-study">
-            <button type="button" class="close-btn" onclick="closeModal('cs-vai-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cs-vai-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <div class="case-hero case-hero-indigo">
-                    <h2 class="case-hero-title case-hero-title-indigo">V.A.I <i class='bx bx-brain case-icon-brain'></i></h2>
+                    <h2 class="case-hero-title case-hero-title-indigo">V.A.I <i class="bx bx-brain case-icon-brain" aria-hidden="true"></i></h2>
                 </div>
                 <span class="case-eyebrow">AI Engine</span>
                 <h2 class="case-title" id="cs-vai-title">Offline AI Engine (VAI)</h2>
-                
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-target-lock case-icon'></i> The Problem</h4>
+                        <h4 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h4>
                         <p class="case-block-text">Modern AI tools require a constant, high-speed internet connection and often compromise user privacy by sending sensitive prompt data to third-party cloud servers.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
+                        <h4 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h4>
                         <p class="case-block-text">I built a local model wrapper that runs inference on the user's own hardware. Prompts stay on the machine, there is no network round trip, and it keeps working with the connection down.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
+                        <h4 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h4>
                         <div class="case-tags">
-                            <span class="case-tag"><i class='bx bxl-python'></i> Python</span>
-                            <span class="case-tag"><i class='bx bx-chip'></i> Local LLM Architecture</span>
-                            <span class="case-tag"><i class='bx bxl-nodejs'></i> Electron (UI)</span>
+                            <span class="case-tag"><i class="bx bxl-python brand-python" aria-hidden="true"></i> Python</span>
+                            <span class="case-tag"><i class="bx bx-chip brand-tool" aria-hidden="true"></i> Local LLM Architecture</span>
+                            <span class="case-tag"><i class="bx bxl-nodejs brand-nodejs" aria-hidden="true"></i> Electron (UI)</span>
                         </div>
                     </div>
                 </div>
@@ -753,20 +750,19 @@
 
     <div id="project-cafe-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-cafe-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('project-cafe-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="project-cafe-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
-                <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img" decoding="async">
-                <h2 id="project-cafe-title">Cafe & Restaurant Pre-Ordering System</h2>
+                <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img modal-hero-img-cover" decoding="async">
+                <h2 id="project-cafe-title">Cafe &amp; Restaurant Pre-Ordering System</h2>
                 <p>This is a modern, high-performance web application built with Next.js and Tailwind CSS. It is designed to streamline the ordering process for cafes and restaurants.</p>
                 <p>It has a dynamic menu, cart state that survives a refresh, and a layout staff can use on a phone at the counter.</p>
             </div>
         </div>
     </div>
 
-    <!-- Dexter AI Assistant Modal -->
     <div id="project-dexter-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-dexter-title">
         <div class="modal-content modal-narrow">
-            <button type="button" class="close-btn" onclick="closeModal('project-dexter-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="project-dexter-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" class="modal-hero-img modal-hero-img-cover" decoding="async">
                 <h2 id="project-dexter-title">Dexter AI – Intelligent Workspace Companion</h2>
@@ -786,24 +782,25 @@
                     <li><strong>IDE Terminal Code Cards:</strong> macOS-grade code windows with traffic light dots, syntax highlighting, and live HTML/SVG sandbox execution.</li>
                     <li><strong>Real-Time Session Memory:</strong> Cloud Firestore synchronization with search, pin-to-top, and chat renaming.</li>
                     <li><strong>Google Search Grounding:</strong> Live web search, with results pulled into the answer.</li>
-                    <li><strong>Math & Diagrams:</strong> KaTeX mathematical notation and Mermaid.js flowcharts.</li>
-                    <li><strong>Voice Input & Custom TTS:</strong> Web Speech API voice dictation and customized text-to-speech with speed control.</li>
+                    <li><strong>Math &amp; Diagrams:</strong> KaTeX mathematical notation and Mermaid.js flowcharts.</li>
+                    <li><strong>Voice Input &amp; Custom TTS:</strong> Web Speech API voice dictation and customized text-to-speech with speed control.</li>
                 </ul>
                 <div class="modal-actions">
-                    <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary modal-action-btn" rel="noopener noreferrer">
-                        <i class='bx bx-globe'></i> Launch Web App
+                    <a href="https://dexter-ai-phi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        <i class="bx bx-globe" aria-hidden="true"></i> Launch Web App
                     </a>
-                    <a href="https://github.com/dullareymart19webde/dexter-web-ai" target="_blank" class="btn-outline modal-action-btn" rel="noopener noreferrer">
-                        <i class='bx bxl-github'></i> GitHub Source
+                    <a href="https://github.com/dullareymart19webde/dexter-web-ai" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        <i class="bx bxl-github" aria-hidden="true"></i> GitHub Source
                     </a>
                 </div>
             </div>
         </div>
     </div>
-<!-- Certificate Modals -->
+
+    <!-- Certificate Modals -->
     <div id="cert-devcon-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-devcon-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('cert-devcon-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cert-devcon-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/devcon.jpg" alt="DEVCON Bits of Light" class="modal-hero-img" decoding="async">
                 <h2 id="cert-devcon-title">DEVCON Bits of Light - Frontend Forge</h2>
@@ -815,28 +812,29 @@
 
     <div id="cert-ict-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-ict-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('cert-ict-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cert-ict-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/ICT-Days.jpg" alt="ICT Days Certificate" class="modal-hero-img" decoding="async">
                 <h2 id="cert-ict-title">ICT Days</h2>
-                <p>This certificate recognizes my participation and achievement during the Information & Communications Technology (ICT) Days. It reflects my ongoing commitment to staying updated with the latest technological trends and enhancing my technical skills in the fast-paced IT industry.</p>
+                <p>This certificate recognizes my participation and achievement during the Information &amp; Communications Technology (ICT) Days. It reflects my ongoing commitment to staying updated with the latest technological trends and enhancing my technical skills in the fast-paced IT industry.</p>
             </div>
         </div>
     </div>
 
     <div id="cert-seminar-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-seminar-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('cert-seminar-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cert-seminar-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img" decoding="async">
-                <h2 id="cert-seminar-title">Seminar & Workshop 2026</h2>
-                <p>Awarded for the 2026 Technical Skills Development Seminar & Workshop, which covered working in a team and current development practices.</p>
+                <h2 id="cert-seminar-title">Seminar &amp; Workshop 2026</h2>
+                <p>Awarded for the 2026 Technical Skills Development Seminar &amp; Workshop, which covered working in a team and current development practices.</p>
             </div>
         </div>
     </div>
+
     <div id="cert-packet-tracer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-packet-tracer-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('cert-packet-tracer-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="cert-packet-tracer-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <div class="project-details">
                 <img src="img/packet-tracer.png" alt="Getting Started with Cisco Packet Tracer" class="modal-hero-img" decoding="async">
                 <h2 id="cert-packet-tracer-title">Getting Started with Cisco Packet Tracer</h2>
@@ -848,48 +846,38 @@
     <!-- Privacy Policy Modal -->
     <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('privacy-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="privacy-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <h2 id="privacy-title">Privacy Policy</h2>
             <p><strong>Last Updated: April 2026</strong></p>
             <p>Welcome to my personal portfolio. Your privacy is important to me. This policy outlines how your information is handled when you visit my digital portfolio.</p>
-            
             <h3>1. Information Collection</h3>
             <p>I only collect personal information that you voluntarily provide when using the "Get In Touch" contact form. This includes your Name, Email Address, and the contents of your message.</p>
-            
             <h3>2. Use of Information</h3>
             <p>The information collected through the contact form is used strictly for the purpose of responding to your inquiries, professional communication, or discussing potential collaborations.</p>
-            
             <h3>3. Third-Party Services</h3>
             <p>This website utilizes Formspree.io to process contact form submissions securely. Formspree may capture standard web data necessary for routing your message. I do not sell, trade, or otherwise transfer your personal information to outside parties.</p>
-            
             <h3>4. Data Security</h3>
             <p>While I strive to use commercially acceptable means to protect your personal information submitted via the contact form, please remember that no method of transmission over the Internet is 100% secure.</p>
-            
             <h3>5. Contact</h3>
             <p>If you have any questions regarding this Privacy Policy, you may contact me directly at dullareymart19@gmail.com.</p>
         </div>
     </div>
-    
+
     <!-- Terms of Service Modal -->
     <div id="terms-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="terms-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('terms-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="terms-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <h2 id="terms-title">Terms of Service</h2>
             <p><strong>Last Updated: April 2026</strong></p>
             <p>By accessing and using this personal digital portfolio, you accept and agree to be bound by the terms and provision of this agreement.</p>
-            
             <h3>1. Intellectual Property</h3>
             <p>All content on this website, including text, graphics, logos, images, and software (such as downloadable applications and source codes), is the property of Rey Mart Dulla and is protected by intellectual property laws. You may view and download materials for personal, non-commercial evaluation purposes only.</p>
-            
             <h3>2. User Conduct</h3>
             <p>The contact form provided on this website is intended for professional inquiries. You agree not to use this form to transmit any spam, malicious code, or harassing communications.</p>
-            
             <h3>3. Disclaimer of Warranties</h3>
             <p>The downloadable desktop applications, web platforms, and source codes featured on this portfolio are provided "as is" for demonstration and educational purposes. While I strive for excellence, I make no warranties regarding the flawless operation of these software projects across all environments.</p>
-            
             <h3>4. External Links</h3>
             <p>This portfolio contains links to external websites, including GitHub and live project platforms. I am not responsible for the content or privacy practices of these external sites.</p>
-            
             <h3>5. Modifications</h3>
             <p>I reserve the right to modify these terms at any time without prior notice. Your continued use of the website following any changes signifies your acceptance of the revised terms.</p>
         </div>
@@ -898,549 +886,49 @@
     <!-- Photo Gallery Modal -->
     <div id="gallery-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="gallery-title">
         <div class="modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('gallery-modal')" aria-label="Close dialog"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="gallery-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
             <h2 id="gallery-title">Photo Gallery</h2>
             <p>A glimpse into my life, setup, and events.</p>
-            
             <div class="gallery-grid">
-                <button type="button" class="gallery-item" onclick="openZoom('img/p1.jpg')" aria-label="Enlarge gallery photo 1">
-                    <img src="img/p1.jpg" alt="Gallery photo" loading="lazy" decoding="async">
+                <button type="button" class="gallery-item" data-zoom="img/p1.jpg" aria-label="Enlarge gallery photo 1">
+                    <img src="img/p1.jpg" alt="Gallery photo 1" loading="lazy" decoding="async">
                 </button>
-                <button type="button" class="gallery-item" onclick="openZoom('img/p2.jpg')" aria-label="Enlarge gallery photo 2">
-                    <img src="img/p2.jpg" alt="Gallery photo" loading="lazy" decoding="async">
+                <button type="button" class="gallery-item" data-zoom="img/p2.jpg" aria-label="Enlarge gallery photo 2">
+                    <img src="img/p2.jpg" alt="Gallery photo 2" loading="lazy" decoding="async">
                 </button>
-                <button type="button" class="gallery-item" onclick="openZoom('img/p3.jpg')" aria-label="Enlarge gallery photo 3">
-                    <img src="img/p3.jpg" alt="Gallery photo" loading="lazy" decoding="async">
+                <button type="button" class="gallery-item" data-zoom="img/p3.jpg" aria-label="Enlarge gallery photo 3">
+                    <img src="img/p3.jpg" alt="Gallery photo 3" loading="lazy" decoding="async">
                 </button>
-                <button type="button" class="gallery-item" onclick="openZoom('img/p4.jpeg')" aria-label="Enlarge gallery photo 4">
-                    <img src="img/p4.jpeg" alt="Gallery photo" loading="lazy" decoding="async">
+                <button type="button" class="gallery-item" data-zoom="img/p4.jpeg" aria-label="Enlarge gallery photo 4">
+                    <img src="img/p4.jpeg" alt="Gallery photo 4" loading="lazy" decoding="async">
                 </button>
-                <button type="button" class="gallery-item" onclick="openZoom('img/p5.jpeg')" aria-label="Enlarge gallery photo 5">
-                    <img src="img/p5.jpeg" alt="Gallery photo" loading="lazy" decoding="async">
+                <button type="button" class="gallery-item" data-zoom="img/p5.jpeg" aria-label="Enlarge gallery photo 5">
+                    <img src="img/p5.jpeg" alt="Gallery photo 5" loading="lazy" decoding="async">
                 </button>
-                <button type="button" class="gallery-item" onclick="openZoom('img/p6.jpg')" aria-label="Enlarge gallery photo 6">
-                    <img src="img/p6.jpg" alt="Gallery photo" loading="lazy" decoding="async">
+                <button type="button" class="gallery-item" data-zoom="img/p6.jpg" aria-label="Enlarge gallery photo 6">
+                    <img src="img/p6.jpg" alt="Gallery photo 6" loading="lazy" decoding="async">
                 </button>
             </div>
         </div>
     </div>
 
-
     <!-- Image Zoom Modal -->
     <div id="zoom-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged photo">
         <div class="modal-content zoom-modal-content">
-            <button type="button" class="close-btn" onclick="closeModal('zoom-modal')" aria-label="Close enlarged photo"><i class='bx bx-x' aria-hidden="true"></i></button>
+            <button type="button" class="close-btn" data-close-modal="zoom-modal" aria-label="Close enlarged photo"><i class="bx bx-x" aria-hidden="true"></i></button>
             <img id="zoomed-image" src="" alt="Enlarged photo" decoding="async">
         </div>
     </div>
 
-    <!-- Floating Quick Contact Button -->
-    <button type="button" onclick="switchTab('contact', 'Contact')" class="floating-contact" aria-label="Go to contact form">
-        <i class='bx bx-message-square-dots' aria-hidden="true"></i>
+    <!-- Floating Quick Contact & Back to Top -->
+    <button type="button" data-tab="contact" class="floating-contact" aria-label="Go to contact form">
+        <i class="bx bx-message-square-dots" aria-hidden="true"></i>
     </button>
 
-    <!-- Floating Back to Top Button -->
-    <button type="button" id="backToTopBtn" class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
-        <i class='bx bx-up-arrow-alt'></i>
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top">
+        <i class="bx bx-up-arrow-alt" aria-hidden="true"></i>
     </button>
 
-    <script>
-        // --- Mobile Menu Toggle ---
-        const menuToggle = document.getElementById('menuToggle');
-        const tabNav = document.querySelector('.tab-nav');
-        
-        if (menuToggle && tabNav) {
-            menuToggle.addEventListener('click', () => {
-                tabNav.classList.toggle('nav-open');
-                const icon = menuToggle.querySelector('i');
-                const isOpen = tabNav.classList.contains('nav-open');
-                icon.classList.replace(isOpen ? 'bx-menu' : 'bx-x', isOpen ? 'bx-x' : 'bx-menu');
-                menuToggle.setAttribute('aria-expanded', String(isOpen));
-                menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-            });
-        }
-        
-        // Hide mobile menu when clicking a tab
-        document.querySelectorAll('.tab-link').forEach(link => {
-            link.addEventListener('click', () => {
-                if (tabNav.classList.contains('nav-open')) {
-                    tabNav.classList.remove('nav-open');
-                    const icon = menuToggle.querySelector('i');
-                    icon.classList.replace('bx-x', 'bx-menu');
-                }
-            });
-        });
-
-        // --- Back to Top Button ---
-        const backToTopBtn = document.getElementById('backToTopBtn');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTopBtn.classList.add('show');
-            } else {
-                backToTopBtn.classList.remove('show');
-            }
-        });
-
-
-
-        function switchTabAndScroll(tabId, tabTitle, targetSectionId, afterSwitch) {
-            switchTab(tabId, tabTitle);
-            
-            // Sync with project category filters if applicable
-            if (targetSectionId === 'projects-web') filterProjects('web');
-            else if (targetSectionId === 'projects-software') filterProjects('software');
-            else if (targetSectionId === 'projects-apps') filterProjects('apps');
-            
-            // Wait for tab transition, then scroll
-            setTimeout(() => {
-                // Run the callback first so the target is laid out before we measure it
-                if (typeof afterSwitch === 'function') afterSwitch();
-
-                const targetElement = document.getElementById(targetSectionId);
-                if (targetElement) {
-                    const headerOffset = 80;
-                    const elementPosition = targetElement.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.scrollY - headerOffset;
-                    
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            }, 100);
-            
-            // Close mobile menu if open
-            if (tabNav && tabNav.classList.contains('nav-open')) {
-                tabNav.classList.remove('nav-open');
-                const icon = menuToggle.querySelector('i');
-                icon.classList.replace('bx-x', 'bx-menu');
-            }
-        }
-
-        function switchTab(tabId, tabTitle = '') {
-            const currentTab = document.querySelector('.tab-content.active');
-            const tabChanged = !currentTab || currentTab.id !== tabId;
-
-            let tabContents = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < tabContents.length; i++) {
-                tabContents[i].classList.remove("active");
-            }
-            let tabLinks = document.getElementsByClassName("tab-link");
-            for (let i = 0; i < tabLinks.length; i++) {
-                tabLinks[i].classList.remove("active");
-                tabLinks[i].removeAttribute("aria-current");
-            }
-            
-            const targetTab = document.getElementById(tabId);
-            if(targetTab) {
-                targetTab.classList.add("active");
-                
-                // Instantly show all elements in the new tab to avoid IntersectionObserver bugs on hidden elements
-                const animElements = targetTab.querySelectorAll('.animate-on-scroll');
-                animElements.forEach((el, index) => {
-                    setTimeout(() => {
-                        el.classList.add('show');
-                        el.classList.add('visible');
-                        el.style.opacity = '1';
-                        el.style.transform = 'translateY(0)';
-                    }, index * 30);
-                });
-            }
-
-            let targetLink = document.querySelector(`.tab-link[data-target="${tabId}"]`);
-            if (targetLink) {
-                targetLink.classList.add("active");
-                targetLink.setAttribute('aria-current', 'page');
-            }
-            if (tabTitle) {
-                const mobileTitle = document.getElementById('mobile-page-title');
-                if (mobileTitle) mobileTitle.textContent = tabTitle;
-            }
-            // Only jump to the top when the tab actually changed — otherwise
-            // switchTabAndScroll's targeted scroll gets cancelled.
-            if (tabChanged) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        // --- Modal system: focus trap, Escape to close, backdrop to close ---
-        const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
-        let lastFocusedElement = null;
-
-        function openModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (!modal) return;
-            lastFocusedElement = document.activeElement;
-            modal.classList.add('show');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-
-            // The overlay transitions visibility:hidden -> visible, and focus()
-            // is a no-op while it is still hidden. Wait for the element to be
-            // genuinely focusable rather than guessing at a frame count.
-            const focusFirst = () => {
-                const first = modal.querySelector(FOCUSABLE);
-                if (!first) return;
-                first.focus();
-                if (!modal.contains(document.activeElement)) {
-                    // Still not focusable — retry once the transition settles.
-                    setTimeout(focusFirst, 60);
-                }
-            };
-            requestAnimationFrame(focusFirst);
-        }
-
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (!modal) return;
-            modal.classList.remove('show');
-            modal.setAttribute('aria-hidden', 'true');
-
-            if (document.querySelectorAll('.modal-overlay.show').length === 0) {
-                document.body.style.overflow = 'auto';
-            }
-            // Return focus to whatever opened the dialog
-            if (lastFocusedElement && document.contains(lastFocusedElement)) {
-                lastFocusedElement.focus();
-            }
-        }
-
-        // Escape closes the topmost dialog
-        document.addEventListener('keydown', (e) => {
-            if (e.key !== 'Escape') return;
-            const open = document.querySelectorAll('.modal-overlay.show');
-            if (open.length === 0) return;
-            closeModal(open[open.length - 1].id);
-        });
-
-        // Tab is trapped inside the topmost dialog
-        document.addEventListener('keydown', (e) => {
-            if (e.key !== 'Tab') return;
-            const open = document.querySelectorAll('.modal-overlay.show');
-            if (open.length === 0) return;
-            const modal = open[open.length - 1];
-            const items = Array.from(modal.querySelectorAll(FOCUSABLE))
-                .filter(el => el.checkVisibility
-                    ? el.checkVisibility({ visibilityProperty: true })
-                    : el.offsetParent !== null);
-            if (items.length === 0) return;
-            const first = items[0];
-            const last = items[items.length - 1];
-
-            // Focus escaped the dialog — pull it back to the first control
-            if (!modal.contains(document.activeElement)) {
-                e.preventDefault();
-                first.focus();
-                return;
-            }
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        });
-
-        // Clicking the backdrop (outside the dialog panel) closes it
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) closeModal(overlay.id);
-            });
-        });
-
-        function openZoom(src) {
-            document.getElementById('zoomed-image').src = src;
-            // Route through openModal so the zoom dialog gets the same
-            // scroll lock, aria state and focus handling as every other modal.
-            openModal('zoom-modal');
-        }
-
-        // --- GitHub stats: third-party API can 503. Swap in a readable fallback. ---
-        document.querySelectorAll('.github-stat').forEach(stat => {
-            const img = stat.querySelector('.github-stat-img');
-            const fallback = stat.querySelector('.github-stat-fallback');
-            if (!img || !fallback) return;
-            const showFallback = () => {
-                img.hidden = true;
-                stat.classList.add('is-unavailable');
-            };
-            img.addEventListener('error', showFallback);
-            // A cached error response can complete before the event fires
-            if (img.complete && img.naturalWidth === 0) showFallback();
-        });
-
-        // --- Marquee: clone the items INSIDE the track so the loop has no visible seam.
-        //     Appending the clone to the wrapper would render it as a second row,
-        //     and translateX(-50%) only lines up when the track holds exactly
-        //     two copies of the item set. ---
-        (function initMarquee() {
-            const track = document.querySelector('.marquee-track');
-            if (!track || track.dataset.cloned) return;
-            const items = Array.from(track.children);
-            const fragment = document.createDocumentFragment();
-            items.forEach(item => {
-                const clone = item.cloneNode(true);
-                clone.setAttribute('aria-hidden', 'true');
-                fragment.appendChild(clone);
-            });
-            track.appendChild(fragment);
-            track.dataset.cloned = 'true';
-        })();
-
-        // --- Intersection Observer for Scroll Animations ---
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                    entry.target.classList.add('visible');
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                    
-                    if (entry.target.classList.contains('skill-bar-item')) {
-                        const fill = entry.target.querySelector('.skill-progress-fill');
-                        if (fill) {
-                            fill.style.width = fill.getAttribute('data-width');
-                        }
-                    }
-                    
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.animate-on-scroll').forEach(el => {
-            observer.observe(el);
-        });
-
-        // --- Interactive Project Filtering ---
-        function filterProjects(category) {
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => {
-                if (btn.getAttribute('data-filter') === category) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-            });
-
-            const groups = document.querySelectorAll('.project-category-group');
-            groups.forEach(group => {
-                if (category === 'all' || group.getAttribute('data-category') === category) {
-                    group.classList.remove('hidden-category');
-                } else {
-                    group.classList.add('hidden-category');
-                }
-            });
-        }
-
-
-
-
-        // --- Toast Notification Manager ---
-        function showToast({ title, message, type = 'success', actionText, actionUrl = 'Client_Intake_Form.doc' }) {
-            let container = document.getElementById('toastContainer');
-            if (!container) {
-                container = document.createElement('div');
-                container.id = 'toastContainer';
-                container.className = 'toast-container';
-                document.body.appendChild(container);
-            }
-
-            const toast = document.createElement('div');
-            toast.className = `toast-card toast-${type}`;
-            
-            const iconHtml = type === 'success' 
-                ? "<i class='bx bx-check-circle toast-icon'></i>"
-                : "<i class='bx bx-error-circle toast-icon'></i>";
-
-            let actionHtml = '';
-            if (actionText) {
-                actionHtml = `<a href="${actionUrl}" download class="toast-action-btn"><i class='bx bxs-file-doc'></i> ${actionText}</a>`;
-            }
-
-            toast.innerHTML = `
-                ${iconHtml}
-                <div class="toast-body">
-                    <div class="toast-title">${title}</div>
-                    <div class="toast-desc">${message}</div>
-                    ${actionHtml}
-                </div>
-                <button type="button" class="toast-close" onclick="this.parentElement.remove()">&times;</button>
-            `;
-
-            container.appendChild(toast);
-            
-            setTimeout(() => toast.classList.add('show'), 50);
-
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 400);
-            }, 6000);
-        }
-
-        // --- AJAX Contact Form Submission with Toast Feedback ---
-        const contactForm = document.getElementById('contactForm');
-        const submitBtn = document.getElementById('submitBtn');
-
-        if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                submitBtn.innerText = 'Sending...';
-                submitBtn.disabled = true;
-                
-                const formData = new FormData(contactForm);
-                fetch(contactForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' }
-                })
-                .then(response => {
-                    if (response.ok) {
-                        contactForm.reset();
-                        showToast({
-                            title: 'Message sent successfully',
-                            message: 'Thank you for reaching out. I typically respond to all inquiries within 24 hours.',
-                            type: 'success',
-                            actionText: 'Download Client Intake Form'
-                        });
-                    } else {
-                        showToast({
-                            title: 'Submission Issue',
-                            message: 'Could not send via server. Please contact directly at dullareymart19@gmail.com',
-                            type: 'error'
-                        });
-                    }
-                })
-                .catch(error => {
-                    showToast({
-                        title: 'Submission Failed',
-                        message: 'Network error. Please email directly at dullareymart19@gmail.com',
-                        type: 'error'
-                    });
-                })
-                .finally(() => {
-                    submitBtn.innerText = 'Send Message';
-                    submitBtn.disabled = false;
-                });
-            });
-        }
-
-        // --- Toggle Certificates ---
-        function toggleCertificates() {
-            const grid = document.getElementById('cert-grid-container');
-            const icon = document.getElementById('cert-toggle-icon');
-            const toggle = document.getElementById('certToggle');
-            const wasHidden = grid.hidden;
-            grid.hidden = !wasHidden;
-            icon.style.transform = wasHidden ? 'rotate(180deg)' : 'rotate(0deg)';
-            if (toggle) toggle.setAttribute('aria-expanded', String(wasHidden));
-            if (!wasHidden) return;
-            const cards = grid.querySelectorAll('.cert-card');
-            cards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.classList.add('show');
-                    card.classList.add('visible');
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, index * 50);
-            });
-        }
-
-        // --- Store Purchase Inquiry Logic ---
-        function purchaseInquiry(productName) {
-            // Switch to Contact Tab
-            switchTab('contact', 'Contact');
-            
-            // Prefill Subject with product name
-            const subjectInput = document.querySelector('input[name="subject"]');
-            if (subjectInput) {
-                subjectInput.value = `Inquiry to purchase: ${productName}`;
-                
-                // Add a small highlight animation to indicate it was prefilled
-                subjectInput.style.transition = '0.3s';
-                subjectInput.style.boxShadow = '0 0 15px var(--main-color)';
-                subjectInput.style.borderColor = 'var(--main-color)';
-                setTimeout(() => {
-                    subjectInput.style.boxShadow = 'none';
-                    subjectInput.style.borderColor = 'var(--border-color)';
-                }, 2000);
-            }
-            
-        }
-
-        // --- KONAMI CODE EASTER EGG ---
-        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-        let konamiIndex = 0;
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.key === konamiCode[konamiIndex]) {
-                konamiIndex++;
-                if (konamiIndex === konamiCode.length) {
-                    activateEasterEgg();
-                    konamiIndex = 0;
-                }
-            } else {
-                konamiIndex = 0;
-            }
-        });
-
-        function activateEasterEgg() {
-            alert("You found the developer Easter egg!\n\nLeveling up your digital experience...");
-            document.body.style.animation = "spin 1s linear";
-            setTimeout(() => { document.body.style.animation = ""; }, 1000);
-            
-            // Add some confetti elements
-            for(let i=0; i<50; i++) {
-                const confetti = document.createElement('div');
-                confetti.style.position = 'fixed';
-                confetti.style.width = '10px';
-                confetti.style.height = '10px';
-                confetti.style.backgroundColor = ['#E34F26', '#1572B6', '#F7DF1E', '#61DAFB'][Math.floor(Math.random()*4)];
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.top = '-10px';
-                confetti.style.zIndex = '9999';
-                confetti.style.borderRadius = '50%';
-                confetti.style.transition = 'transform 3s cubic-bezier(0.1, 0.8, 0.3, 1), top 3s linear';
-                document.body.appendChild(confetti);
-                
-                setTimeout(() => {
-                    confetti.style.top = '100vh';
-                    confetti.style.transform = `rotate(` + (Math.random() * 720) + `deg)`;
-                }, 10);
-                setTimeout(() => { confetti.remove(); }, 3000);
-            }
-        }
-    </script>
-    <div id="toastContainer" class="toast-container"></div>
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
