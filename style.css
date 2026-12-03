@@ -72,7 +72,7 @@ html {
     position: sticky;
     top: 0;
     width: 100%;
-    padding: 1.5rem 6%; 
+    padding: 16px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -80,7 +80,7 @@ html {
     backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-color);
     z-index: 100;
-    transition: background-color 0.3s ease;
+    transition: background-color var(--dur-base) var(--ease-out);
 }
 .header-left {
     display: flex;
@@ -127,29 +127,45 @@ html {
     padding: 0 0.4rem;
     margin-left: -0.4rem;
 }
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    user-select: none;
+}
 /* --- Extruded monospace wordmark --- */
 .logo-mark-text {
     font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: 0;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
     color: #ffffff;
-    /* A tight 3-step depth keeps the letterforms crisp; the wide 7-step ramp
-       smeared them into a glitch at this size. */
+    /* A tight 3-step depth keeps the letterforms crisp. The offsets are
+       proportional to the type size, so the mark stays legible as it grows. */
     text-shadow:
         1px 1px 0 var(--extrude-1),
         2px 2px 0 var(--extrude-2),
         3px 3px 0 var(--extrude-3);
-    transition: text-shadow 0.3s ease, transform 0.3s ease;
+    transition: text-shadow 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 /* The slash and closing bracket are syntax punctuation — one step behind */
 .logo-bracket {
-    color: #7d8798;
+    color: #8b95a8;
 }
 /* The name itself carries the brand weight */
 .logo-name {
     color: #ffffff;
+}
+/* The signature: the mark is literally open code, so it ends in a caret */
+.logo-caret {
+    display: inline-block;
+    width: 3px;
+    height: 1.05em;
+    margin-left: 3px;
+    vertical-align: -0.12em;
+    background: var(--accent-color);
+    animation: caret-blink 1.1s step-end infinite;
 }
 .logo-mark:hover .logo-mark-text {
     transform: translate(-1px, -1px);
@@ -160,18 +176,17 @@ html {
         4px 4px 0 var(--extrude-4);
 }
 .footer-mark {
-    font-size: 3rem;
+    font-size: 2.4rem;
 }
 .tab-nav {
     display: flex;
     align-items: center;
-    background: var(--card-bg);
+    background: var(--raised-bg);
     padding: 4px;
     border-radius: 12px;
     border: 1px solid var(--border-color);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     margin: 0 auto;
-    gap: 0.2rem;
+    gap: 2px;
 }
 .tab-link {
     background: transparent;
@@ -193,9 +208,9 @@ html {
     background: var(--main-fade);
 }
 .tab-link.active {
-    background: var(--main-color);
-    color: var(--bg-color);
-    box-shadow: 0 5px 15px var(--main-fade);
+    background: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Dropdown Styles */
@@ -288,10 +303,15 @@ body.dark-mode .dropdown-menu {
 }
 /* Header action buttons share one size so the lockup stays level */
 .header-btn {
-    padding: 0.6rem 1.5rem;
+    padding: 8px 16px;
     border-radius: 8px;
     white-space: nowrap;
     min-height: 44px;
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+.header-btn-solid {
+    font-weight: 500;
 }
 .header-btn-solid {
     font-weight: 700;
@@ -378,16 +398,16 @@ body.dark-mode .dropdown-menu {
         3px 3px 6px var(--extrude-shadow);
 }
 .section-header p {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     color: var(--p-color);
-    margin-top: 0.5rem;
+    margin-top: 8px;
 }
 .home-grid-wrapper {
     min-height: 80vh;
     display: grid;
-    grid-template-columns: 1.2fr 1fr; 
+    grid-template-columns: 1.15fr 1fr; 
     align-items: center;
-    gap: 6rem;
+    gap: 64px;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -397,12 +417,13 @@ body.dark-mode .dropdown-menu {
 .home-text { text-align: left; }
 .static-intro {
     font-size: 1.8rem;
-    color: var(--p-color);
+    color: var(--text-color);
     font-weight: 500;
     display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 1rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
 }
 .logo-sub {
     font-size: 1.3rem;
@@ -421,10 +442,11 @@ body.dark-mode .dropdown-menu {
     color: var(--main-color);
 }
 .home-text p {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     color: var(--p-color);
     line-height: 1.7;
-    margin-bottom: 4rem;
+    max-width: 46ch;
+    margin-bottom: 40px;
 }
 .hero-actions {
     display: flex;
@@ -499,7 +521,7 @@ body.dark-mode .dropdown-menu {
    ========================================================================= */
 .terminal {
     width: 100%;
-    max-width: 460px;
+    max-width: 520px;
     min-width: 0;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -528,10 +550,10 @@ body.dark-mode .dropdown-menu {
     color: var(--muted-color);
 }
 .terminal-body {
-    padding: 20px 24px;
+    padding: 24px 28px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 13px;
-    line-height: 1.9;
+    font-size: 13.5px;
+    line-height: 2;
     overflow-x: auto;
 }
 .terminal-line {
@@ -607,7 +629,7 @@ body.dark-mode .dropdown-menu {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, var(--main-color), var(--main-light));
+    background: var(--raised-bg);
     border-radius: 50% 50% 50% 50% / 60% 40% 70% 30%;
     z-index: 1;
     transform: scale(0.95) translate(-5%, 5%);
@@ -655,10 +677,10 @@ body.dark-mode .dropdown-menu {
     margin-top: 0.5rem;
 }
 .about-text p {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     color: var(--p-color);
-    margin-bottom: 2rem;
-    line-height: 1.6;
+    margin-bottom: 20px;
+    line-height: 1.7;
 }
 
 .about-actions {
@@ -703,8 +725,9 @@ body.dark-mode .dropdown-menu {
     margin-bottom: 0;
 }
 .skill-card h4 {
-    font-size: 1.4rem;
-    font-weight: 600;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--p-color);
 }
 
 /* --- Certifications Section (Nested & Side-by-Side) --- */
@@ -765,10 +788,10 @@ body.dark-mode .dropdown-menu {
     text-align: left; 
 }
 .cert-info h4 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     color: var(--text-color);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
+    font-weight: 500;
+    margin-bottom: 4px;
 }
 .cert-info p {
     font-size: 1.3rem;
@@ -827,18 +850,18 @@ body.dark-mode .dropdown-menu {
     font-weight: 500;
 }
 .project-info p {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     color: var(--p-color);
-    margin-bottom: 2rem;
-    line-height: 1.6;
+    margin-bottom: 20px;
+    line-height: 1.65;
 }
 .view-link {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--main-color);
-    display: flex;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-color);
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 6px;
 }
 .view-link:hover { text-decoration: underline; color: var(--accent-color); }
 
@@ -1294,10 +1317,7 @@ body.dark-mode .dropdown-menu {
         gap: 0.8rem;
     }
     .logo-mark-text {
-        font-size: 2rem;
-    }
-    .logo {
-        font-size: 2.2rem;
+        font-size: 1.9rem;
     }
     .menu-toggle {
         display: flex;
@@ -1319,16 +1339,17 @@ body.dark-mode .dropdown-menu {
         backdrop-filter: blur(25px);
         -webkit-backdrop-filter: blur(25px);
         flex-direction: column;
-        padding: 1.5rem 2rem 2.5rem;
-        gap: 0.8rem;
-        border-radius: 0 0 2rem 2rem;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        align-items: stretch;
+        padding: 12px;
+        gap: 4px;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         border: 1px solid var(--border-color);
         border-top: none;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-15px);
-        transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+        transform: translateY(-8px);
+        transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility var(--dur-base);
         z-index: 1000;
         max-height: calc(100vh - 75px);
         overflow-y: auto;
@@ -1340,10 +1361,11 @@ body.dark-mode .dropdown-menu {
     }
     .tab-link {
         width: 100%;
-        text-align: center;
-        padding: 1.2rem 1.6rem;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 12px 16px;
         font-size: 1.5rem;
-        border-radius: 1rem;
+        border-radius: 8px;
     }
     .dropdown-wrapper {
         width: 100%;
@@ -1356,12 +1378,12 @@ body.dark-mode .dropdown-menu {
         visibility: visible;
         display: flex;
         flex-direction: column;
-        background: var(--main-fade);
+        background: var(--raised-bg);
         border: 1px solid var(--border-color);
-        border-radius: 1.2rem;
-        padding: 0.6rem;
-        margin: 0.5rem 0 0.8rem;
-        gap: 0.4rem;
+        border-radius: 8px;
+        padding: 4px;
+        margin: 4px 0 8px;
+        gap: 2px;
     }
     .dropdown-menu::before {
         display: none;
@@ -1478,10 +1500,10 @@ body.dark-mode .dropdown-menu {
 }
 
 .shop-desc {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     color: var(--p-color);
-    line-height: 1.6;
-    margin-bottom: 2rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
     flex-grow: 1;
 }
 
@@ -1631,41 +1653,52 @@ body.dark-mode .dropdown-menu {
 
 /* CTA banner — the one place the brand gradient is allowed */
 .cta-banner {
-    background: linear-gradient(135deg, var(--accent-color), var(--main-color));
-    padding: 4rem 2rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 48px 32px;
     text-align: center;
-    border-radius: 2rem;
-    margin: 4rem 6%;
-    color: var(--bg-color);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 16px;
+    margin: 64px 6%;
+    color: var(--text-color);
     position: relative;
     overflow: hidden;
 }
+/* One accent rule, not a gradient across the whole panel */
+.cta-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 2px;
+    background: var(--accent-color);
+}
 .cta-banner h2 {
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 500;
-    margin-bottom: 1rem;
-    color: var(--bg-color);
+    margin-bottom: 8px;
+    color: var(--text-color);
 }
 .cta-banner p {
-    font-size: 1.2rem;
-    font-weight: 500;
-    margin-bottom: 2rem;
-    opacity: 0.9;
-    color: var(--bg-color);
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin-bottom: 24px;
+    color: var(--p-color);
 }
 .cta-btn {
-    background: var(--bg-color);
-    color: var(--text-color);
+    background: var(--main-color);
+    color: var(--bg-color);
     border: none;
-    padding: 1rem 2.5rem;
-    font-size: 1.2rem;
-    font-weight: 700;
+    padding: 12px 24px;
+    font-size: 1.4rem;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     min-height: 44px;
+    border-radius: 8px;
 }
 
 /* Services Section */
@@ -1703,7 +1736,7 @@ body.dark-mode .dropdown-menu {
 .service-card p {
     font-size: 1.5rem;
     color: var(--p-color);
-    line-height: 1.7;
+    line-height: 1.65;
 }
 
 /* --- Security & Engineering Standards Section --- */
@@ -1776,7 +1809,7 @@ body.dark-mode .dropdown-menu {
 .security-card p {
     font-size: 1.45rem;
     color: var(--p-color);
-    line-height: 1.7;
+    line-height: 1.65;
     flex: 1;
 }
 
@@ -1825,8 +1858,8 @@ body.dark-mode .dropdown-menu {
     transform: rotate(45deg);
 }
 .faq-content {
-    padding: 0 2.5rem 2.5rem 2.5rem;
-    font-size: 1.6rem;
+    padding: 0 24px 24px 24px;
+    font-size: 1.5rem;
     color: var(--p-color);
     line-height: 1.7;
     border-top: 1px solid var(--border-color);
@@ -1868,8 +1901,8 @@ body.dark-mode .dropdown-menu {
     text-align: center;
     margin-bottom: 25px;
 }
-.case-hero-slate { background: linear-gradient(45deg, #1e293b, #0f172a); }
-.case-hero-indigo { background: linear-gradient(45deg, #020617, #1e1b4b); }
+.case-hero-slate { background: #0f172a; }
+.case-hero-indigo { background: #111827; }
 .case-hero-title {
     color: #fff;
     font-size: 4rem;
