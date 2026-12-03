@@ -23,12 +23,6 @@
 </head>
 <body class="dark-mode">
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <!-- Modern Engineering Blueprint Tech Grid & Ambient Spotlight (Linear/Vercel Aesthetic) -->
-    <div class="bg-grid-pattern" aria-hidden="true"></div>
-    <div class="bg-ambient-spotlight" aria-hidden="true"></div>
-    <div class="bg-shape shape-left"></div>
-    <div class="bg-shape shape-right"></div>
-    <div class="bg-shape shape-center"></div>
     <header class="header">
         <div class="header-left">
             <div class="logo-box">
@@ -73,22 +67,17 @@
         </div>
     </header>
     <main class="main-content" id="main-content">
-        <!-- Decorative Floating Visuals -->
-        <div class="floating-icon icon-1"><i class='bx bxl-flutter brand-flutter'></i></div>
-        <div class="floating-icon icon-2"><i class='bx bxl-android brand-android'></i></div>
-        <div class="floating-icon icon-3"><i class='bx bx-code-curly'></i></div>
-
         <!-- HOME TAB -->
         <section id="home" class="tab-content active">
             <div class="home-grid-wrapper">
                 <div class="home-text">
-                    <div class="hero-status-pill">
-                        <span class="status-pulse-dot"></span>
-                        <span>Open to freelance & full-stack work</span>
-                    </div>
+                    <p class="hero-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Open to freelance and full-stack work</span>
+                    </p>
                     <p class="static-intro">Rey Mart Dulla <span class="logo-sub">Software, Web & Mobile App Developer</span></p>
                     <h1>Engineering Smart <br><span class="text-highlight">Digital Solutions.</span></h1>
-                    <p>Combining backend reliability with frontend clarity. I build responsive web platforms, efficient desktop applications, and cross-platform mobile apps tailored for real-world problem-solving.</p>
+                    <p>I build responsive web platforms, desktop applications and cross-platform mobile apps. The work is shipped as working code, not mockups.</p>
                     <div class="hero-actions">
                         <button type="button" class="btn-primary" onclick="switchTab('portfolio', 'About the Developer')">About the Developer</button>
                         <div class="play-btn-box" onclick="switchTab('projects', 'Projects')">
@@ -98,26 +87,25 @@
                     </div>
                 </div>
                 <div class="home-hero-comp">
-                    <div class="tech-stack-card spotlight-card" id="heroTiltCard">
-                        <div class="tilt-layer tilt-layer-1">
-                            <h2 class="card-heading">Tech Stack Glance</h2>
+                    <div class="terminal">
+                        <div class="terminal-bar">
+                            <span class="terminal-dot"></span>
+                            <span class="terminal-dot"></span>
+                            <span class="terminal-dot"></span>
+                            <span class="terminal-file">stack.ts</span>
                         </div>
-                        <div class="tilt-layer tilt-layer-2">
-                            <div class="tech-icons">
-                                <i class="bx bxl-python brand-python"></i>
-                                <i class="bx bxl-javascript brand-javascript"></i>
-                                <i class="bx bxl-java brand-java"></i>
-                                <i class="bx bxl-html5 brand-html5"></i>
-                                <i class="bx bxl-css3 brand-css3"></i>
-                                <i class="bx bxl-php brand-php"></i>
-                                <i class="bx bxl-android brand-android"></i>
-                                <i class='bx bxl-flutter brand-flutter'></i>
-                            </div>
+                        <div class="terminal-body">
+                            <p class="terminal-line"><span class="term-key">const</span> <span class="term-var">stack</span> <span class="term-punct">=</span> <span class="term-fn">defineStack</span><span class="term-punct">({</span></p>
+                            <p class="terminal-line terminal-indent"><span class="term-key">web</span><span class="term-punct">:</span> <span class="term-str">'React, Next.js, PHP'</span><span class="term-punct">,</span></p>
+                            <p class="terminal-line terminal-indent"><span class="term-key">mobile</span><span class="term-punct">:</span> <span class="term-str">'Flutter, Kotlin'</span><span class="term-punct">,</span></p>
+                            <p class="terminal-line terminal-indent"><span class="term-key">backend</span><span class="term-punct">:</span> <span class="term-str">'Python, Java, Node'</span><span class="term-punct">,</span></p>
+                            <p class="terminal-line terminal-indent"><span class="term-key">data</span><span class="term-punct">:</span> <span class="term-str">'MySQL, Firebase'</span></p>
+                            <p class="terminal-line"><span class="term-punct">});</span><span class="terminal-caret"></span></p>
                         </div>
-                        <div class="tilt-layer tilt-layer-3">
-                            <p>Actively developing web solutions, backend desktop applications, and cross-platform mobile apps using Flutter and Android Studio.</p>
+                        <div class="terminal-foot">
+                            <span class="terminal-status"><span class="status-dot" aria-hidden="true"></span> Building</span>
+                            <span class="terminal-meta">Last commit 2h ago</span>
                         </div>
-                        <div class="card-accent"></div>
                     </div>
                 </div>
             </div>
@@ -125,19 +113,19 @@
                  so the loop has exactly two copies and translateX(-50%) aligns. -->
             <div class="tech-marquee-wrapper">
                 <div class="marquee-track">
-                    <div class="marquee-item"><i class="bx bxl-html5 brand-html5"></i> <span>HTML5</span></div>
-                    <div class="marquee-item"><i class="bx bxl-css3 brand-css3"></i> <span>CSS3</span></div>
-                    <div class="marquee-item"><i class="bx bxl-javascript brand-javascript"></i> <span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="bx bxl-react brand-react"></i> <span>React</span></div>
-                    <div class="marquee-item"><i class="bx bxl-python brand-python"></i> <span>Python</span></div>
-                    <div class="marquee-item"><i class="bx bxl-java brand-java"></i> <span>Java</span></div>
-                    <div class="marquee-item"><i class="bx bxl-php brand-php"></i> <span>PHP</span></div>
-                    <div class="marquee-item"><i class="bx bx-data brand-data"></i> <span>MySQL</span></div>
-                    <div class="marquee-item"><i class="bx bxl-flutter brand-flutter"></i> <span>Flutter</span></div>
-                    <div class="marquee-item"><i class="bx bxl-android brand-android"></i> <span>Android</span></div>
-                    <div class="marquee-item"><i class="bx bxl-firebase brand-firebase"></i> <span>Firebase</span></div>
-                    <div class="marquee-item"><i class="bx bxl-nodejs brand-nodejs"></i> <span>Node.js</span></div>
-                    <div class="marquee-item"><i class="bx bxl-git brand-git"></i> <span>Git</span></div>
+                    <div class="marquee-item"><i class="bx bxl-html5"></i> <span>HTML5</span></div>
+                    <div class="marquee-item"><i class="bx bxl-css3"></i> <span>CSS3</span></div>
+                    <div class="marquee-item"><i class="bx bxl-javascript"></i> <span>JavaScript</span></div>
+                    <div class="marquee-item"><i class="bx bxl-react"></i> <span>React</span></div>
+                    <div class="marquee-item"><i class="bx bxl-python"></i> <span>Python</span></div>
+                    <div class="marquee-item"><i class="bx bxl-java"></i> <span>Java</span></div>
+                    <div class="marquee-item"><i class="bx bxl-php"></i> <span>PHP</span></div>
+                    <div class="marquee-item"><i class="bx bx-data"></i> <span>MySQL</span></div>
+                    <div class="marquee-item"><i class="bx bxl-flutter"></i> <span>Flutter</span></div>
+                    <div class="marquee-item"><i class="bx bxl-android"></i> <span>Android</span></div>
+                    <div class="marquee-item"><i class="bx bxl-firebase"></i> <span>Firebase</span></div>
+                    <div class="marquee-item"><i class="bx bxl-nodejs"></i> <span>Node.js</span></div>
+                    <div class="marquee-item"><i class="bx bxl-git"></i> <span>Git</span></div>
                 </div>
             </div>
             <!-- SERVICES SECTION -->
@@ -147,17 +135,17 @@
                     <div class="service-card spotlight-card">
                         <i class='bx bx-id-card'></i>
                         <h3>Digital Portfolios</h3>
-                        <p>Stand out with a beautifully crafted, high-performance portfolio tailored exactly to your brand.</p>
+                        <p>A portfolio built to load fast and read clearly on every screen, styled to your brand.</p>
                     </div>
                     <div class="service-card spotlight-card">
                         <i class='bx bx-store-alt'></i>
                         <h3>E-Commerce Solutions</h3>
-                        <p>Robust and scalable online stores designed to convert visitors into loyal customers.</p>
+                        <p>Online stores with a real cart, real checkout and a layout that works on a phone.</p>
                     </div>
                     <div class="service-card spotlight-card">
                         <i class='bx bx-mobile-alt'></i>
                         <h3>Web & Mobile Apps</h3>
-                        <p>Cross-platform mobile applications and complex web platforms built for real-world problem solving.</p>
+                        <p>One codebase, both app stores. Built on Flutter and shipped with the release checklist done.</p>
                     </div>
                 </div>
             </div>
@@ -168,7 +156,7 @@
                     <div class="security-badge"><i class='bx bx-shield-quarter'></i> Trust & Standards</div>
                     <h2 class="heading section-heading">Security & <span>Engineering Rigor</span></h2>
                     <p class="security-intro">
-                        Every web platform, software system, and mobile application is engineered with modern privacy, cryptographic standards, and strict intellectual property protection.
+                        Every project ships with encrypted transport, sanitised input and a written handover of the source code.
                     </p>
                 </div>
                 
@@ -178,7 +166,7 @@
                             <i class='bx bx-lock-alt'></i>
                         </div>
                         <h3>End-to-End Encryption & SSL</h3>
-                        <p>All API endpoints, client-server communications, and databases are protected with TLS/SSL encryption and hardened environment secrets management.</p>
+                        <p>API endpoints, client-server traffic and databases run over TLS, with secrets kept out of the source tree.</p>
                     </div>
 
                     <div class="security-card spotlight-card animate-on-scroll">
@@ -186,7 +174,7 @@
                             <i class='bx bx-code-block'></i>
                         </div>
                         <h3>OWASP Secure Coding</h3>
-                        <p>Built with enterprise defenses against SQL Injection, Cross-Site Scripting (XSS), CSRF attacks, sanitized inputs, and secure OAuth/JWT authentication.</p>
+                        <p>Queries are parameterised, input is sanitised, and authentication uses OAuth and signed JWTs.</p>
                     </div>
 
                     <div class="security-card spotlight-card animate-on-scroll">
@@ -194,7 +182,7 @@
                             <i class='bx bx-git-repo-forked'></i>
                         </div>
                         <h3>100% IP & Code Ownership</h3>
-                        <p>Full proprietary source code, documentation, and repository ownership are transferred directly to you upon delivery with complete transparency and zero vendor lock-in.</p>
+                        <p>You receive the repository, the documentation and the deployment credentials at handover. Nothing stays locked to me.</p>
                     </div>
 
                     <div class="security-card spotlight-card animate-on-scroll">
@@ -202,7 +190,7 @@
                             <i class='bx bx-check-shield'></i>
                         </div>
                         <h3>Strict Privacy & NDA Protection</h3>
-                        <p>Your business logic, proprietary algorithms, and customer data remain strictly confidential. Mutual Non-Disclosure Agreements (NDAs) are signed prior to kickoff.</p>
+                        <p>Your logic, algorithms and customer data stay confidential. I sign an NDA before we start.</p>
                     </div>
                 </div>
             </div>
@@ -214,37 +202,37 @@
                     <details class="faq-item">
                         <summary>How do you ensure the security and privacy of my project and data?</summary>
                         <div class="faq-content">
-                            Security is baked into every phase of development. I adhere to modern OWASP security standards, implement SSL/HTTPS encryption, secure authentication (JWT/OAuth), role-based access control (RBAC), and ensure all user inputs are strictly sanitized against vulnerabilities. For sensitive or proprietary projects, I am always ready to sign a mutual Non-Disclosure Agreement (NDA) before any consultation or development begins.
+                            Security is part of the build, not a pass at the end. I follow the OWASP guidance, use HTTPS with JWT or OAuth, add role-based access control, and sanitise every input. For sensitive work I sign an NDA before the first conversation.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>Who owns the source code and intellectual property once finished?</summary>
                         <div class="faq-content">
-                            You own 100% of the intellectual property, source code, and design assets upon project completion and final handover. Full GitHub/GitLab repository ownership, deployment credentials, and technical documentation are transferred directly to your accounts with zero vendor lock-in.
+                            The source code, design files and repository belong to you from the moment the project is paid for. I transfer the repository, the deployment credentials and the documentation to your accounts.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>How long does it take to build a custom portfolio?</summary>
                         <div class="faq-content">
-                            Typically, a standard digital portfolio takes 1 to 2 weeks to complete. This timeline depends on the complexity of the design and how quickly you can provide your content and assets (like logos and project photos).
+                            A portfolio usually takes one to two weeks. The main variable is how fast content and assets arrive.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>Do I need my own domain and hosting?</summary>
                         <div class="faq-content">
-                            Not necessarily! I can handle the full technical setup for you, including registering a domain and deploying your site. If you already have hosting, I can also hand over the source code or deploy it there.
+                            Either way works. If you have hosting, I deploy there and hand over the source. If you do not, I can set up a domain and deploy it.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>What if I don't have a logo or design yet?</summary>
                         <div class="faq-content">
-                            No problem at all! I offer UI/UX design services and can help craft a minimal, modern brand identity for you as part of the package before we start coding.
+                            That is fine. I can design a simple identity as part of the project, before any code is written.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>How much does a project cost?</summary>
                         <div class="faq-content">
-                            Every project is unique. Once you download and fill out the Client Intake Form, I'll provide a transparent, customized quote based on your specific needs, features, and timeline.
+                            Each quote depends on the features and the timeline. Fill in the Client Intake Form and I will send back a fixed price for that scope.
                         </div>
                     </details>
                 </div>
@@ -265,24 +253,24 @@
                 </div>
                 <div class="about-text">
                     <h3>Rey Mart Dulla <br><span>Software, Full-Stack Web & Mobile App Developer | IT Student</span></h3>
-                    <p>I am currently a proud student at <b>Torres Capitol College (TCC)</b>. My journey into tech began with simple coding challenges and has evolved into building full-scale applications.</p>
-                    <p>Beyond the code, I am a problem solver at heart. Whether it's debugging a complex algorithm or refining a pixel-perfect user interface, I enjoy the process of continuous improvement.</p>
+                    <p>I study at <b>Torres Capitol College (TCC)</b>. I started with small coding exercises and now build complete applications end to end.</p>
+                    <p>Most of my time goes into the parts that are hard to see: tracing a bug to its cause, or tightening an interface until it stops getting in the way.</p>
                     
 
                     
                     <div class="about-actions"><button type="button" class="btn-primary" onclick="openModal('gallery-modal')"><i class='bx bx-photo-album'></i> View Photo Gallery</button><a href="my-cv.pdf" download class="btn-outline about-cv-btn"><i class='bx bx-download'></i> Download CV</a></div>
 
                     <div class="skills-grid" id="portfolio-skills">
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-html5 brand-html5"></i><h4>HTML/CSS</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-javascript brand-javascript"></i><h4>JavaScript & React</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-python brand-python"></i><h4>Python</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-java brand-java"></i><h4>Java</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-php brand-php"></i><h4>PHP</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bx-data brand-data"></i><h4>MySQL & Firebase</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-html5"></i><h4>HTML/CSS</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-javascript"></i><h4>JavaScript & React</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-python"></i><h4>Python</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-java"></i><h4>Java</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-php"></i><h4>PHP</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bx-data"></i><h4>MySQL & Firebase</h4></div>
                         <div class="skill-card animate-on-scroll"><i class="bx bx-laptop"></i><h4>Android Studio & VS Code</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-flutter brand-flutter"></i><h4>Flutter / Dart</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-android brand-android"></i><h4>Android / Kotlin</h4></div>
-                        <div class="skill-card animate-on-scroll"><i class="bx bxl-typescript brand-typescript"></i><h4>React Native</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-flutter"></i><h4>Flutter / Dart</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-android"></i><h4>Android / Kotlin</h4></div>
+                        <div class="skill-card animate-on-scroll"><i class="bx bxl-typescript"></i><h4>React Native</h4></div>
                     </div>
 
                     <!-- CERTIFICATIONS SECTION (Aligned neatly under the bio/skills) -->
@@ -360,7 +348,7 @@
         <section id="projects" class="tab-content">
             <div class="section-header">
                 <h2 class="heading">My <span>Projects</span></h2>
-                <p>A unified look at my live web platforms, premium software, and upcoming apps.</p>
+                <p>Live web platforms, desktop software and downloadable apps.</p>
             </div>
 
             <!-- Interactive Category Filter Bar -->
@@ -386,11 +374,11 @@
                 </div>
                 <div class="projects-container projects-container-web">
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="badge-ongoing badge-ai">AI PLATFORM</div>
+                        <span class="badge-text">AI platform</span>
                         <div class="img-wrapper img-wrapper-flush"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
                             <h4>Dexter AI – Intelligent Workspace Assistant</h4>
-                            <p>Next-Gen Multimodal AI companion powered by Gemini 2.5 Flash & Firebase. Features multi-turn chat memory, vision analysis, live web search, code sandbox runner, voice input & TTS, KaTeX math, and Mermaid diagrams.</p>
+                            <p>An AI assistant on Gemini 2.5 Flash and Firebase. It holds multi-turn chat memory, reads images, searches the web, runs code, takes voice input and speaks back, and renders maths and diagrams.</p>
                             <div class="project-actions">
                                 <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="view-link view-link-flush" rel="noopener noreferrer">
                                     Live Web App <i class='bx bx-link-external'></i>
@@ -402,7 +390,7 @@
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="badge-ongoing">ONGOING</div>
+                        <span class="badge-text">In development</span>
                         <div class="img-wrapper"><img src="img/mts-logo.png" alt="Mindanaw Tribal School" loading="lazy" decoding="async"></div>
                         <div class="project-info">
                             <h4>Mindanaw Tribal School (MTS)</h4>
@@ -438,11 +426,11 @@
                         </div>
                     </div>
                     <div class="project-card spotlight-card animate-on-scroll">
-                        <div class="badge-ongoing badge-new">NEW</div>
+                        <span class="badge-text">Recent</span>
                         <div class="img-wrapper img-wrapper-flush"><img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
                             <h4>Cafe & Restaurant Pre-Ordering System</h4>
-                            <p>An advanced Pre-Ordering System built with Next.js, featuring a beautiful UI for browsing menus, managing cart states, and processing advance orders seamlessly.</p>
+                            <p>A pre-ordering system built with Next.js: menu browsing, cart state and advance orders for the front counter.</p>
                             <a href="#" onclick="openModal('project-cafe-modal')" class="view-link view-link-flush">
                                 View Details <i class='bx bx-window-open'></i>
                             </a>
@@ -459,10 +447,10 @@
                 <div class="shop-grid shop-grid-software">
                     <!-- Product 1 -->
                     <div class="shop-item spotlight-card animate-on-scroll">
-                        <div class="badge-pro">PRO & MOBILE</div>
+                        <span class="badge-text">Web and mobile</span>
                         <div class="shop-content shop-content-badged">
                             <h3 class="shop-title">PadMaster</h3>
-                            <p class="shop-desc">A robust, cloud-powered productivity application. Access your workspace from anywhere via the Web Edition or take it on the go with the cross-platform Mobile Edition featuring seamless synchronization.</p>
+                            <p class="shop-desc">A productivity app with a web edition and a mobile edition. Notes sync across both, so the same document is open on either.</p>
 
                             <div class="shop-footer">
                                 <div class="shop-price">Inquire<span></span></div>
@@ -480,10 +468,10 @@
 
                     <!-- Product 2 -->
                     <div class="shop-item spotlight-card animate-on-scroll">
-                        <div class="badge-pro">AI ENGINE</div>
+                        <span class="badge-text">Runs offline</span>
                         <div class="shop-content shop-content-badged">
                             <h3 class="shop-title">Offline AI Engine (VAI)</h3>
-                            <p class="shop-desc">A powerful, privacy-first Artificial Intelligence agent that runs entirely on your local machine. Lightning-fast responses and advanced data processing without needing an internet connection.</p>
+                            <p class="shop-desc">An AI agent that runs on your own machine. Prompts never leave the device, and it works with the network off.</p>
 
                             <div class="shop-footer">
                                 <div class="shop-price">Inquire<span></span></div>
@@ -509,13 +497,13 @@
                 <div class="shop-grid shop-grid-apps">
                     <!-- Product 1: dexTer -->
                     <div class="shop-item spotlight-card animate-on-scroll">
-                        <div class="badge-pro badge-ai">AI WEB & APK</div>
+                        <span class="badge-text">Web and APK</span>
                         <div class="shop-img-box shop-img-box-tight">
                             <img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Dexter (AI Assistant)</h3>
-                            <p class="shop-desc">Next-Gen Intelligent Workspace Companion with Gemini 2.5 Flash, Multimodal Vision, and Voice. Try the live web platform or download the Android APK.</p>
+                            <p class="shop-desc">The workspace assistant, with Gemini 2.5 Flash, image input and voice. Try the web version or install the Android build.</p>
                             <div class="shop-actions">
                                 <a href="https://dexter-ai-phi.vercel.app" target="_blank" class="btn-primary shop-action-btn" rel="noopener noreferrer">
                                     <i class='bx bx-globe'></i> Launch Web App
@@ -529,7 +517,7 @@
 
                     <!-- Product 2: Chatbuddy -->
                     <div class="shop-item spotlight-card animate-on-scroll">
-                        <div class="badge-pro">OFFLINE AI</div>
+                        <span class="badge-text">Runs offline</span>
                         <div class="shop-img-box shop-img-box-loose">
                             <img src="img/Chatbuddy_logo_nobg.png" alt="Chatbuddy (Offline AI)" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
@@ -544,13 +532,13 @@
 
                     <!-- Product 3: Atmos AI -->
                     <div class="shop-item spotlight-card animate-on-scroll">
-                        <div class="badge-pro">AI ENGINE</div>
+                        <span class="badge-text">Runs offline</span>
                         <div class="shop-img-box shop-img-box-loose">
                             <img src="img/atmos_logo_nobg.png" alt="Atmos AI" loading="lazy" class="shop-app-icon" decoding="async">
                         </div>
                         <div class="shop-content">
                             <h3 class="shop-title">Atmos AI</h3>
-                            <p class="shop-desc">An advanced AI application designed for optimal performance and intelligent processing.</p>
+                            <p class="shop-desc">An AI app built for fast local inference on everyday hardware.</p>
                             <a href="https://www.mediafire.com/file/0p3dyner7td3kiw/Atmos_AI.apk/file" target="_blank" class="btn-primary shop-action-btn shop-action-btn-spaced" rel="noopener noreferrer">
                                 <i class='bx bx-download'></i> Download APK
                             </a>
@@ -607,7 +595,7 @@
 
     <footer class="mega-footer">
         <div class="footer-container">
-            <div class="footer-col brand-col">
+            <div class="footer-col">
                 <div class="footer-logo">
                     <span class="logo-mark-text footer-mark"><<span class="logo-bracket">/</span><span class="logo-name">rey</span>></span>
                 </div>
@@ -684,7 +672,7 @@
                     </div>
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
-                        <p class="case-block-text">I architected a full-stack digital voting platform with secure user authentication, real-time dashboard analytics, and encrypted vote casting mechanisms. The system ensures each user can only vote once, maintaining absolute integrity.</p>
+                        <p class="case-block-text">I built a full-stack voting platform with user authentication, live results and encrypted vote casting. Each account can cast one vote, enforced server side.</p>
                     </div>
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
@@ -716,7 +704,7 @@
                     </div>
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
-                        <p class="case-block-text">PadMaster is a meticulously crafted productivity application designed for speed. It features an ultra-responsive UI, seamless cloud synchronization via Firebase, and both a Desktop and Mobile version. Write once, access anywhere.</p>
+                        <p class="case-block-text">PadMaster is a productivity app built for speed. It syncs through Firebase and ships as both a desktop and a mobile version, so a note written on one is open on the other.</p>
                     </div>
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
@@ -748,7 +736,7 @@
                     </div>
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-bulb case-icon'></i> The Solution</h4>
-                        <p class="case-block-text">I engineered a highly optimized, local AI model wrapper that runs inference directly on the user's hardware. It guarantees 100% privacy, zero latency delays from network hops, and works completely offline while delivering intelligent contextual responses.</p>
+                        <p class="case-block-text">I built a local model wrapper that runs inference on the user's own hardware. Prompts stay on the machine, there is no network round trip, and it keeps working with the connection down.</p>
                     </div>
                     <div>
                         <h4 class="case-block-title"><i class='bx bx-code-block case-icon'></i> Technologies Used</h4>
@@ -770,7 +758,7 @@
                 <img src="img/cafe-preorder.jpg" alt="Cafe Pre-Ordering System" class="modal-hero-img" decoding="async">
                 <h2 id="project-cafe-title">Cafe & Restaurant Pre-Ordering System</h2>
                 <p>This is a modern, high-performance web application built with Next.js and Tailwind CSS. It is designed to streamline the ordering process for cafes and restaurants.</p>
-                <p>Features include a dynamic menu, responsive cart state management, and an intuitive user interface for seamless advance order processing.</p>
+                <p>It has a dynamic menu, cart state that survives a refresh, and a layout staff can use on a phone at the counter.</p>
             </div>
         </div>
     </div>
@@ -790,14 +778,14 @@
                     <span class="dexter-tag dexter-tag-purple">Tailwind CSS</span>
                     <span class="dexter-tag dexter-tag-amber">Vite PWA</span>
                 </div>
-                <p>Dexter AI is a next-generation workspace companion designed for developers, researchers, and creators. Engineered with the Cyber-Organic Neural Deck aesthetic, it delivers real-time multimodal intelligence, FLUX.1 generative image synthesis, and persona-adaptive workflows.</p>
+                <p>Dexter AI is a workspace assistant for developers, researchers and creators. It handles text and images, generates artwork with FLUX.1, and adapts its interface to the task.</p>
                 <p class="dexter-capabilities-lead"><strong>Key Capabilities:</strong></p>
                 <ul class="dexter-capabilities">
                     <li><strong>Cyber-Organic Neural Deck:</strong> 3D orbiting quantum core, HUD bento grid command center, and persona-adaptive glowing theme auras.</li>
                     <li><strong>FLUX.1 AI Image Synthesis:</strong> Free instant 1024px generative artwork via <code>/image</code> command with high-res download and seed variations.</li>
                     <li><strong>IDE Terminal Code Cards:</strong> macOS-grade code windows with traffic light dots, syntax highlighting, and live HTML/SVG sandbox execution.</li>
                     <li><strong>Real-Time Session Memory:</strong> Cloud Firestore synchronization with search, pin-to-top, and chat renaming.</li>
-                    <li><strong>Google Search Grounding:</strong> Live web search capability seamlessly integrated into AI responses.</li>
+                    <li><strong>Google Search Grounding:</strong> Live web search, with results pulled into the answer.</li>
                     <li><strong>Math & Diagrams:</strong> KaTeX mathematical notation and Mermaid.js flowcharts.</li>
                     <li><strong>Voice Input & Custom TTS:</strong> Web Speech API voice dictation and customized text-to-speech with speed control.</li>
                 </ul>
@@ -842,7 +830,7 @@
             <div class="project-details">
                 <img src="img/Seminar-Workshop 2026 E-Certificate.jpg" alt="Seminar Workshop 2026" class="modal-hero-img" decoding="async">
                 <h2 id="cert-seminar-title">Seminar & Workshop 2026</h2>
-                <p>Awarded for participating in the 2026 Technical Skills Development Seminar & Workshop. This event focused on collaborative problem-solving, advanced software development practices, and expanding practical knowledge in modern technology stacks.</p>
+                <p>Awarded for the 2026 Technical Skills Development Seminar & Workshop, which covered working in a team and current development practices.</p>
             </div>
         </div>
     </div>
@@ -1168,39 +1156,6 @@
             openModal('zoom-modal');
         }
 
-        // --- 3D Tilt on Hero Card (pointer-driven, Z-layered children) ---
-        (function initHeroTilt() {
-            const card = document.getElementById('heroTiltCard');
-            if (!card) return;
-            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduceMotion) return;
-
-            const MAX_TILT = 9; // degrees
-            let rafId = null;
-
-            function applyTilt(clientX, clientY) {
-                const rect = card.getBoundingClientRect();
-                const px = (clientX - rect.left) / rect.width;
-                const py = (clientY - rect.top) / rect.height;
-                const rotateY = (px - 0.5) * 2 * MAX_TILT;
-                const rotateX = -(py - 0.5) * 2 * MAX_TILT;
-
-                card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
-                card.style.setProperty('--sheen-x', `${(px * 100).toFixed(1)}%`);
-                card.style.setProperty('--sheen-y', `${(py * 100).toFixed(1)}%`);
-            }
-
-            card.addEventListener('pointermove', function(e) {
-                if (rafId) cancelAnimationFrame(rafId);
-                rafId = requestAnimationFrame(() => applyTilt(e.clientX, e.clientY));
-            });
-
-            card.addEventListener('pointerleave', function() {
-                if (rafId) cancelAnimationFrame(rafId);
-                card.style.transform = '';
-            });
-        })();
-
         // --- GitHub stats: third-party API can 503. Swap in a readable fallback. ---
         document.querySelectorAll('.github-stat').forEach(stat => {
             const img = stat.querySelector('.github-stat-img');
@@ -1215,7 +1170,7 @@
             if (img.complete && img.naturalWidth === 0) showFallback();
         });
 
-        // --- Marquee: clone the items INSIDE the track so the loop is seamless.
+        // --- Marquee: clone the items INSIDE the track so the loop has no visible seam.
         //     Appending the clone to the wrapper would render it as a second row,
         //     and translateX(-50%) only lines up when the track holds exactly
         //     two copies of the item set. ---
