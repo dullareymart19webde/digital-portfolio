@@ -1,35 +1,54 @@
 /* =========================================================================
    Rey Mart Dulla — Personal Digital Portfolio
-   Behaviour layer. Every interaction is driven by data-* attributes in the
-   markup, so the HTML stays declarative and this file stays the single
-   place where behaviour lives.
+   Behaviour layer. Declaratively driven by data-* attributes in index.html.
    ========================================================================= */
 (function () {
     'use strict';
 
-    /* ------------------------------------------------------------------
-       Helpers
-       ------------------------------------------------------------------ */
-    const $  = (sel, root) => (root || document).querySelector(sel);
+    const $ = (sel, root) => (root || document).querySelector(sel);
     const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ------------------------------------------------------------------
-       Theme — dark is the default; the toggle writes data-theme on <html>
+       Theme — dark default, syncs icon + GitHub stats image colors
        ------------------------------------------------------------------ */
     const themeToggle = $('#theme-toggle');
 
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        if (!themeToggle) return;
+    function updateGitHubStatsTheme(theme) {
         const isDark = theme === 'dark';
-        themeToggle.setAttribute('aria-pressed', String(isDark));
-        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        const icon = themeToggle.querySelector('i');
-        if (icon) {
-            icon.classList.toggle('bx-sun', isDark);
-            icon.classList.toggle('bx-moon', !isDark);
+        const params = isDark
+            ? '&title_color=eef0f5&text_color=a3abbd&icon_color=4cc38a'
+            : '&title_color=0f172a&text_color=475569&icon_color=15803d';
+
+        $$('[data-endpoint]').forEach(slot => {
+            const img = slot.querySelector('img');
+            const endpoint = img ? img.getAttribute('data-endpoint') : null;
+            if (!img || !endpoint) return;
+            const targetSrc = endpoint + params;
+            if (img.getAttribute('src') !== targetSrc) {
+                img.hidden = false;
+                slot.classList.remove('is-unavailable');
+                img.src = targetSrc;
+            }
+        });
+    }
+
+    function applyTheme(theme) {
+        const normalized = theme === 'light' ? 'light' : 'dark';
+        const isDark = normalized === 'dark';
+        document.documentElement.setAttribute('data-theme', normalized);
+
+        if (themeToggle) {
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            const icon = themeToggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('bx-sun', isDark);
+                icon.classList.toggle('bx-moon', !isDark);
+            }
         }
+
+        updateGitHubStatsTheme(normalized);
     }
 
     if (themeToggle) {
@@ -41,18 +60,14 @@
     }
 
     /* ------------------------------------------------------------------
-       Tabs — one panel visible at a time, with a deep-linkable hash
+       Tabs — single active panel with deep-link hash
        ------------------------------------------------------------------ */
     const TABS = ['home', 'projects', 'portfolio', 'contact'];
     let activeTab = 'home';
 
-    function panelFor(tabId) {
-        return document.getElementById(tabId);
-    }
-
     function setActiveTab(tabId, opts) {
         const options = opts || {};
-        const target = panelFor(tabId);
+        const target = document.getElementById(tabId);
         if (!target) return;
 
         const changed = activeTab !== tabId;
@@ -68,22 +83,21 @@
             else link.removeAttribute('aria-current');
         });
 
-        // Reveal any scroll-animated content inside the newly shown panel
-        const animated = $$('.animate-on-scroll', target);
-        animated.forEach((el, i) => {
-            setTimeout(() => {
-                el.classList.add('show', 'visible');
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-            }, i * 30);
-        });
-
         if (changed && !options.keepScroll) {
             window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         }
         if (options.updateHash !== false) {
             try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
         }
+    }
+
+    function scrollToSection(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        const header = $('.header');
+        const headerOffset = (header ? header.offsetHeight : 72) + 16;
+        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     /* ------------------------------------------------------------------
@@ -102,8 +116,7 @@
     }
 
     /* ------------------------------------------------------------------
-       Modals — role=dialog, Escape to close, backdrop to close,
-       focus trap, focus restored on close
+       Modals — Escape, backdrop click, focus trap & restore
        ------------------------------------------------------------------ */
     const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
     let lastFocused = null;
@@ -116,8 +129,6 @@
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
 
-        // The overlay transitions visibility, so focus() is a no-op until the
-        // style has been recalculated. Retry until it lands.
         const focusFirst = () => {
             const first = modal.querySelector(FOCUSABLE);
             if (!first) return;
@@ -132,36 +143,9 @@
         if (!modal) return;
         modal.classList.remove('show');
         modal.setAttribute('aria-hidden', 'true');
-        if (!$$('.modal-overlay.show').length) document.body.style.overflow = 'auto';
+        if (!$$('.modal-overlay.show').length) document.body.style.overflow = '';
         if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
     }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const open = $$('.modal-overlay.show');
-            if (open.length) closeModal(open[open.length - 1].id);
-            return;
-        }
-        if (e.key !== 'Tab') return;
-        const open = $$('.modal-overlay.show');
-        if (!open.length) return;
-        const modal = open[open.length - 1];
-        const items = $$('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])', modal)
-            .filter(el => el.offsetWidth || el.offsetHeight || el.getClientRects().length);
-        if (!items.length) return;
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (!modal.contains(document.activeElement)) {
-            e.preventDefault();
-            first.focus();
-        } else if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-        }
-    });
 
     $$('.modal-overlay').forEach(overlay => {
         overlay.addEventListener('click', (e) => {
@@ -181,24 +165,10 @@
         certGrid.hidden = !open;
         if (certToggle) certToggle.setAttribute('aria-expanded', String(open));
         if (certIcon) certIcon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
-        if (!open) return;
-        $$('.cert-card', certGrid).forEach((card, i) => {
-            setTimeout(() => {
-                card.classList.add('show', 'visible');
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-            }, i * 50);
-        });
-    }
-
-    function toggleCerts() {
-        if (!certGrid) return;
-        setCerts(certGrid.hidden);
     }
 
     /* ------------------------------------------------------------------
-       Marquee — clone the items inside the track so the loop has exactly
-       two copies and translateX(-50%) lands on the seam
+       Marquee — clone the 13 items once inside .marquee-track
        ------------------------------------------------------------------ */
     (function initMarquee() {
         const track = $('.marquee-track');
@@ -216,39 +186,15 @@
     })();
 
     /* ------------------------------------------------------------------
-       Scroll reveal
-       ------------------------------------------------------------------ */
-    (function initReveal() {
-        const targets = $$('.animate-on-scroll');
-        if (!targets.length) return;
-        if (!('IntersectionObserver' in window)) {
-            targets.forEach(el => el.classList.add('show', 'visible'));
-            return;
-        }
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('show', 'visible');
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                obs.unobserve(entry.target);
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        targets.forEach(el => observer.observe(el));
-    })();
-
-    /* ------------------------------------------------------------------
-       GitHub stats — the third-party API can fail. Fall back to a
-       readable notice instead of a broken image.
+       GitHub stats fallback — swap readable notice if third-party API fails
        ------------------------------------------------------------------ */
     (function initGitHubStats() {
-        $$('[data-endpoint]').forEach(slot => {
-            const img = slot.querySelector('img');
+        $$('.github-stat').forEach(slot => {
+            const img = slot.querySelector('.github-stat-img');
             if (!img) return;
-            const fallback = slot.querySelector('.github-stat-fallback');
             const showFallback = () => {
                 img.hidden = true;
-                if (fallback) fallback.hidden = false;
+                slot.classList.add('is-unavailable');
             };
             img.addEventListener('error', showFallback);
             if (img.complete && img.naturalWidth === 0) showFallback();
@@ -256,7 +202,7 @@
     })();
 
     /* ------------------------------------------------------------------
-       Contact form — submit through Formspree, report with a toast
+       Contact form & toast notifications
        ------------------------------------------------------------------ */
     const contactForm = $('#contactForm');
     const submitBtn = $('#submitBtn');
@@ -268,23 +214,58 @@
             container = document.createElement('div');
             container.id = 'toastContainer';
             container.className = 'toast-container';
+            container.setAttribute('aria-live', 'polite');
+            container.setAttribute('aria-atomic', 'true');
             document.body.appendChild(container);
         }
+
         const toast = document.createElement('div');
         toast.className = 'toast-card toast-' + (options.type || 'success');
-        const icon = options.type === 'error'
-            ? "<i class='bx bx-error-circle toast-icon' aria-hidden='true'></i>"
-            : "<i class='bx bx-check-circle toast-icon' aria-hidden='true'></i>";
-        toast.innerHTML = icon +
-            '<div class="toast-body">' +
-            '<div class="toast-title"></div>' +
-            '<div class="toast-desc"></div>' +
-            '</div>' +
-            '<button type="button" class="toast-close" aria-label="Dismiss">&times;</button>';
-        $('.toast-title', toast).textContent = options.title || '';
-        $('.toast-desc', toast).textContent = options.message || '';
-        $('.toast-close', toast).addEventListener('click', () => toast.remove());
+        toast.setAttribute('role', 'status');
+
+        const iconEl = document.createElement('i');
+        iconEl.className = (options.type === 'error' ? 'bx bx-error-circle' : 'bx bx-check-circle') + ' toast-icon';
+        iconEl.setAttribute('aria-hidden', 'true');
+
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'toast-body';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'toast-title';
+        titleEl.textContent = options.title || '';
+
+        const descEl = document.createElement('div');
+        descEl.className = 'toast-desc';
+        descEl.textContent = options.message || '';
+
+        bodyEl.appendChild(titleEl);
+        bodyEl.appendChild(descEl);
+
+        if (options.actionText) {
+            const actionEl = document.createElement('a');
+            actionEl.className = 'toast-action-btn';
+            actionEl.href = options.actionUrl || 'Client_Intake_Form.doc';
+            actionEl.setAttribute('download', '');
+            const docIcon = document.createElement('i');
+            docIcon.className = 'bx bxs-file-doc';
+            docIcon.setAttribute('aria-hidden', 'true');
+            actionEl.appendChild(docIcon);
+            actionEl.appendChild(document.createTextNode(' ' + options.actionText));
+            bodyEl.appendChild(actionEl);
+        }
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'toast-close';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.textContent = '\u00d7';
+        closeBtn.addEventListener('click', () => toast.remove());
+
+        toast.appendChild(iconEl);
+        toast.appendChild(bodyEl);
+        toast.appendChild(closeBtn);
         container.appendChild(toast);
+
         requestAnimationFrame(() => toast.classList.add('show'));
         setTimeout(() => {
             toast.classList.remove('show');
@@ -295,9 +276,10 @@
     if (contactForm && submitBtn) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            submitBtn.innerText = 'Sending...';
+            submitBtn.textContent = 'Sending...';
             submitBtn.disabled = true;
             const data = new FormData(contactForm);
+
             fetch(contactForm.action, {
                 method: 'POST',
                 body: data,
@@ -308,7 +290,8 @@
                     contactForm.reset();
                     showToast({
                         title: 'Message sent successfully',
-                        message: 'Thank you for reaching out. I typically reply within 24 hours.'
+                        message: 'Thank you for reaching out. I typically reply within 24 hours.',
+                        actionText: 'Download Client Intake Form'
                     });
                 })
                 .catch(() => {
@@ -319,39 +302,20 @@
                     });
                 })
                 .finally(() => {
-                    submitBtn.innerText = 'Send Message';
+                    submitBtn.textContent = 'Send Message';
                     submitBtn.disabled = false;
                 });
         });
     }
 
-    /* ------------------------------------------------------------------
-       Purchase inquiry — prefill the subject, then jump to Contact
-       ------------------------------------------------------------------ */
     function purchaseInquiry(productName) {
         setActiveTab('contact');
         const subject = contactForm ? contactForm.querySelector('input[name="subject"]') : null;
         if (!subject) return;
         subject.value = 'Inquiry to purchase: ' + productName;
-        subject.style.transition = '0.3s';
-        subject.style.boxShadow = '0 0 15px var(--accent-color)';
-        subject.style.borderColor = 'var(--accent-color)';
-        setTimeout(() => {
-            subject.style.boxShadow = 'none';
-            subject.style.borderColor = '';
-        }, 2000);
+        subject.classList.add('input-prefilled');
+        setTimeout(() => subject.classList.remove('input-prefilled'), 2000);
         subject.focus({ preventScroll: true });
-    }
-
-    /* ------------------------------------------------------------------
-       Scroll to a section inside a tab
-       ------------------------------------------------------------------ */
-    function scrollToSection(sectionId) {
-        const el = document.getElementById(sectionId);
-        if (!el) return;
-        const headerOffset = 80;
-        const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
-        window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
 
     /* ------------------------------------------------------------------
@@ -379,7 +343,49 @@
             if (tabNav.contains(e.target) || menuToggle.contains(e.target)) return;
             setDrawer(false);
         });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992 && tabNav.classList.contains('nav-open')) {
+                setDrawer(false);
+            }
+        }, { passive: true });
     }
+
+    /* ------------------------------------------------------------------
+       Keyboard handling (Modals & Mobile drawer)
+       ------------------------------------------------------------------ */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const open = $$('.modal-overlay.show');
+            if (open.length) {
+                closeModal(open[open.length - 1].id);
+                return;
+            }
+            if (tabNav && tabNav.classList.contains('nav-open')) {
+                setDrawer(false);
+                if (menuToggle) menuToggle.focus();
+            }
+            return;
+        }
+        if (e.key !== 'Tab') return;
+        const open = $$('.modal-overlay.show');
+        if (!open.length) return;
+        const modal = open[open.length - 1];
+        const items = $$(FOCUSABLE, modal)
+            .filter(el => el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!modal.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    });
 
     /* ------------------------------------------------------------------
        Back to top
@@ -411,18 +417,21 @@
             const filterSync = tabTrigger.getAttribute('data-filter-sync');
             const openCerts = tabTrigger.getAttribute('data-open-certs');
 
-            setActiveTab(tabId);
+            setActiveTab(tabId, { keepScroll: Boolean(scrollTo) });
 
             if (filterSync) filterProjects(filterSync);
             if (openCerts === 'true') setCerts(true);
 
             if (scrollTo) {
-                // Wait for the panel to be visible before measuring it
-                setTimeout(() => scrollToSection(scrollTo), 100);
+                requestAnimationFrame(() => scrollToSection(scrollTo));
             }
 
             if (tabNav && tabNav.classList.contains('nav-open')) setDrawer(false);
             return;
+        }
+
+        if (tabNav && tabNav.classList.contains('nav-open') && e.target.closest('#primaryNav a')) {
+            setDrawer(false);
         }
 
         const modalTrigger = e.target.closest('[data-modal]');
@@ -458,19 +467,17 @@
         }
 
         if (e.target.closest('#certToggle')) {
-            toggleCerts();
+            if (certGrid) setCerts(certGrid.hidden);
         }
     });
 
     /* ------------------------------------------------------------------
-       Boot — honour the hash, then wire the initial state
+       Boot
        ------------------------------------------------------------------ */
     function boot() {
         const hash = (location.hash || '').replace('#', '');
         const initial = TABS.indexOf(hash) !== -1 ? hash : 'home';
         setActiveTab(initial, { updateHash: false, keepScroll: true });
-
-        // The theme may have been set by the inline head script
         applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
     }
 
@@ -479,17 +486,4 @@
     } else {
         boot();
     }
-
-    /* Expose the few functions the page still calls directly */
-    window.switchTab = (tabId, title) => setActiveTab(tabId, { updateHash: false });
-    window.openModal = openModal;
-    window.closeModal = closeModal;
-    window.filterProjects = filterProjects;
-    window.toggleCertificates = toggleCerts;
-    window.purchaseInquiry = purchaseInquiry;
-    window.switchTabAndScroll = (tabId, title, sectionId, after) => {
-        setActiveTab(tabId, { updateHash: false });
-        if (typeof after === 'function') after();
-        setTimeout(() => scrollToSection(sectionId), 100);
-    };
 })();

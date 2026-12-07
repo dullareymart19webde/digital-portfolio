@@ -1,29 +1,25 @@
-# Rey Mart Dulla | Personal Digital Portfolio 🚀
+# Rey Mart Dulla | Personal Digital Portfolio
 
-Welcome to the repository for my official personal digital portfolio, **Rey Mart Dulla**. This project serves as a centralized hub to showcase my skills, educational background, live web platforms, and premium software products.
+Welcome to the repository for my official personal digital portfolio, **Rey Mart Dulla**. This project serves as a centralized hub to showcase my skills, educational background, live web platforms, software products, and downloadable mobile apps.
 
-## 🌟 Overview
-Built as a modern, premium Single Page Application (SPA), this portfolio utilizes custom vanilla CSS and JavaScript to provide a lightning-fast, seamless browsing experience without page reloads. It features a monochrome obsidian design system, an extruded `</rey>` wordmark, a 3D pointer-tilted hero card, and a fully functional Dark/Light mode toggle.
+## Overview
+Built as a fast, accessible Single Page Application (SPA) with vanilla HTML, CSS, and JavaScript, the site features a dual-theme design system (Dark and White/Light modes), an extruded `</rey>` monospace wordmark, a syntax-highlighted `stack.ts` terminal preview, and responsive layouts across phones, tablets, and desktops.
 
-## 🛠️ Built With
-* **HTML5:** Semantic structuring and SPA layout.
-* **CSS3:** Custom design tokens, CSS Grid/Flexbox layouts, 3D transforms, Dark Mode support, and advanced micro-animations.
-* **Vanilla JavaScript:** DOM manipulation for tab-switching logic, modal dialogs, responsive mobile menus, and pointer-driven 3D tilt.
-* **Fonts:** Inter (UI) and JetBrains Mono (the `</rey>` wordmark).
+## Built With
+* **HTML5:** Semantic SPA layout with ARIA dialog modals and keyboard-accessible controls.
+* **CSS3:** Theme-adaptive design tokens for Dark and Light modes, responsive Grid/Flexbox layouts, and calibrated brand icon contrast.
+* **Vanilla JavaScript (`script.js`):** Declarative `data-*` routing for tabs, project category filters, accessible modal focus traps, theme persistence, marquee track cloning, and Formspree contact form feedback.
+* **Fonts & Icons:** Inter (UI), JetBrains Mono (`</rey>` wordmark & code), and Boxicons.
 
-## 📂 Project Sections
-1. **Home:** Introduction, 3D pointer-tilted tech-stack card, and quick-access navigation.
-2. **Digital Portfolio:** Details about my background as an IT Student at Torres Capitol College, and an interactive look at my core technical skills and certificates.
-3. **Projects:** 
-   * **Web Platforms:** Live case studies of web platforms I have built (e.g., Mindanaw Tribal School, Online Voting System, El Roi Christian Academy).
-   * **Premium Software:** Information and inquiries for robust applications like **PadMaster** (Cloud/Mobile Productivity) and **Offline AI Engine (VAI)**.
-   * **Upcoming Apps:** A sneak peek into what's being developed next.
-4. **Contact:** A functional contact form and direct links to my professional socials and downloadable CV.
+## Project Structure
+* `index.html` — Single-page portfolio markup (`Home`, `Projects`, `About the Developer`, `Contact`, and modals).
+* `style.css` — Unified dark/light theme tokens, components, and responsive breakpoints.
+* `script.js` — Client-side navigation, filtering, theme toggle, modals, and form handling.
+* `ad/` — 30-second animated terminal portfolio ad (`ad/index.html`) and voiceover script (`ad/voiceover-script.txt`).
+* `img/` — Compressed project, certificate, profile, favicon, and Open Graph assets.
+* `my-cv.pdf` & `Client_Intake_Form.doc` — Downloadable resume and client project intake form.
 
-## 📱 Mobile Optimized
-The portfolio features a native app-like experience on mobile devices, complete with a clean hamburger menu, centered dynamic page titles, and sticky navigation for maximum screen real estate.
-
-## 👨‍💻 Author
+## Author
 **Rey Mart Dulla**
 * Software, Web & Mobile App Developer
-* Contact: [reymartdulla17@gmail.com](mailto:reymartdulla17@gmail.com)
+* Contact: [dullareymart19@gmail.com](mailto:dullareymart19@gmail.com)

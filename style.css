@@ -61,7 +61,6 @@
     --brand-firebase: #fbbf24;
     --brand-nodejs: #86efac;
     --brand-git: #f87171;
-    --brand-ts: #60a5fa;
     --brand-tool: #cbd5e1;
 
     /* Modal tag colors — dark mode */
@@ -73,7 +72,6 @@
     --tag-amber-fg: #fcd34d;
 
     /* Spacing & Motion */
-    --space-4: 1.6rem;
     --space-5: 2.4rem;
     --space-6: 3.2rem;
     --space-8: 6.4rem;
@@ -103,8 +101,8 @@
     --main-light: #1e293b;
     --on-main: #ffffff;
     --main-fade: rgba(15, 23, 42, 0.06);
-    --accent-color: #16a34a;
-    --accent-soft: rgba(22, 163, 74, 0.1);
+    --accent-color: #15803d;
+    --accent-soft: rgba(21, 128, 61, 0.1);
     --danger-color: #dc2626;
 
     /* Elevation */
@@ -118,26 +116,25 @@
     --extrude-3: #64748b;
     --extrude-4: #475569;
     --bracket-color: #64748b;
-    --slash-color: #16a34a;
+    --slash-color: #15803d;
 
     /* Embedded code editor keeps dark surface, lifts off white page with crisp shadow */
     --term-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
 
-    /* Tech brand icons — calibrated for white surfaces (>=3:1 graphical contrast) */
-    --brand-html5: #d9481f;
-    --brand-css3: #0284c7;
+    /* Tech brand icons — calibrated for white surfaces (>=4.5:1 contrast) */
+    --brand-html5: #c2410c;
+    --brand-css3: #0369a1;
     --brand-js: #b45309;
-    --brand-react: #0284c7;
+    --brand-react: #0369a1;
     --brand-python: #2563eb;
-    --brand-java: #ea580c;
+    --brand-java: #c2410c;
     --brand-php: #4f46e5;
     --brand-data: #0369a1;
     --brand-flutter: #02569b;
-    --brand-android: #16a34a;
-    --brand-firebase: #d97706;
+    --brand-android: #15803d;
+    --brand-firebase: #b45309;
     --brand-nodejs: #15803d;
     --brand-git: #dc2626;
-    --brand-ts: #2563eb;
     --brand-tool: #334155;
 
     /* Modal tag colors — white mode */
@@ -824,6 +821,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
     padding: 12px 16px;
     border-top: 1px solid var(--term-border);
@@ -921,7 +919,6 @@ button {
 .brand-firebase   { color: var(--brand-firebase); }
 .brand-nodejs     { color: var(--brand-nodejs); }
 .brand-git        { color: var(--brand-git); }
-.brand-typescript { color: var(--brand-ts); }
 .brand-tool       { color: var(--brand-tool); }
 
 /* =========================================================================
@@ -2286,7 +2283,7 @@ button {
 /* Gallery & Zoom Modals */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
     gap: 1.4rem;
     margin-top: 2rem;
 }
@@ -2477,8 +2474,13 @@ button {
     font-size: 2.2rem;
     color: var(--muted-color);
     line-height: 1;
-    min-width: 32px;
-    min-height: 32px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: -0.6rem -0.8rem -0.6rem 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
 }
 
 .toast-close:hover {
@@ -2488,16 +2490,26 @@ button {
 /* =========================================================================
    RESPONSIVE BREAKPOINTS (Single consolidated hierarchy)
    ========================================================================= */
-@media (max-width: 1180px) {
+@media (max-width: 1200px) {
     .header {
-        padding: 1.4rem 4%;
+        padding: 1.3rem 3.5%;
+        gap: 1.2rem;
+    }
+    .logo-mark-text {
+        font-size: 2.35rem;
     }
     .tab-link {
-        padding: 0.8rem 1.1rem;
-        font-size: 1.35rem;
+        padding: 0.7rem 1rem;
+        font-size: 1.32rem;
+    }
+    .header-right {
+        gap: 0.7rem;
+    }
+    .desktop-flex {
+        gap: 0.6rem;
     }
     .header-btn {
-        padding: 0.8rem 1.1rem;
+        padding: 0.7rem 1rem;
         font-size: 1.25rem;
     }
 }
@@ -2593,7 +2605,10 @@ button {
         gap: 3.6rem;
     }
     .about-img-box {
-        position: static;
+        /* relative with top reset so sticky's 110px offset does not push the
+           avatar down onto the heading when the grid stacks on mobile */
+        position: relative;
+        top: auto;
         max-width: 240px;
     }
     .footer-container {
