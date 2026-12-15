@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rey Mart Dulla | Personal Digital Portfolio</title>
 
     <!-- SEO & Open Graph Meta Tags -->
@@ -27,12 +27,17 @@
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div class="ambient-canvas" aria-hidden="true">
+        <span class="ambient-orb ambient-orb-1"></span>
+        <span class="ambient-orb ambient-orb-2"></span>
+        <span class="ambient-orb ambient-orb-3"></span>
+    </div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <header class="header">
@@ -124,23 +129,23 @@
                 </div>
             </div>
 
-            <!-- TECH STACK MARQUEE — 13 items here; cloned once inside .marquee-track by script.js -->
-            <div class="tech-marquee-wrapper">
-                <div class="marquee-track">
-                    <div class="marquee-item"><i class="bx bxl-html5 brand-html5" aria-hidden="true"></i><span>HTML5</span></div>
-                    <div class="marquee-item"><i class="bx bxl-css3 brand-css3" aria-hidden="true"></i><span>CSS3</span></div>
-                    <div class="marquee-item"><i class="bx bxl-javascript brand-javascript" aria-hidden="true"></i><span>JavaScript</span></div>
-                    <div class="marquee-item"><i class="bx bxl-react brand-react" aria-hidden="true"></i><span>React</span></div>
-                    <div class="marquee-item"><i class="bx bxl-python brand-python" aria-hidden="true"></i><span>Python</span></div>
-                    <div class="marquee-item"><i class="bx bxl-java brand-java" aria-hidden="true"></i><span>Java</span></div>
-                    <div class="marquee-item"><i class="bx bxl-php brand-php" aria-hidden="true"></i><span>PHP</span></div>
-                    <div class="marquee-item"><i class="bx bx-data brand-data" aria-hidden="true"></i><span>MySQL</span></div>
-                    <div class="marquee-item"><i class="bx bxl-flutter brand-flutter" aria-hidden="true"></i><span>Flutter</span></div>
-                    <div class="marquee-item"><i class="bx bxl-android brand-android" aria-hidden="true"></i><span>Android</span></div>
-                    <div class="marquee-item"><i class="bx bxl-firebase brand-firebase" aria-hidden="true"></i><span>Firebase</span></div>
-                    <div class="marquee-item"><i class="bx bxl-nodejs brand-nodejs" aria-hidden="true"></i><span>Node.js</span></div>
-                    <div class="marquee-item"><i class="bx bxl-git brand-git" aria-hidden="true"></i><span>Git</span></div>
-                </div>
+            <!-- TECH STACK — 13 core technologies in a glassmorphic showcase -->
+            <div class="tech-stack-panel" aria-label="Core technologies">
+                <ul class="tech-stack-list">
+                    <li class="tech-chip"><i class="bx bxl-html5 brand-html5" aria-hidden="true"></i><span>HTML5</span></li>
+                    <li class="tech-chip"><i class="bx bxl-css3 brand-css3" aria-hidden="true"></i><span>CSS3</span></li>
+                    <li class="tech-chip"><i class="bx bxl-javascript brand-javascript" aria-hidden="true"></i><span>JavaScript</span></li>
+                    <li class="tech-chip"><i class="bx bxl-react brand-react" aria-hidden="true"></i><span>React</span></li>
+                    <li class="tech-chip"><i class="bx bxl-python brand-python" aria-hidden="true"></i><span>Python</span></li>
+                    <li class="tech-chip"><i class="bx bxl-java brand-java" aria-hidden="true"></i><span>Java</span></li>
+                    <li class="tech-chip"><i class="bx bxl-php brand-php" aria-hidden="true"></i><span>PHP</span></li>
+                    <li class="tech-chip"><i class="bx bx-data brand-data" aria-hidden="true"></i><span>MySQL</span></li>
+                    <li class="tech-chip"><i class="bx bxl-flutter brand-flutter" aria-hidden="true"></i><span>Flutter</span></li>
+                    <li class="tech-chip"><i class="bx bxl-android brand-android" aria-hidden="true"></i><span>Android</span></li>
+                    <li class="tech-chip"><i class="bx bxl-firebase brand-firebase" aria-hidden="true"></i><span>Firebase</span></li>
+                    <li class="tech-chip"><i class="bx bxl-nodejs brand-nodejs" aria-hidden="true"></i><span>Node.js</span></li>
+                    <li class="tech-chip"><i class="bx bxl-git brand-git" aria-hidden="true"></i><span>Git</span></li>
+                </ul>
             </div>
 
             <!-- SERVICES SECTION -->
@@ -383,7 +388,7 @@
                     <h3 class="category-heading">Web Platforms</h3>
                 </div>
                 <div class="projects-container projects-container-web">
-                    <div class="project-card">
+                    <div class="project-card project-card-featured">
                         <span class="badge-text">AI platform</span>
                         <div class="img-wrapper img-wrapper-flush"><img src="img/dexter-web.jpg" alt="Dexter AI Assistant" loading="lazy" class="img-cover" decoding="async"></div>
                         <div class="project-info">
@@ -650,10 +655,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Rey Mart Dulla. All Rights Reserved.</p>
-            <div class="footer-bottom-links">
-                <button type="button" data-modal="privacy-modal">Privacy Policy</button>
-                <button type="button" data-modal="terms-modal">Terms of Service</button>
+            <div class="footer-bottom-inner">
+                <p>&copy; 2026 Rey Mart Dulla. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <button type="button" data-modal="privacy-modal">Privacy Policy</button>
+                    <button type="button" data-modal="terms-modal">Terms of Service</button>
+                </div>
             </div>
         </div>
     </footer>
@@ -668,15 +675,15 @@
                 <h2 class="case-title" id="cs-evote-title">Online Voting System (E-Vote)</h2>
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h4>
+                        <h3 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h3>
                         <p class="case-block-text">Traditional voting methods are often prone to human error, lengthy manual counting, and low participation rates due to physical constraints. Organizations needed a secure, remote way to conduct elections transparently.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h4>
+                        <h3 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h3>
                         <p class="case-block-text">I built a full-stack voting platform with user authentication, live results and encrypted vote casting. Each account can cast one vote, enforced server side.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h4>
+                        <h3 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h3>
                         <div class="case-tags">
                             <span class="case-tag"><i class="bx bxl-php brand-php" aria-hidden="true"></i> PHP / MySQL</span>
                             <span class="case-tag"><i class="bx bxl-javascript brand-javascript" aria-hidden="true"></i> JavaScript</span>
@@ -699,15 +706,15 @@
                 <h2 class="case-title" id="cs-padmaster-title">PadMaster Cloud Productivity</h2>
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h4>
+                        <h3 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h3>
                         <p class="case-block-text">Professionals and students struggle with fragmented notes across different devices. Most free tools lack cross-platform synchronization or feel bloated with unnecessary features.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h4>
+                        <h3 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h3>
                         <p class="case-block-text">PadMaster is a productivity app built for speed. It syncs through Firebase and ships as both a desktop and a mobile version, so a note written on one is open on the other.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h4>
+                        <h3 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h3>
                         <div class="case-tags">
                             <span class="case-tag"><i class="bx bxl-flutter brand-flutter" aria-hidden="true"></i> Flutter / Dart</span>
                             <span class="case-tag"><i class="bx bx-data brand-data" aria-hidden="true"></i> Firebase</span>
@@ -730,15 +737,15 @@
                 <h2 class="case-title" id="cs-vai-title">Offline AI Engine (VAI)</h2>
                 <div class="case-body">
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h4>
+                        <h3 class="case-block-title"><i class="bx bx-target-lock case-icon" aria-hidden="true"></i> The Problem</h3>
                         <p class="case-block-text">Modern AI tools require a constant, high-speed internet connection and often compromise user privacy by sending sensitive prompt data to third-party cloud servers.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h4>
+                        <h3 class="case-block-title"><i class="bx bx-bulb case-icon" aria-hidden="true"></i> The Solution</h3>
                         <p class="case-block-text">I built a local model wrapper that runs inference on the user's own hardware. Prompts stay on the machine, there is no network round trip, and it keeps working with the connection down.</p>
                     </div>
                     <div>
-                        <h4 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h4>
+                        <h3 class="case-block-title"><i class="bx bx-code-block case-icon" aria-hidden="true"></i> Technologies Used</h3>
                         <div class="case-tags">
                             <span class="case-tag"><i class="bx bxl-python brand-python" aria-hidden="true"></i> Python</span>
                             <span class="case-tag"><i class="bx bx-chip brand-tool" aria-hidden="true"></i> Local LLM Architecture</span>
@@ -918,7 +925,7 @@
     <div id="zoom-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged photo">
         <div class="modal-content zoom-modal-content">
             <button type="button" class="close-btn" data-close-modal="zoom-modal" aria-label="Close enlarged photo"><i class="bx bx-x" aria-hidden="true"></i></button>
-            <img id="zoomed-image" src="" alt="Enlarged photo" decoding="async">
+            <img id="zoomed-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Enlarged photo" decoding="async">
         </div>
     </div>
 

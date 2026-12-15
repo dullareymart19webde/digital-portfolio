@@ -72,6 +72,7 @@
 
         const changed = activeTab !== tabId;
         activeTab = tabId;
+        document.body.setAttribute('data-active-tab', tabId);
 
         $$('.tab-content').forEach(panel => panel.classList.remove('active'));
         target.classList.add('active');
@@ -144,6 +145,10 @@
         modal.classList.remove('show');
         modal.setAttribute('aria-hidden', 'true');
         if (!$$('.modal-overlay.show').length) document.body.style.overflow = '';
+        if (modalId === 'zoom-modal') {
+            const zoomed = $('#zoomed-image');
+            if (zoomed) zoomed.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
+        }
         if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
     }
 
@@ -166,24 +171,6 @@
         if (certToggle) certToggle.setAttribute('aria-expanded', String(open));
         if (certIcon) certIcon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
     }
-
-    /* ------------------------------------------------------------------
-       Marquee — clone the 13 items once inside .marquee-track
-       ------------------------------------------------------------------ */
-    (function initMarquee() {
-        const track = $('.marquee-track');
-        if (!track || track.dataset.cloned) return;
-        const items = Array.from(track.children);
-        if (!items.length) return;
-        const fragment = document.createDocumentFragment();
-        items.forEach(item => {
-            const clone = item.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            fragment.appendChild(clone);
-        });
-        track.appendChild(fragment);
-        track.dataset.cloned = 'true';
-    })();
 
     /* ------------------------------------------------------------------
        GitHub stats fallback — swap readable notice if third-party API fails
