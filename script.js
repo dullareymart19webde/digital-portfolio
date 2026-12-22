@@ -468,6 +468,22 @@
     });
 
     /* ------------------------------------------------------------------
+       Tech stack marquee — clone track for seamless infinite loop
+       ------------------------------------------------------------------ */
+    function initTechMarquee() {
+        const track = $('.tech-stack-track');
+        if (!track || reduceMotion) return;
+        const original = track.querySelector('.tech-stack-list');
+        if (!original || track.querySelector('.tech-stack-clone')) return;
+
+        const clone = original.cloneNode(true);
+        clone.classList.add('tech-stack-clone');
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+        track.classList.add('is-animated');
+    }
+
+    /* ------------------------------------------------------------------
        Boot
        ------------------------------------------------------------------ */
     function boot() {
@@ -475,6 +491,7 @@
         const initial = TABS.indexOf(hash) !== -1 ? hash : 'home';
         setActiveTab(initial, { updateHash: false, keepScroll: true });
         applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+        initTechMarquee();
     }
 
     if (document.readyState === 'loading') {

@@ -1254,13 +1254,14 @@ p {
 }
 
 /* =========================================================================
-   FLOATING TECH STACK GLASS DOCK
+   FLOATING TECH STACK GLASS DOCK (Infinite Smooth Sliding Loop)
    ========================================================================= */
 .tech-stack-panel {
-    width: fit-content;
+    --marquee-gap: 0.65rem;
+    width: 100%;
     max-width: 100%;
     margin: clamp(1.4rem, 2.8vw, 2.15rem) auto 0.5rem;
-    padding: 0.52rem 0.62rem;
+    padding: 0.58rem 0.7rem;
     background: var(--glass-surface);
     background-image: var(--glass-sheen);
     backdrop-filter: var(--glass-blur);
@@ -1268,23 +1269,55 @@ p {
     border: 1px solid var(--border-strong);
     border-radius: 18px;
     box-shadow: var(--shadow), var(--glass-specular-strong);
+    overflow: hidden;
+}
+
+.tech-stack-marquee {
+    overflow: hidden;
+    padding-block: 5px;
+    margin-block: -5px;
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.tech-stack-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    will-change: transform;
+}
+
+.tech-stack-track.is-animated {
+    animation: techMarquee 34s linear infinite;
+}
+
+.tech-stack-panel:hover .tech-stack-track.is-animated,
+.tech-stack-panel:focus-within .tech-stack-track.is-animated {
+    animation-play-state: paused;
+}
+
+@keyframes techMarquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
 }
 
 .tech-stack-list {
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
     align-items: center;
-    gap: 0.34rem;
+    gap: var(--marquee-gap);
+    padding-right: var(--marquee-gap);
 }
 
 .tech-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.38rem 0.6rem;
-    min-height: 36px;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    min-height: 38px;
+    flex-shrink: 0;
     background: var(--glass-recessed);
     border: 1px solid var(--border-subtle);
     box-shadow: var(--glass-specular);
@@ -1307,7 +1340,7 @@ p {
 }
 
 .tech-chip i {
-    font-size: 1.1rem;
+    font-size: 1.18rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1315,7 +1348,7 @@ p {
 }
 
 .tech-chip span {
-    font-size: 0.775rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     color: var(--text-color);
     letter-spacing: -0.005em;
@@ -3296,10 +3329,6 @@ a.contact-info-value:hover {
     .terminal-stage {
         max-width: 560px;
     }
-    .tech-stack-panel {
-        width: 100%;
-        padding: 0.85rem;
-    }
     .about-grid,
     .contact-layout {
         grid-template-columns: 1fr;
@@ -3453,11 +3482,15 @@ a.contact-info-value:hover {
         flex-direction: column;
     }
     .tech-stack-panel {
-        padding: 0.75rem;
+        --marquee-gap: 0.5rem;
+        padding: 0.52rem 0.45rem;
         border-radius: 16px;
     }
+    .tech-stack-track.is-animated {
+        animation-duration: 28s;
+    }
     .tech-chip {
-        padding: 0.4rem 0.65rem;
+        padding: 0.4rem 0.72rem;
     }
     .tech-chip span {
         font-size: 0.78rem;
@@ -3500,6 +3533,25 @@ a.contact-info-value:hover {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+    .tech-stack-marquee {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+    .tech-stack-track {
+        width: 100%;
+    }
+    .tech-stack-track.is-animated {
+        animation: none;
+    }
+    .tech-stack-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        padding-right: 0;
+    }
+    .tech-stack-clone {
+        display: none;
     }
     *,
     *::before,
