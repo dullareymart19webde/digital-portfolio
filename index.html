@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Rey Mart Dulla | Personal Digital Portfolio</title>
+    <title>Rey Mart Dulla | Full-Stack Web, Mobile &amp; Software Developer</title>
 
     <!-- SEO & Open Graph Meta Tags -->
-    <meta name="description" content="Rey Mart Dulla is a Software, Full-Stack Web, and Mobile App Developer building responsive web platforms, cross-platform mobile apps, and efficient desktop applications.">
-    <meta name="keywords" content="Rey Mart Dulla, Software Developer, Full-Stack Web Developer, Mobile App Developer, Flutter, Android Studio, Web Developer, Freelance Developer, Personal Portfolio, Philippines, Web Design">
+    <meta name="description" content="Portfolio of Rey Mart Dulla, a full-stack web, mobile, and software developer available remotely worldwide. Building secure web platforms, Flutter and Kotlin mobile apps, and custom desktop software.">
+    <meta name="keywords" content="Rey Mart Dulla, Software Developer, Full-Stack Web Developer, Mobile App Developer, Flutter, Kotlin, Android Studio, Web Developer, Freelance Developer, Remote Developer">
     <meta name="author" content="Rey Mart Dulla">
-    <meta property="og:title" content="Rey Mart Dulla | Personal Digital Portfolio">
-    <meta property="og:description" content="Engineering Smart Digital Solutions. Work with Rey Mart Dulla for web and software development.">
+    <meta property="og:title" content="Rey Mart Dulla | Full-Stack Web, Mobile &amp; Software Developer">
+    <meta property="og:description" content="Custom web platforms, mobile applications, and desktop software built with clean architecture, OWASP security standards, and full source-code ownership.">
     <meta property="og:image" content="img/og-preview.png">
     <meta property="og:type" content="website">
 
@@ -37,51 +37,59 @@
         <span class="ambient-orb ambient-orb-1"></span>
         <span class="ambient-orb ambient-orb-2"></span>
         <span class="ambient-orb ambient-orb-3"></span>
+        <span class="ambient-orb ambient-orb-4"></span>
     </div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <header class="header">
-        <div class="header-left">
-            <div class="logo-box">
+    <header class="header" id="siteHeader">
+        <div class="header-inner">
+            <div class="header-left">
                 <button type="button" class="logo-mark" data-tab="home" aria-label="Rey Mart Dulla — home">
                     <span class="logo-mark-text"><span class="logo-bracket">&lt;</span><span class="logo-slash">/</span><span class="logo-name">rey</span><span class="logo-bracket">&gt;</span></span>
+                    <span class="logo-brand-sub" aria-hidden="true">Rey Mart</span>
                 </button>
             </div>
-        </div>
 
-        <nav class="tab-nav" id="primaryNav" aria-label="Primary">
-            <button type="button" class="tab-link active" data-target="home" data-tab="home" aria-current="page">Home</button>
+            <nav class="tab-nav" id="primaryNav" aria-label="Primary">
+                <button type="button" class="tab-link active" data-target="home" data-tab="home" aria-current="page">Home</button>
 
-            <div class="dropdown-wrapper">
-                <button type="button" class="tab-link" data-target="projects" data-tab="projects">Projects</button>
-                <div class="dropdown-menu">
-                    <button type="button" data-tab="projects" data-scroll="projects-web" data-filter-sync="web"><i class="bx bx-globe" aria-hidden="true"></i> Web Platforms</button>
-                    <button type="button" data-tab="projects" data-scroll="projects-software" data-filter-sync="software"><i class="bx bx-desktop" aria-hidden="true"></i> Premium Software</button>
-                    <button type="button" data-tab="projects" data-scroll="projects-apps" data-filter-sync="apps"><i class="bx bx-mobile" aria-hidden="true"></i> Downloadable Apps</button>
+                <div class="dropdown-wrapper">
+                    <button type="button" class="tab-link tab-link-dropdown" data-target="projects" data-tab="projects">
+                        <span>Projects</span>
+                        <i class="bx bx-chevron-down nav-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <button type="button" data-tab="projects" data-scroll="projects-web" data-filter-sync="web"><i class="bx bx-globe" aria-hidden="true"></i> Web Platforms</button>
+                        <button type="button" data-tab="projects" data-scroll="projects-software" data-filter-sync="software"><i class="bx bx-desktop" aria-hidden="true"></i> Desktop Software</button>
+                        <button type="button" data-tab="projects" data-scroll="projects-apps" data-filter-sync="apps"><i class="bx bx-mobile" aria-hidden="true"></i> Mobile Apps</button>
+                    </div>
                 </div>
+
+                <button type="button" class="tab-link" data-target="portfolio" data-tab="portfolio">About</button>
+                <button type="button" class="tab-link" data-target="contact" data-tab="contact">Contact</button>
+
+                <!-- Mobile Only Actions -->
+                <div class="mobile-nav-actions">
+                    <a href="my-cv.pdf" download class="tab-link mobile-only"><i class="bx bx-download" aria-hidden="true"></i> Download CV</a>
+                    <button type="button" class="tab-link mobile-only" data-tab="contact">Hire Me</button>
+                    <a href="Client_Intake_Form.doc" download class="tab-link mobile-only mobile-action-primary">Start a Project</a>
+                </div>
+            </nav>
+
+            <div class="header-right">
+                <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark/light theme">
+                    <i class="bx bx-sun" aria-hidden="true"></i>
+                </button>
+                <span class="header-divider desktop-only" aria-hidden="true"></span>
+                <div class="desktop-only desktop-flex">
+                    <a href="my-cv.pdf" download class="header-text-btn">Download CV</a>
+                    <button type="button" class="header-text-btn" data-tab="contact">Hire Me</button>
+                    <a href="Client_Intake_Form.doc" download class="btn-primary header-btn">Start a Project</a>
+                </div>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+                    <i class="bx bx-menu" aria-hidden="true"></i>
+                </button>
             </div>
-
-            <button type="button" class="tab-link" data-target="portfolio" data-tab="portfolio">About the Developer</button>
-            <button type="button" class="tab-link" data-target="contact" data-tab="contact">Contact</button>
-
-            <!-- Mobile Only Actions -->
-            <a href="my-cv.pdf" download class="tab-link mobile-only">Download CV</a>
-            <button type="button" class="tab-link mobile-only" data-tab="contact">Hire Me</button>
-            <a href="Client_Intake_Form.doc" download class="tab-link mobile-only">Start a Project</a>
-        </nav>
-
-        <div class="header-right">
-            <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark/white theme">
-                <i class="bx bx-sun" aria-hidden="true"></i>
-            </button>
-            <div class="desktop-only desktop-flex">
-                <a href="my-cv.pdf" download class="btn-outline header-btn">Download CV</a>
-                <button type="button" class="btn-outline header-btn" data-tab="contact">Hire Me</button>
-                <a href="Client_Intake_Form.doc" download class="btn-primary header-btn">Start a Project</a>
-            </div>
-            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
-                <i class="bx bx-menu" aria-hidden="true"></i>
-            </button>
         </div>
     </header>
 
@@ -91,36 +99,46 @@
             <div class="home-grid-wrapper">
                 <div class="home-text">
                     <p class="hero-status">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span>Open to freelance &amp; full-stack work · Quezon, Bukidnon</span>
+                        <span class="status-dot status-dot-pulse" aria-hidden="true"></span>
+                        <span>Open to Full-Stack &amp; Freelance Opportunities · Remote Worldwide</span>
                     </p>
-                    <p class="static-intro">Rey Mart Dulla <span class="logo-sub">Software, Web &amp; Mobile Developer</span></p>
-                    <h1>Software, web and mobile apps built in Bukidnon.</h1>
-                    <p>I build responsive web platforms, desktop tools, and cross-platform Android apps—shipped as working code across 10 live projects.</p>
+                    <p class="static-intro">Rey Mart Dulla <span class="intro-sep" aria-hidden="true">/</span> <span class="logo-sub">Full-Stack Software Developer</span></p>
+                    <h1>Engineering Scalable Software, Web &amp; Mobile Applications.</h1>
+                    <p>Crafting responsive web platforms, desktop tools, and cross-platform Android apps—delivering clean, production-ready code across 10+ live projects.</p>
                     <div class="hero-actions">
-                        <button type="button" class="btn-primary" data-tab="projects">See live projects</button>
-                        <button type="button" class="btn-outline" data-tab="portfolio">About the developer</button>
+                        <button type="button" class="btn-primary hero-btn-primary" data-tab="projects">
+                            <span>See live projects</span>
+                            <i class="bx bx-right-arrow-alt btn-arrow" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="btn-outline hero-btn-secondary" data-tab="portfolio">
+                            <span>About the developer</span>
+                        </button>
                     </div>
                 </div>
                 <div class="home-hero-comp">
-                    <div class="terminal">
-                        <div class="terminal-bar">
-                            <span class="terminal-dot" aria-hidden="true"></span>
-                            <span class="terminal-dot" aria-hidden="true"></span>
-                            <span class="terminal-dot" aria-hidden="true"></span>
-                            <span class="terminal-file">stack.ts</span>
-                        </div>
-                        <div class="terminal-body">
-                            <p class="terminal-line"><span class="term-key">const</span> <span class="term-var">stack</span> <span class="term-punct">=</span> <span class="term-fn">defineStack</span><span class="term-punct">({</span></p>
-                            <p class="terminal-line terminal-indent"><span class="term-key">web</span><span class="term-punct">:</span> <span class="term-str">'React, Next.js, PHP'</span><span class="term-punct">,</span></p>
-                            <p class="terminal-line terminal-indent"><span class="term-key">mobile</span><span class="term-punct">:</span> <span class="term-str">'Flutter, Kotlin'</span><span class="term-punct">,</span></p>
-                            <p class="terminal-line terminal-indent"><span class="term-key">backend</span><span class="term-punct">:</span> <span class="term-str">'Python, Java, Node'</span><span class="term-punct">,</span></p>
-                            <p class="terminal-line terminal-indent"><span class="term-key">data</span><span class="term-punct">:</span> <span class="term-str">'MySQL, Firebase'</span></p>
-                            <p class="terminal-line"><span class="term-punct">});</span><span class="terminal-caret" aria-hidden="true"></span></p>
-                        </div>
-                        <div class="terminal-foot">
-                            <span class="terminal-status"><span class="status-dot" aria-hidden="true"></span> Building</span>
-                            <span class="terminal-meta">Last commit 2h ago</span>
+                    <div class="terminal-stage">
+                        <div class="terminal">
+                            <div class="terminal-bar">
+                                <div class="terminal-dots" aria-hidden="true">
+                                    <span class="terminal-dot terminal-dot-red"></span>
+                                    <span class="terminal-dot terminal-dot-yellow"></span>
+                                    <span class="terminal-dot terminal-dot-green"></span>
+                                </div>
+                                <span class="terminal-file"><span class="terminal-file-badge" aria-hidden="true">TS</span>stack.ts</span>
+                                <span class="terminal-bar-meta" aria-hidden="true">TypeScript</span>
+                            </div>
+                            <div class="terminal-body" role="region" aria-label="Developer technology stack code preview">
+                                <p class="terminal-line"><span class="term-ln" aria-hidden="true">01</span><span class="term-code"><span class="term-kw">const</span> <span class="term-var">stack</span> <span class="term-punct">=</span> <span class="term-fn">defineStack</span><span class="term-punct">({</span></span></p>
+                                <p class="terminal-line"><span class="term-ln" aria-hidden="true">02</span><span class="term-code terminal-indent"><span class="term-key">web</span><span class="term-punct">:</span> <span class="term-str">'React, Next.js, PHP'</span><span class="term-punct">,</span></span></p>
+                                <p class="terminal-line"><span class="term-ln" aria-hidden="true">03</span><span class="term-code terminal-indent"><span class="term-key">mobile</span><span class="term-punct">:</span> <span class="term-str">'Flutter, Kotlin'</span><span class="term-punct">,</span></span></p>
+                                <p class="terminal-line"><span class="term-ln" aria-hidden="true">04</span><span class="term-code terminal-indent"><span class="term-key">backend</span><span class="term-punct">:</span> <span class="term-str">'Python, Java, Node'</span><span class="term-punct">,</span></span></p>
+                                <p class="terminal-line"><span class="term-ln" aria-hidden="true">05</span><span class="term-code terminal-indent"><span class="term-key">data</span><span class="term-punct">:</span> <span class="term-str">'MySQL, Firebase'</span></span></p>
+                                <p class="terminal-line"><span class="term-ln" aria-hidden="true">06</span><span class="term-code"><span class="term-punct">});</span><span class="terminal-caret" aria-hidden="true"></span></span></p>
+                            </div>
+                            <div class="terminal-foot">
+                                <span class="terminal-status"><span class="status-dot status-dot-pulse" aria-hidden="true"></span> Ready to ship</span>
+                                <span class="terminal-meta">Web · Mobile · Desktop</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -148,21 +166,24 @@
             <!-- SERVICES SECTION -->
             <div class="section-block">
                 <div class="section-intro">
-                    <h2 class="heading">What I build</h2>
-                    <p>Production sites, online stores, and mobile releases delivered with source code.</p>
+                    <h2 class="heading">What I Build</h2>
+                    <p>End-to-end development tailored to your workflow, delivered with documentation and full source-code ownership.</p>
                 </div>
                 <div class="services-ledger">
                     <article class="ledger-col">
-                        <h3>Digital portfolios</h3>
-                        <p>Fast-loading personal and studio sites built for phones, tablets, and desktops, matched to your brand.</p>
+                        <span class="ledger-index" aria-hidden="true">01</span>
+                        <h3>Digital Portfolios</h3>
+                        <p>Fast, accessible websites for professionals, studios, and organizations, designed to read cleanly across phones, tablets, and desktops.</p>
                     </article>
                     <article class="ledger-col">
-                        <h3>E-commerce stores</h3>
-                        <p>Online storefronts with persistent carts, checkout flows, and order management ready for mobile buyers.</p>
+                        <span class="ledger-index" aria-hidden="true">02</span>
+                        <h3>E-Commerce Stores</h3>
+                        <p>Custom online storefronts featuring persistent shopping carts, streamlined checkout flows, and straightforward catalog and order management.</p>
                     </article>
                     <article class="ledger-col">
-                        <h3>Web &amp; mobile apps</h3>
-                        <p>Cross-platform Flutter and Kotlin apps packaged for Android APK release alongside web dashboards.</p>
+                        <span class="ledger-index" aria-hidden="true">03</span>
+                        <h3>Web &amp; Mobile Applications</h3>
+                        <p>Cross-platform Flutter apps, native Kotlin builds for Android, and full-stack web dashboards engineered for reliable daily operation.</p>
                     </article>
                 </div>
             </div>
@@ -171,9 +192,9 @@
             <div class="security-section section-block">
                 <div class="security-split">
                     <div class="security-lead">
-                        <h2 class="heading">Security &amp; engineering rigor</h2>
+                        <h2 class="heading">Security &amp; Engineering Standards</h2>
                         <p class="security-intro">
-                            Every build follows AI-Assisted Developing and Security Assurances: AI speeds up implementation, and every release is checked against OWASP guidelines with encrypted transport and full source handover.
+                            Every project follows an AI-Assisted Development and Security Assurance workflow: modern AI tooling accelerates implementation, while architecture, data handling, and pre-release reviews are verified against OWASP security standards.
                         </p>
                     </div>
 
@@ -181,29 +202,29 @@
                         <li class="security-row">
                             <i class="bx bx-lock-alt" aria-hidden="true"></i>
                             <div>
-                                <h3>Encrypted transport &amp; TLS</h3>
-                                <p>API endpoints, client traffic, and databases run over TLS, with credentials kept outside the source tree.</p>
+                                <h3>Encrypted Transport &amp; TLS</h3>
+                                <p>All client traffic, API endpoints, and database connections run over HTTPS/TLS, with API keys and secrets isolated outside the repository.</p>
                             </div>
                         </li>
                         <li class="security-row">
                             <i class="bx bx-code-block" aria-hidden="true"></i>
                             <div>
-                                <h3>OWASP secure coding</h3>
-                                <p>Queries are parameterised, user input is sanitised, and sessions use OAuth or signed JWTs.</p>
+                                <h3>OWASP Secure Coding</h3>
+                                <p>Database queries are parameterized, user inputs are validated and sanitized on the server, and sessions rely on OAuth or signed JWTs.</p>
                             </div>
                         </li>
                         <li class="security-row">
                             <i class="bx bx-git-repo-forked" aria-hidden="true"></i>
                             <div>
-                                <h3>Full IP &amp; code ownership</h3>
-                                <p>You receive the repository, documentation, and deployment credentials at handover.</p>
+                                <h3>Full IP &amp; Code Ownership</h3>
+                                <p>Upon project completion, you receive full ownership of the source repository, technical documentation, and deployment credentials.</p>
                             </div>
                         </li>
                         <li class="security-row">
                             <i class="bx bx-check-shield" aria-hidden="true"></i>
                             <div>
                                 <h3>Confidentiality &amp; NDA</h3>
-                                <p>Your logic and customer data remain private. I sign an NDA before work begins.</p>
+                                <p>Business logic, proprietary workflows, and customer data remain strictly confidential. I am happy to sign an NDA before discussions begin.</p>
                             </div>
                         </li>
                     </ul>
@@ -213,43 +234,43 @@
             <!-- FAQ SECTION -->
             <div class="section-block section-block-faq">
                 <div class="section-intro">
-                    <h2 class="heading">Frequently asked questions</h2>
+                    <h2 class="heading">Frequently Asked Questions</h2>
                 </div>
                 <div class="faq-container">
                     <details class="faq-item">
                         <summary>How do you ensure the security and privacy of my project and data?</summary>
                         <div class="faq-content">
-                            Security is part of the build, not a pass at the end. I follow the OWASP guidance, use HTTPS with JWT or OAuth, add role-based access control, and sanitise every input. For sensitive work I sign an NDA before the first conversation.
+                            Security is built into every stage of development. I follow OWASP secure coding guidelines, enforce HTTPS, use parameterized queries and server-side input validation, and implement role-based access control with JWT or OAuth authentication. For sensitive engagements, I gladly sign a non-disclosure agreement (NDA) before reviewing your requirements.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>Who owns the source code and intellectual property once finished?</summary>
                         <div class="faq-content">
-                            The source code, design files and repository belong to you from the moment the project is paid for. I transfer the repository, the deployment credentials and the documentation to your accounts.
+                            You retain 100% ownership of the source code, database schemas, and design assets upon final payment. At handover, I transfer the Git repository, deployment configurations, and documentation directly to your accounts.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>How long does it take to build a custom portfolio?</summary>
                         <div class="faq-content">
-                            A portfolio usually takes one to two weeks. The main variable is how fast content and assets arrive.
+                            A custom portfolio or informational website typically takes one to two weeks from kickoff to launch, depending on feature complexity and how quickly written content and media assets are provided. Larger web or mobile applications are scoped with clear milestone dates upfront.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>Do I need my own domain and hosting?</summary>
                         <div class="faq-content">
-                            Either way works. If you have hosting, I deploy there and hand over the source. If you do not, I can set up a domain and deploy it.
+                            Not right away. If you already own a domain and hosting account, I can deploy directly to your infrastructure. If you are starting from scratch, I can help you select, register, and configure reliable hosting under your own name.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>What if I don't have a logo or design yet?</summary>
                         <div class="faq-content">
-                            That is fine. I can design a simple identity as part of the project, before any code is written.
+                            No problem at all. I can establish a clean visual layout, typography system, and starter brand identity during the planning phase before development begins.
                         </div>
                     </details>
                     <details class="faq-item">
                         <summary>How much does a project cost?</summary>
                         <div class="faq-content">
-                            Each quote depends on the features and the timeline. Fill in the Client Intake Form and I will send back a fixed price for that scope.
+                            Pricing is based on project scope, technical requirements, and target timeline. Complete the Client Intake Form or send a brief outline through the contact page, and I will reply with a clear, fixed-price proposal.
                         </div>
                     </details>
                 </div>
@@ -259,8 +280,8 @@
         <!-- ABOUT THE DEVELOPER TAB -->
         <section id="portfolio" class="tab-content">
             <div class="section-header">
-                <h2 class="heading">About the developer</h2>
-                <p>Background, core tools, certificates, and recent GitHub activity.</p>
+                <h2 class="heading">About the Developer</h2>
+                <p>Academic background, technical toolkit, certifications, and open-source activity.</p>
             </div>
             <div class="about-grid" id="portfolio-about">
                 <div class="about-img-box">
@@ -269,10 +290,10 @@
                     <div class="badge-dev"><i class="bx bx-mobile" aria-hidden="true"></i> Mobile Dev</div>
                 </div>
                 <div class="about-text">
-                    <h3>Rey Mart Dulla <span>Software, Full-Stack Web &amp; Mobile App Developer | IT Student</span></h3>
-                    <p>I study at <b>Torres Capitol College (TCC)</b>. I started with small coding exercises and now build complete applications end to end.</p>
-                    <p>Most of my time goes into the parts that are hard to see: tracing a bug to its cause, or tightening an interface until it stops getting in the way.</p>
-                    <p>My approach is <b>AI-Assisted Developing and Security Assurances</b> — AI tooling speeds up the build, and every release is checked for security before it ships.</p>
+                    <h3>Rey Mart Dulla <span>Full-Stack Web, Mobile &amp; Software Developer · IT Student</span></h3>
+                    <p>I am an Information Technology student at <strong>Torres Capitol College (TCC)</strong> and an independent developer building web platforms, mobile apps, and desktop software. What began with foundational programming exercises grew into shipping complete applications for schools, businesses, and everyday users worldwide.</p>
+                    <p>I focus heavily on the engineering details behind a smooth user experience: structuring clean data models, tracing edge-case bugs to their root cause, and refining interfaces until every interaction feels responsive and intuitive.</p>
+                    <p>My workflow combines <strong>AI-Assisted Development and Security Assurance</strong>. Modern AI tools help me prototype and iterate faster, while manual code review, OWASP security checks, and disciplined testing ensure every release is dependable in production.</p>
 
                     <div class="about-actions">
                         <button type="button" class="btn-primary" data-modal="gallery-modal"><i class="bx bx-photo-album" aria-hidden="true"></i> View Photo Gallery</button>
@@ -295,7 +316,7 @@
                     <!-- CERTIFICATIONS SECTION -->
                     <div class="certifications-section" id="portfolio-certs">
                         <button type="button" class="cert-heading" id="certToggle" aria-expanded="false" aria-controls="cert-grid-container">
-                            <span>Certificates</span>
+                            <span>Certifications</span>
                             <i class="bx bx-chevron-down cert-toggle-icon" id="cert-toggle-icon" aria-hidden="true"></i>
                         </button>
                         <div class="cert-grid" id="cert-grid-container" hidden>
@@ -342,7 +363,7 @@
 
             <!-- GITHUB STATS SECTION -->
             <div class="github-stats-section">
-                <h3 class="heading github-heading">GitHub activity</h3>
+                <h3 class="heading github-heading">GitHub Activity</h3>
                 <div class="github-card">
                     <img src="https://ghchart.rshah.org/219150/dullareymart19webde" alt="dullareymart19webde's GitHub contribution chart" class="github-chart-img" decoding="async">
                     <div class="github-stats-row">
@@ -350,17 +371,17 @@
                             <img src="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true&title_color=eef0f5&text_color=a3abbd&icon_color=4cc38a"
                                  data-endpoint="https://github-readme-stats.vercel.app/api?username=dullareymart19webde&show_icons=true&theme=transparent&hide_border=true"
                                  alt="GitHub Stats" class="github-stat-img" decoding="async">
-                            <p class="github-stat-fallback">GitHub stats are temporarily unavailable. View the live profile for the latest numbers.</p>
+                            <p class="github-stat-fallback">GitHub contribution stats are temporarily unavailable. Visit my GitHub profile for up-to-date repository metrics.</p>
                         </div>
                         <div class="github-stat">
                             <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true&title_color=eef0f5&text_color=a3abbd&icon_color=4cc38a"
                                  data-endpoint="https://github-readme-stats.vercel.app/api/top-langs/?username=dullareymart19webde&layout=compact&theme=transparent&hide_border=true"
                                  alt="Top Languages" class="github-stat-img" decoding="async">
-                            <p class="github-stat-fallback">Top languages are temporarily unavailable. View the live profile for the latest numbers.</p>
+                            <p class="github-stat-fallback">Language statistics are temporarily unavailable. Visit my GitHub profile for up-to-date repository metrics.</p>
                         </div>
                     </div>
                     <a href="https://github.com/dullareymart19webde" target="_blank" rel="noopener noreferrer" class="github-profile-link">
-                        <i class="bx bxl-github" aria-hidden="true"></i> View the live GitHub profile
+                        <i class="bx bxl-github" aria-hidden="true"></i> View GitHub Profile
                     </a>
                 </div>
             </div>
@@ -573,28 +594,63 @@
                 <h2 class="heading">Get in touch</h2>
                 <p>Share your project scope or timeline and I will reply with next steps.</p>
             </div>
-            <div class="contact-container">
-                <form id="contactForm" action="https://formspree.io/f/xgoppbel" method="POST" class="contact-form">
-                    <div class="input-box">
-                        <div class="input-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+            <div class="contact-layout">
+                <aside class="contact-info-card" aria-label="Direct contact information">
+                    <h3 class="contact-info-title">Let&rsquo;s build something solid</h3>
+                    <p class="contact-info-desc">Available for freelance projects, full-stack collaborations, and technical inquiries. Expect a reply within 24 hours.</p>
+                    <ul class="contact-info-list">
+                        <li>
+                            <span class="contact-info-icon"><i class="bx bx-envelope" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-info-label">Email</span>
+                                <a href="mailto:dullareymart19@gmail.com" class="contact-info-value">dullareymart19@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-info-icon"><i class="bx bx-phone" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-info-label">Phone</span>
+                                <a href="tel:+639660258776" class="contact-info-value">+63 966 025 8776</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="contact-info-icon"><i class="bx bx-globe" aria-hidden="true"></i></span>
+                            <div>
+                                <span class="contact-info-label">Availability</span>
+                                <span class="contact-info-value">Remote Worldwide</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="Client_Intake_Form.doc" download class="btn-outline contact-intake-btn">
+                        <i class="bx bxs-file-doc" aria-hidden="true"></i> Client Intake Form
+                    </a>
+                </aside>
+                <div class="contact-container">
+                    <form id="contactForm" action="https://formspree.io/f/xgoppbel" method="POST" class="contact-form">
+                        <div class="input-box">
+                            <div class="input-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
                         </div>
                         <div class="input-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            <label for="subject">Email Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
                         </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="subject">Email Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
-                    </div>
-                    <div class="input-group">
-                        <label for="message">Your Message</label>
-                        <textarea id="message" name="message" cols="30" rows="8" placeholder="Hello Rey, I would like to discuss..." required></textarea>
-                    </div>
-                    <button type="submit" id="submitBtn" class="btn-primary submit-btn">Send Message</button>
-                </form>
+                        <div class="input-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" cols="30" rows="7" placeholder="Hello Rey, I would like to discuss..." required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn-primary submit-btn">
+                            <span>Send Message</span>
+                            <i class="bx bx-send" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
@@ -614,7 +670,7 @@
                 <div class="footer-logo">
                     <span class="logo-mark-text footer-mark"><span class="logo-bracket">&lt;</span><span class="logo-slash">/</span><span class="logo-name">rey</span><span class="logo-bracket">&gt;</span></span>
                 </div>
-                <p>Software, web platforms, and Android applications built and shipped from Quezon, Bukidnon.</p>
+                <p>Software, web platforms, and Android applications engineered for teams and clients worldwide.</p>
                 <p class="footer-partnership">
                     <i class="bx bx-check-shield footer-partnership-icon" aria-hidden="true"></i>
                     <span class="footer-partnership-text">In partnership with <a href="https://daosecurity.onrender.com" target="_blank" rel="noopener noreferrer">DAO Security</a> for pen testing and security assurance.</span>
@@ -647,8 +703,8 @@
                 <h4>Get In Touch</h4>
                 <ul>
                     <li>
-                        <i class="bx bx-map" aria-hidden="true"></i>
-                        <span>Quezon, Bukidnon, Philippines</span>
+                        <i class="bx bx-globe" aria-hidden="true"></i>
+                        <span>Remote Worldwide</span>
                     </li>
                     <li>
                         <i class="bx bx-phone" aria-hidden="true"></i>

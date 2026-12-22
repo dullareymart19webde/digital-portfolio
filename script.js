@@ -17,8 +17,8 @@
     function updateGitHubStatsTheme(theme) {
         const isDark = theme === 'dark';
         const params = isDark
-            ? '&title_color=eef0f5&text_color=a3abbd&icon_color=4cc38a'
-            : '&title_color=0f172a&text_color=475569&icon_color=15803d';
+            ? '&title_color=f1f5f9&text_color=94a3b8&icon_color=4cc38a'
+            : '&title_color=0f172a&text_color=475569&icon_color=0d7a52';
 
         $$('[data-endpoint]').forEach(slot => {
             const img = slot.querySelector('img');
@@ -95,8 +95,8 @@
     function scrollToSection(sectionId) {
         const el = document.getElementById(sectionId);
         if (!el) return;
-        const header = $('.header');
-        const headerOffset = (header ? header.offsetHeight : 72) + 16;
+        const headerBar = $('.header-inner') || $('.header');
+        const headerOffset = headerBar ? Math.max(headerBar.getBoundingClientRect().bottom, 72) + 18 : 96;
         const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
         window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
     }
@@ -261,9 +261,11 @@
     }
 
     if (contactForm && submitBtn) {
+        const submitLabel = submitBtn.querySelector('span') || submitBtn;
+        const defaultSubmitText = submitLabel.textContent;
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            submitBtn.textContent = 'Sending...';
+            submitLabel.textContent = 'Sending...';
             submitBtn.disabled = true;
             const data = new FormData(contactForm);
 
@@ -289,7 +291,7 @@
                     });
                 })
                 .finally(() => {
-                    submitBtn.textContent = 'Send Message';
+                    submitLabel.textContent = defaultSubmitText;
                     submitBtn.disabled = false;
                 });
         });
@@ -375,22 +377,29 @@
     });
 
     /* ------------------------------------------------------------------
-       Back to top
+       Floating header scroll state & Back to top
        ------------------------------------------------------------------ */
+    const siteHeader = $('#siteHeader') || $('.header');
     const backToTop = $('#backToTopBtn');
-    if (backToTop) {
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-        });
+    if (siteHeader || backToTop) {
         let ticking = false;
+        const syncScrollUI = () => {
+            const y = window.scrollY;
+            if (siteHeader) siteHeader.classList.toggle('is-scrolled', y > 20);
+            if (backToTop) backToTop.classList.toggle('show', y > 320);
+            ticking = false;
+        };
+        if (backToTop) {
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            });
+        }
         window.addEventListener('scroll', () => {
             if (ticking) return;
             ticking = true;
-            requestAnimationFrame(() => {
-                backToTop.classList.toggle('show', window.scrollY > 300);
-                ticking = false;
-            });
+            requestAnimationFrame(syncScrollUI);
         }, { passive: true });
+        syncScrollUI();
     }
 
     /* ------------------------------------------------------------------
