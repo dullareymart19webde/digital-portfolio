@@ -52,10 +52,82 @@
     }
 
     if (themeToggle) {
+        let themeTransitioning = false;
+
+        const pulseThemeIcon = () => {
+            themeToggle.classList.remove('is-rotating');
+            void themeToggle.offsetWidth;
+            themeToggle.classList.add('is-rotating');
+            setTimeout(() => themeToggle.classList.remove('is-rotating'), 520);
+        };
+
         themeToggle.addEventListener('click', () => {
-            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            if (themeTransitioning) return;
+            const root = document.documentElement;
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            const persist = () => {
+                try { localStorage.setItem('theme', next); } catch (e) {}
+            };
+
+            if (reduceMotion) {
+                applyTheme(next);
+                persist();
+                return;
+            }
+
+            pulseThemeIcon();
+
+            // Circular ripple wipe radiating from the toggle button via View Transitions API
+            if (typeof document.startViewTransition === 'function') {
+                const rect = themeToggle.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                const endRadius = Math.hypot(
+                    Math.max(x, window.innerWidth - x),
+                    Math.max(y, window.innerHeight - y)
+                );
+
+                themeTransitioning = true;
+                root.classList.add('is-theme-switching');
+
+                try {
+                    const transition = document.startViewTransition(() => {
+                        applyTheme(next);
+                        persist();
+                    });
+
+                    transition.ready.then(() => {
+                        root.animate(
+                            {
+                                clipPath: [
+                                    `circle(0px at ${x}px ${y}px)`,
+                                    `circle(${endRadius}px at ${x}px ${y}px)`
+                                ]
+                            },
+                            {
+                                duration: 540,
+                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                pseudoElement: '::view-transition-new(root)'
+                            }
+                        );
+                    }).catch(() => {});
+
+                    transition.finished.finally(() => {
+                        root.classList.remove('is-theme-switching');
+                        themeTransitioning = false;
+                    });
+                    return;
+                } catch (e) {
+                    root.classList.remove('is-theme-switching');
+                    themeTransitioning = false;
+                }
+            }
+
+            // Fallback smooth surface fade for browsers without View Transitions
+            root.classList.add('theme-fade-fallback');
             applyTheme(next);
-            try { localStorage.setItem('theme', next); } catch (e) {}
+            persist();
+            setTimeout(() => root.classList.remove('theme-fade-fallback'), 420);
         });
     }
 
