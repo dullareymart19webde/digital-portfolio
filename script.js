@@ -562,6 +562,9 @@
         const hash = (location.hash || '').replace('#', '');
         const initial = TABS.indexOf(hash) !== -1 ? hash : 'home';
         setActiveTab(initial, { updateHash: false, keepScroll: true });
+        if (hash && TABS.indexOf(hash) !== -1) {
+            window.scrollTo(0, 0);
+        }
         applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
         initTechMarquee();
     }
