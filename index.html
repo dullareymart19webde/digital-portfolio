@@ -540,7 +540,11 @@
                                 <h4 class="project-row-title">El Roi Christian Academy (ERCA)</h4>
                                 <span class="project-row-kind">Web</span>
                             </div>
-                            <p class="project-summary">The academy&rsquo;s website covering programs, admissions details, and announcements for parents and students.</p>
+                            <p class="project-summary">A Next.js and Firebase school site paired with a role-based portal for students, faculty, and admins. Covers online enrollment with email confirmations, grades, schedules, attendance, news, and campus events.</p>
+                            <p class="project-stack">Next.js 15 · React 19 · Firebase · Tailwind · Resend</p>
+                        </div>
+                        <div class="project-row-actions">
+                            <button type="button" class="project-note-btn" data-modal="project-erca-modal">Project notes</button>
                         </div>
                     </article>
 
@@ -830,6 +834,30 @@
                     <div>
                         <h3 class="case-block-title">How it works</h3>
                         <p class="case-block-text">A local language model wrapper with a Python backend and an Electron interface. Inference runs on your own hardware, so prompts stay local and work offline.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project-erca-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-erca-title">
+        <div class="modal-content modal-case-study">
+            <button type="button" class="close-btn" data-close-modal="project-erca-modal" aria-label="Close dialog"><i class="bx bx-x" aria-hidden="true"></i></button>
+            <div class="project-details">
+                <img src="img/el-roi.png" alt="El Roi Christian Academy seal" class="modal-hero-img modal-hero-img-mark" width="500" height="500" decoding="async">
+                <h2 class="case-title" id="project-erca-title">El Roi Christian Academy (ERCA)</h2>
+                <p class="project-modal-meta">Web · Next.js 15 · React 19 · Firebase · Tailwind CSS 4 · Resend · Cloudflare Pages</p>
+                <div class="case-body">
+                    <p class="case-block-text">Built for El Roi Christian Academy as both a public school site and an internal portal covering Kinder through Grade 10. Authentication and live data run on Firebase Auth and Cloud Firestore, with emails sent through a Cloudflare edge route using Resend.</p>
+                    <div>
+                        <h3 class="case-block-title">What it includes</h3>
+                        <ul class="project-notes-list">
+                            <li>Public pages for Home, About, Programs, News, Events, Contact, Help, and Enrollment (requirements, tuition and fee schedule, and an online enrollment form that saves to Firestore and sends a confirmation email).</li>
+                            <li>Student dashboard with quarterly grades, class schedules, attendance counts, adviser notes, campus events, academic resources, profile updates, and tuition payment options.</li>
+                            <li>Faculty dashboard for assigned advisory students, quarterly gradebooks, printable report cards, attendance updates, class schedules, student notes, shared resources, and to-dos.</li>
+                            <li>Admin dashboard for approving accounts, assigning advisers, handling enrollment applications and contact messages, publishing news and events, posting broadcasts, checking activity logs, and searching finance records.</li>
+                            <li>Default curriculum subject lists for Kinder through Grade 10.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
